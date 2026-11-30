@@ -1,134 +1,134 @@
-# Using OpenSpec in an Existing Project
+# 在既有项目中使用 OpenSpec
 
-**You do not document your whole codebase to start. You write specs only for what you're about to change.** That's the single most important thing to know about adopting OpenSpec on an existing project, and it's why OpenSpec is built brownfield-first.
+**开始的时候你不必把整个代码库文档化。你只为即将改动的东西写 specs。** 这是在既有项目上采用 OpenSpec 最重要的认知，也是 OpenSpec 天生面向棕地（brownfield）的原因。
 
-A common worry sounds like this: "My app is 80,000 lines old. Do I have to write specs for all of it before OpenSpec is useful?" No. You'd hate that, and so would we. OpenSpec grows your specs one change at a time. Your first change documents the slice it touches, the next change documents its slice, and over months your specs fill in naturally around the work you actually do.
+常见的担忧是这样的：「我的应用有 8 万行历史。我得先给全部写完 specs，OpenSpec 才有用吗？」不用。你会讨厌那样，我们也会。OpenSpec 一次一个 change 地长你的 specs。第一个 change 记录它碰的那一块，下一个 change 记录它那一块，几个月下来，你的 specs 就自然地围绕你实际做的活儿长齐了。
 
-This guide shows how to start on day one without boiling the ocean.
+本指南讲第一天如何起步，而不去煮沸整个海洋。
 
-## The thirty-second version
+## 三十秒版
 
 ```bash
 $ cd your-existing-project
-$ openspec init          # adds openspec/ and your AI tool's commands
+$ openspec init          # 加入 openspec/ 和你的 AI 工具的命令
 ```
 
-Then, in your AI chat:
+然后，在你的 AI 对话里：
 
 ```text
-/opsx:explore            # optional: have the AI read the area you'll touch
-/opsx:propose <a real, small change you actually need>
+/opsx:explore            # 可选：让 AI 读你要碰的区域
+/opsx:propose <一个你确实需要的、真实的小 change>
 /opsx:apply
 /opsx:archive
 ```
 
-Your specs now describe exactly the part of the system that change touched, and nothing more. That's correct. You're done worrying about the other 80,000 lines.
+现在你的 specs 恰好描述了那个 change 碰到的部分系统，仅此而已。这就对了。其余 8 万行你不必再操心。
 
-## Why delta-first is the whole trick
+## 为什么「增量优先」就是全部的窍门
 
-OpenSpec changes are written as **deltas**: `ADDED`, `MODIFIED`, `REMOVED`. A delta describes what's changing relative to current behavior, not the entire system.
+OpenSpec 的 change 写成**增量**：`ADDED`、`MODIFIED`、`REMOVED`。增量描述相对当前行为的变的是什么，而不是整个系统。
 
-This is exactly what brownfield work needs. You're rarely building from nothing. You're adding a field, fixing a redirect, tightening a timeout. A delta lets you specify that one change precisely without first writing a 40-page spec of everything around it.
+这正是棕地工作需要的。你很少从零构建。你在加一个字段、修一个重定向、收紧一个超时。增量让你精确规定那一个 change，而不必先写出关于四周一切的 40 页 spec。
 
-So your `openspec/specs/` directory doesn't start full and complete. It starts nearly empty and accumulates. Each archived change merges its delta in. The spec for `auth/` becomes thorough only after you've made several auth changes, which is exactly when you want it thorough.
+所以你的 `openspec/specs/` 目录不是一开始就完整齐全。它近乎空着开始，逐步累积。每个归档的 change 把它那份增量并进来。`auth/` 的 spec 只有在你做过若干次认证改动之后才变得详尽——而那恰恰是你需要它详尽的时候。
 
-If you want the deeper mechanics, see [Concepts: Delta Specs](concepts.md#delta-specs).
+想要更深的机制，见[概念：增量 specs](concepts.md#delta-specs)。
 
-## Your first change on a real codebase
+## 在真实代码库上的第一个 change
 
-Pick something small and real. Not a toy, not a rewrite. A change you were going to make this week anyway. Small first changes teach you the workflow with low stakes.
+挑一件小的、真实的事。不是玩具，不是重写。一件你这周本来就要做的 change。小的第一个 change 用低代价教你整套工作流。
 
-**Step 1: Let the AI read the relevant area.** This is where `/opsx:explore` earns its keep on an unfamiliar or large codebase. Point it at the part you're about to touch and let it map how things work before proposing anything.
-
-```text
-You: /opsx:explore
-
-AI:  What would you like to explore?
-
-You: I need to add rate limiting to our public API, but I'm not sure
-     how requests currently flow through the middleware.
-
-AI:  Let me trace it... [reads the router, middleware stack, and config]
-     Requests hit Express, pass through auth middleware, then your
-     controllers. There's no rate-limiting layer today. The cleanest
-     insertion point is a middleware right after auth. Want me to scope it?
-```
-
-Notice the AI now understands your actual structure, so the proposal it writes will fit your code, not a generic template. On a big codebase, this single habit saves the most pain. See [Explore First](explore.md).
-
-**Step 2: Propose the change.** The proposal and its delta spec capture just this change.
+**第 1 步：让 AI 读相关区域。** 这就是 `/opsx:explore` 在陌生或庞大代码库上回本的地方。把它指向你即将触碰的部分，让它在提案之前先摸清事情如何运作。
 
 ```text
-You: /opsx:propose add-api-rate-limiting
+你: /opsx:explore
+
+AI: 你想探索什么？
+
+你: 我需要给我们的公开 API 加限流，但我不太确定
+    请求目前是怎么经过中间件的。
+
+AI: 让我追一下……[读取路由、中间件栈和配置]
+    请求打到 Express，经过认证中间件，然后到你的
+    控制器。今天没有限流层。最干净的插入点是
+    认证中间件之后的一个中间件。要我给它定范围吗？
 ```
 
-**Step 3: Build and archive** with `/opsx:apply` and `/opsx:archive`, same as any change. After archiving, you have a real spec for your rate-limiting behavior, born from a change you needed anyway.
+注意 AI 现在理解了你的实际结构，所以它写的 proposal 会贴合你的代码，而不是一个通用模板。在大代码库上，这一个习惯省下的痛苦最多。见[先探索](explore.md)。
 
-## Prefer a guided tour? Use onboard
+**第 2 步：提案这个 change。** proposal 及其增量 spec 只捕捉这一个 change。
 
-If you'd rather watch the whole loop happen on your own code with narration, the expanded command `/opsx:onboard` does exactly that: it scans your codebase for a small, safe improvement, then walks you through proposing, building, and archiving it, explaining each step.
+```text
+你: /opsx:propose add-api-rate-limiting
+```
 
-Turn on the expanded commands first:
+**第 3 步：实施并归档**，用 `/opsx:apply` 与 `/opsx:archive`，与任何 change 一样。归档之后，你有了关于限流行为的真实 spec，而它诞生于一件你本来就要做的事。
+
+## 更想要有引导的参观？用 onboard
+
+若你更愿意在自己的代码上、带旁白地看着整个循环发生，expanded 命令 `/opsx:onboard` 正是做这个：它扫描你的代码库找一处小而安全的改进，然后带你走完提案、实施和归档，并解释每一步。
+
+先打开 expanded 命令：
 
 ```bash
-$ openspec config profile      # select the expanded workflows
-$ openspec update              # apply them to this project
+$ openspec config profile      # 选择 expanded 工作流
+$ openspec update              # 把它们应用到本项目
 ```
 
-Then in chat:
+然后在对话里：
 
 ```text
 /opsx:onboard
 ```
 
-It's the gentlest possible introduction on a real project, and it leaves you with a genuine (small) change you can keep or discard. See [Commands: `/opsx:onboard`](commands.md#opsxonboard).
+这是在真实项目上最温和的入门方式，并且留给你一个真正（小的）change，你可以留下或丢弃。见[命令：`/opsx:onboard`](commands.md#opsxonboard)。
 
-## "But I already have requirements docs"
+## 「但我已经有需求文档了」
 
-Maybe you have a PRD, an SRS, a formal spec, even TLA+ models. Good. You don't import them wholesale, and you don't throw them away either.
+也许你有一份 PRD、一份 SRS、正式 spec，甚至 TLA+ 模型。很好。你不必整包导入，也不必扔掉。
 
-Treat existing docs as **source material for exploration**, not as specs to convert. When you start a change, paste or point the AI at the relevant section, and let it shape a focused OpenSpec delta from it. The delta captures the behavior you're changing now, in OpenSpec's testable requirement-and-scenario form. Your original documents stay where they are as background.
+把现有文档当作**探索的素材**，而不是要转换的 specs。开启一个 change 时，把相关章节粘贴或指给 AI，让它据此塑出一段聚焦的 OpenSpec 增量。增量以 OpenSpec 可测的需求加场景形式，捕捉你此刻正在改的行为。你原来的文档原地留着，作为背景。
 
-The honest reason: OpenSpec specs are deliberately behavior-first and scoped to changes. A 40-page PRD is a different artifact with a different job. Forcing a one-time bulk conversion tends to produce a large, stale spec nobody trusts. Letting specs grow from real changes keeps them accurate.
+诚实的理由：OpenSpec 的 specs 刻意以行为为先、以 change 为界。40 页 PRD 是另一种产物、另一种职责。强行一次性批量转换，往往会产出一份没人信任的庞大而过时的 spec。让 specs 从真实 change 里长出来，才能保持准确。
 
 ```text
-You: /opsx:explore
-You: Here's the section of our PRD about checkout. I'm implementing the
-     "guest checkout" requirement next.
-     [paste the relevant requirement]
-AI:  [reads it, asks clarifying questions, then helps scope a change]
-You: /opsx:propose add-guest-checkout
+你: /opsx:explore
+你: 这是我们 PRD 里关于结账的那一节。我接下来要实施
+    「游客结账」这条需求。
+    [粘贴相关需求]
+AI: [读它，提出澄清问题，然后帮你给一个 change 定范围]
+你: /opsx:propose add-guest-checkout
 ```
 
-## Organizing specs in a big codebase
+## 在大代码库里组织 specs
 
-Specs live under `openspec/specs/`, grouped by **domain**: a logical area that matches how your team thinks about the system. You don't have to design the whole taxonomy up front. Create a domain folder when your first change in that area needs one.
+specs 住在 `openspec/specs/` 下，按**领域**分组：一个与你团队理解系统方式相符的逻辑区域。你不必预先设计整套分类。当你在某区域的第一个 change 需要时，再建那个领域文件夹。
 
-Common ways to slice domains:
+切分领域的常见方式：
 
-- **By feature area:** `auth/`, `payments/`, `search/`
-- **By component:** `api/`, `frontend/`, `workers/`
-- **By bounded context:** `ordering/`, `fulfillment/`, `inventory/`
+- **按功能区域：** `auth/`、`payments/`、`search/`
+- **按组件：** `api/`、`frontend/`、`workers/`
+- **按限界上下文：** `ordering/`、`fulfillment/`、`inventory/`
 
-Pick whatever makes a newcomer nod. You can refine later. See [Concepts: Specs](concepts.md#specs).
+挑能让新人点头的那种。以后可以再精修。见[概念：specs](concepts.md#specs)。
 
-## Monorepos and work that spans repos
+## Monorepo 与跨 repo 的工作
 
-For a monorepo, the simplest model is one `openspec/` directory at the repo root, with domains that map to your packages or services. That covers most teams.
+对 monorepo，最简单的模型是仓库根一个 `openspec/` 目录，领域映射到你的包或服务。这覆盖多数团队。
 
-If your work genuinely spans **multiple repositories** (or several packages you treat as separate), OpenSpec has a beta **stores** feature: planning lives in its own standalone repo that any of your code repos can reference, so the plan does not have to live inside one repo's `openspec/` folder. It's beta, so treat its commands and state as evolving. Start with the [Stores User Guide](stores-beta/user-guide.md) for the mental model and the smallest useful path.
+若你的工作真的横跨**多个仓库**（或几个你视为独立的包），OpenSpec 有一个 beta 的 **stores** 功能：规划住在一个独立的 repo 里，你任何代码 repo 都能引用它，于是计划不必住进某一个 repo 的 `openspec/` 文件夹。它是 beta，所以把它的命令与状态视为仍在演进。先从 [Stores 用户指南](stores-beta/user-guide.md) 了解心智模型和最短可用路径。
 
-## A few honest cautions
+## 几点诚实的提醒
 
-- **Resist the urge to back-fill everything.** Writing specs for code you aren't changing feels productive and usually isn't. Those specs go stale, because nothing forces them to track reality. Let real changes drive your specs.
-- **Keep early changes small.** Your first few changes are as much about learning the rhythm as shipping. A tight scope makes the loop fast and the lessons cheap.
-- **Commit `openspec/` to git.** Your specs and archive belong in version control alongside the code they describe.
-- **Give the AI context.** On a large codebase with strong conventions, fill in `openspec/config.yaml`'s `context:` so every proposal respects your stack and patterns. See [Customization](customization.md#project-configuration).
+- **克制把一切都补齐的冲动。** 为你不改动的代码写 specs 感觉很有产出，通常却不是。那些 specs 会过时，因为没什么逼它们跟上现实。让真实的 change 驱动你的 specs。
+- **让早期 change 保持小。** 头几个 change 一半是为了学节奏，一半是为了交付。范围收紧能让循环快、教训便宜。
+- **把 `openspec/` 提交进 git。** 你的 specs 与归档应与它们描述的代码一起纳入版本控制。
+- **给 AI 上下文。** 在约定很强的大代码库上，填好 `openspec/config.yaml` 的 `context:`，让每份 proposal 都尊重你的技术栈与模式。见[定制](customization.md#project-configuration)。
 
-## Where to go next
+## 接下来去哪
 
-- [Explore First](explore.md) - the key habit for understanding code before you change it
-- [Getting Started](getting-started.md) - the full first-change walkthrough
-- [Editing & Iterating on a Change](editing-changes.md) - adjusting a change as you learn
-- [Concepts: Delta Specs](concepts.md#delta-specs) - why deltas make brownfield work clean
-- [Customization](customization.md) - teach OpenSpec your project's conventions
+- [先探索](explore.md) —— 改动代码前先理解它的关键习惯
+- [快速开始](getting-started.md) —— 第一个 change 的完整走查
+- [编辑与迭代一个 change](editing-changes.md) —— 随着你的认识调整 change
+- [概念：增量 specs](concepts.md#delta-specs) —— 为什么增量让棕地工作变干净
+- [定制](customization.md) —— 把你的项目约定教给 OpenSpec

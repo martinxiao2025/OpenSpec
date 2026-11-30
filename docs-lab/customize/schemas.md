@@ -1,24 +1,24 @@
 # Schemas
 
-> Change what OpenSpec produces: the artifacts, their order, and their templates.
+> 改变 OpenSpec 产出什么：产物、它们的顺序，以及模板。
 
-A schema defines what a change proposal produces: which artifacts, in what order, from which templates. For example, [spec-driven](../reference/schemas/spec-driven/index.md), the default bundled schema, produces these four in roughly this order, each building on what came before:
+一个 schema 定义 change 提案产出什么：哪些产物、按什么顺序、基于哪些模板。例如内置的默认 schema [spec-driven](../reference/schemas/spec-driven/index.md)，大致按下面的顺序产出这四样，每一件都建立在前一件之上：
 
 ```
 proposal → specs → design → tasks
 ```
 
-Fork a schema when you want these to be different documents, whether that means fewer of them, different names, or a different structure.
+当你希望这些变成不同的文档时——更少、改名，或者结构不同——就 fork 一个 schema。
 
-## Where schemas live
+## Schema 放在哪里
 
-OpenSpec looks for a schema in three places, in order, and uses the first one it finds:
+OpenSpec 会按顺序在三个地方查找 schema，并用第一个找到的：
 
-1. **Your project**: `openspec/schemas/`, committed with the repo so your whole team gets it.
-2. **Your machine**: `~/.local/share/openspec/schemas` on macOS and Linux (or under `$XDG_DATA_HOME` if you set it), or `%LOCALAPPDATA%\openspec\schemas` on Windows. Schemas here are available in every project you work in.
-3. **The package**: the built-ins, like `spec-driven`, ship inside openspec itself.
+1. **你的项目**：`openspec/schemas/`，随仓库一起提交，整个团队都能拿到。
+2. **你的机器**：macOS 和 Linux 上是 `~/.local/share/openspec/schemas`（如果你设置了 `$XDG_DATA_HOME`，则在它下面），Windows 上是 `%LOCALAPPDATA%\openspec\schemas`。这里的 schema 在你做的每个项目里都可用。
+3. **包内**：像 `spec-driven` 这样的内置 schema，随 openspec 本体一起发布。
 
-The same name can exist in more than one place, and the more specific location wins. `openspec schema which` shows which copy is in use:
+同一个名字可以存在于多个位置，越具体的位置优先。`openspec schema which` 会显示当前用的是哪一份：
 
 ```
 $ openspec schema which spec-driven
@@ -30,9 +30,9 @@ Shadows:
   package: .../openspec/schemas/spec-driven
 ```
 
-## What's in a schema
+## Schema 里有什么
 
-A schema is defined by a folder of plain files: one schema.yaml that declares the artifacts, and a template for each of them. Here's the built-in `spec-driven`:
+一个 schema 由一个纯文件文件夹定义：一份声明各产物的 schema.yaml，加上每个产物各一份模板。下面是内置的 `spec-driven`：
 
 ```
 spec-driven/
@@ -44,10 +44,10 @@ spec-driven/
     └── tasks.md
 ```
 
-- **schema.yaml**: declares each artifact, the file it generates, the template it starts from, what it requires first, and the instruction the agent receives when creating it. Every field's contract is in [schema.yaml](../reference/schemas/schema-yaml.md).
-- **templates/**: one markdown skeleton per artifact, which the agent fills in.
+- **schema.yaml**：声明每个产物、它生成的文件、起始模板、它首先依赖什么，以及智能体创建它时收到的指令。每个字段的约定见 [schema.yaml](../reference/schemas/schema-yaml.md)。
+- **templates/**：每个产物一份 markdown 骨架，由智能体填充。
 
-Here's the tasks artifact's entry in schema.yaml, trimmed:
+下面是 schema.yaml 里 tasks 产物的条目（已裁剪）：
 
 ```yaml
 artifacts:
@@ -62,18 +62,18 @@ artifacts:
       - design
 ```
 
-The built-in schemas ship inside the openspec package, so you never edit them in place. You get your own copy by forking.
+内置 schema 随 openspec 包一起发布，所以你永远不要原地编辑它们。想要自己的副本，就 fork。
 
-## Creating your own custom schema
+## 创建你自己的自定义 schema
 
-There are two ways to get your own schema:
+有两种方式得到自己的 schema：
 
-1. **Fork an existing schema** and edit your copy. Start here when an existing schema is close to what you want, because everything in it already works.
-2. **Start from scratch** when none of them fit, scaffolding an empty schema with `openspec schema init`.
+1. **Fork 一个已有的 schema**，然后编辑你的副本。当已有 schema 已经接近你想要的样子时，从这里开始，因为里面的一切都已经能跑。
+2. **从零开始**：当没有一个合适时，用 `openspec schema init` 搭一个空 schema。
 
-### Fork an existing schema
+### Fork 一个已有的 schema
 
-1. Fork the schema you want to start from, running from your project root:
+1. 在项目根目录下，fork 你想作为起点的 schema：
 
    ```console
    $ openspec schema fork spec-driven
@@ -85,31 +85,31 @@ There are two ways to get your own schema:
    Destination: /your-project/openspec/schemas/spec-driven-custom
    ```
 
-   Pass a second argument to pick the name (`openspec schema fork spec-driven team-flow`). Names are kebab-case.
+   传第二个参数可以指定名字（`openspec schema fork spec-driven team-flow`）。名字用 kebab-case。
 
-2. Edit the copy: schema.yaml and the templates. [Editing your fork](#editing-your-fork) covers what to change.
+2. 编辑副本：schema.yaml 和各模板。[编辑你的 fork](#editing-your-fork)讲的是该改什么。
 
-3. Validate it:
+3. 校验它：
 
    ```bash
    openspec schema validate spec-driven-custom
    ```
 
-   This is the one command that catches a broken schema (missing templates, bad YAML, dependency cycles) before you're in the middle of a change.
+   这是唯一能在你陷入 change 中途之前，就抓出坏 schema（缺模板、YAML 写错、依赖成环）的命令。
 
-4. Point your project at it in openspec/config.yaml. This step is yours to do because fork leaves config.yaml untouched:
+4. 在 openspec/config.yaml 里让项目指向它。这一步得由你来做，因为 fork 不会碰 config.yaml：
 
    ```yaml
    schema: spec-driven-custom
    ```
 
-5. New change proposals now follow your schema. Changes created earlier keep the schema they started with.
+5. 新的 change 提案从此遵循你的 schema。更早创建的 change 仍保留它们当初使用的 schema。
 
-To replace the default everywhere without touching config.yaml, fork to the same name: `openspec schema fork spec-driven spec-driven`. Your project's copy then shadows the built-in, as [Where schemas live](#where-schemas-live) explains.
+如果想把默认 schema 在所有地方都替换掉，又不想碰 config.yaml，就 fork 成相同的名字：`openspec schema fork spec-driven spec-driven`。这时你项目的副本会遮蔽内置的那份，原因见[Schema 放在哪里](#where-schemas-live)。
 
-### Start from scratch
+### 从零开始
 
-`openspec schema init` scaffolds a new schema instead of copying one:
+`openspec schema init` 会搭建一个新 schema，而不是复制一份：
 
 ```console
 $ openspec schema init lite --description "Lite flow" --artifacts proposal,tasks
@@ -119,20 +119,20 @@ Schema created at: /your-project/openspec/schemas/lite
 Artifacts: proposal, tasks
 ```
 
-The scaffold is bare. Artifacts come from the built-in four ids only, and the generated templates carry no instructions, so the agent gets less guidance until you write your own. From there the fork steps apply unchanged: validate it, then point config.yaml at it.
+脚手架是空壳。产物只能取内置的四个 id，生成的模板不带任何指令，所以在你自己写好之前，智能体得到的指引更少。之后 fork 的步骤照用：先校验，再让 config.yaml 指向它。
 
-## Editing your fork
+## 编辑你的 fork
 
-A fork has two kinds of files to edit:
+fork 里有两类文件要改：
 
-- **templates/** change the skeleton of each document. Add a section to the tasks template and every new tasks.md starts with it. Keep the `#` title on the first line: the artifact inherits it, so every generated file opens as a titled document.
-- **schema.yaml** changes the workflow itself: which artifacts exist, what each one requires first, and the instruction the agent gets when creating it.
+- **templates/** 改变每份文档的骨架。往 tasks 模板里加一节，之后每个新的 tasks.md 都会以它开头。第一行的 `#` 标题要保留：产物会继承它，所以每个生成的文件都是一个带标题的文档。
+- **schema.yaml** 改变工作流本身：存在哪些产物、每个产物首先依赖什么，以及智能体创建它时收到的指令。
 
-For example, to drop the design document for a leaner flow:
+例如，为了追求更精简的流程而删掉 design 文档：
 
-1. Delete the `design` entry from schema.yaml.
-2. Remove `design` from the `requires` list of `tasks`.
-3. Validate:
+1. 从 schema.yaml 中删除 `design` 条目。
+2. 从 `tasks` 的 `requires` 列表里移除 `design`。
+3. 校验：
 
    ```console
    $ openspec schema validate spec-driven-custom
@@ -140,31 +140,31 @@ For example, to drop the design document for a leaner flow:
    ✓ Schema 'spec-driven-custom' is valid
    ```
 
-Skip step 2 and validate catches it:
+跳过了第 2 步的话，校验会抓出来：
 
 ```console
 ✗ Schema 'spec-driven-custom' has errors:
   error: Invalid dependency reference in artifact 'tasks': 'design' does not exist
 ```
 
-Validate after every hand-edit. A broken schema otherwise surfaces in the middle of a change, when a workflow asks for a file that isn't there. Like config.yaml, schema edits reach the agent on the next run.
+每次手改之后都要校验。否则坏 schema 会在 change 进行到一半、工作流索要一个并不存在的文件时暴露出来。和 config.yaml 一样，schema 的编辑会在下一次运行时到达智能体。
 
-## A fork is a snapshot
+## Fork 是一份快照
 
-`openspec update` refreshes the installed skills, and it never touches `openspec/schemas/`. Your fork keeps working exactly as you left it, which also means it stops receiving improvements when the built-in schema evolves. To pick those up later, fork the built-in again under a new name and port the differences across.
+`openspec update` 会刷新已安装的 skills，但从不碰 `openspec/schemas/`。你的 fork 会完全按你留下的样子继续工作，这也意味着当内置 schema 演进时，它不会再收到改进。以后想吸收这些改进，就用新名字再 fork 一次内置 schema，再把差异移植过来。
 
-## Sharing schemas
+## 共享 schema
 
-Sharing a schema means copying its folder.
+共享一个 schema 就是把它的文件夹复制过去。
 
-- **With your team**: commit `openspec/schemas/` and everyone on the repo uses it.
-- **Across your projects**: put the folder in the user-level directory from [Where schemas live](#where-schemas-live).
-- **From the community**: the [community catalog](https://github.com/Fission-AI/OpenSpec/blob/main/docs/customization.md#community-schemas) lists shared schemas. Copy one into `openspec/schemas/<name>` and it works like your own.
+- **在团队里**：提交 `openspec/schemas/`，仓库里的每个人都会用上。
+- **跨你的多个项目**：把文件夹放进[Schema 放在哪里](#where-schemas-live)里提到的用户级目录。
+- **来自社区**：[社区目录](https://github.com/Fission-AI/OpenSpec/blob/main/docs/customization.md#community-schemas)列出了共享的 schema。复制一个到 `openspec/schemas/<name>`，它就能像你自己的一样工作。
 
-We're working on a schema registry, public and private, so schemas can be installed by name instead of copied by hand.
+我们正在做一个 schema registry（公开的和私有的），让 schema 可以按名字安装，而不用手工复制。
 
-### Use OpenSpec with Superpowers
+### 配合 Superpowers 使用 OpenSpec
 
-The community-maintained [`superpowers-bridge`](https://github.com/JiangWay/openspec-schemas/tree/main/superpowers-bridge) schema connects OpenSpec artifacts to [Superpowers](https://github.com/obra/superpowers) execution skills. Follow the bridge's installation and compatibility notes before copying it into your project.
+社区维护的 [`superpowers-bridge`](https://github.com/JiangWay/openspec-schemas/tree/main/superpowers-bridge) schema 把 OpenSpec 产物接到 [Superpowers](https://github.com/obra/superpowers) 的执行 skills 上。把它复制进你的项目之前，先读这个 bridge 的安装与兼容性说明。
 
-The bridge is released outside OpenSpec. OpenSpec does not test or version its Superpowers integration.
+该 bridge 在 OpenSpec 之外独立发布。OpenSpec 不对它的 Superpowers 集成做测试或版本管理。

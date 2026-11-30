@@ -1,14 +1,12 @@
-# Overview
+# 总览
 
-TODO: this page is being rewritten from scratch.
+TODO：本页正在从零重写。
 
-<!-- Emptied 2026-08-21. The previous skeleton (section headings, narrative beats, and
-the diagram-options gallery) was cleared so the page starts clean. The old goal line
-("OpenSpec gives you and your coding agent a shared, reviewable plan before code is
-written") was dropped as too weak a pitch: the rewrite should sell keeping larger
-features on track and aligned (teams, git-native artifacts, intended behavior matching
-implemented behavior, the control-loop framing). The brief is in docs-lab/Notes.md
-under "Start > Overview". The diagram candidates (docs-lab/diagrams/) were deleted
-with the gallery; recover them from git history if the rewrite wants a starting point.
-README rules that still bind the rewrite: the loop appears here as pitch only, copy and
-no explanation; the quickstart is its one teacher. -->
+<!-- 2026-08-21 清空。此前的骨架（章节标题、叙述节拍和图表候选画廊）已被清除，
+让这一页从干净状态开始。旧的目标句（"OpenSpec 为你的编码智能体提供一份共享、
+可评审的计划，在代码写出来之前"）因为卖点太弱被舍弃：重写应当推销"让更大的功能
+保持正轨并对齐"（团队、git 原生产物、意图行为与实现行为一致、控制回路的框架）。
+写作纲要在 docs-lab/Notes.md 的 "Start > Overview" 下。图表候选（docs-lab/diagrams/）
+已随画廊一起删除；如果重写需要一个起点，可以从 git 历史里找回。
+仍然约束这次重写的 README 规则：循环在这里只作为卖点出现，只给文案、不做解释；
+快速上手是它唯一的讲授者。 -->

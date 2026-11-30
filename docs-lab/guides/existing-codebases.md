@@ -1,13 +1,13 @@
-# Existing codebases
+# 已有代码库
 
-> Bring OpenSpec to a codebase with a lot of code and no specs: where to start, what to backfill, and how specs grow from there.
+> 把 OpenSpec 带进一个代码很多、却没有 spec 的代码库：从哪里开始、补什么，以及 specs 如何从这里生长。
 
-<!-- Skeleton: headings only. Rescoped 2026-08-11: the page is the adoption guide for legacy codebases (a lot of code, no specs), not just the backfill task; "Specs for existing code" is now one section. The opening section owns "you don't need specs first": the quickstart runs on an existing repo as-is, and specs accumulate through changes. Source: docs/existing-projects.md. When prose lands, reshape to the Guides skeleton (one-line what, quickstart link, 80% path, Advanced). -->
+<!-- 骨架：仅有标题。2026-08-11 重新界定范围：本页是旧代码库（代码多、无 specs）的采用指南，而不只是补写任务；"为已有代码写 specs"现在是其中一节。开头一节负责"你不必先有 specs"：快速上手可以直接跑在已有仓库上，specs 会随着 change 累积。来源：docs/existing-projects.md。正文落地时，按 Guides 骨架重塑（一句话说明、快速上手链接、80% 路径、进阶）。 -->
 
-## Start with a change
+## 从一个 change 开始
 
-## Specs for existing code
+## 为已有代码写 specs
 
-## Working from a PRD
+## 从 PRD 出发
 
-## Organizing specs as they grow
+## specs 增长时如何组织

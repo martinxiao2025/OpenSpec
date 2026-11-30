@@ -1,31 +1,31 @@
-# Core Concepts at a Glance
+# 核心概念速览
 
-**OpenSpec is a lightweight agreement layer between you and your AI.** You write down what a change should do, the AI drafts the details, you both look at the same plan, and only then does code get written. This page is the whole mental model on one screen. When you want the long version, [Concepts](concepts.md) has it.
+**OpenSpec 是你和你的 AI 之间一层轻量的契约层。** 你写下某个 change 应该做什么，AI 草拟细节，你们一起看同一份计划，然后才写代码。本页是整幅心智模型的一屏版。想看长版，见[概念](concepts.md)。
 
-Here's the entire idea in five words: **agree first, then build confidently.**
+整个想法就五个字：**先对齐，再放心建。**
 
-## The five ideas
+## 五个想法
 
-Everything in OpenSpec is built from five concepts. Learn these and the rest is detail.
+OpenSpec 的一切都由五个概念搭成。学会它们，其余都是细节。
 
-**1. Specs are the truth.** A spec describes how your system behaves *right now*. It lives in `openspec/specs/`, organized by domain (`auth/`, `payments/`, `ui/`). Specs are made of requirements ("the system SHALL expire sessions after 30 minutes") and scenarios (concrete given/when/then examples). Think of specs as the single agreed-upon answer to "what does this software do?"
+**1. Specs 是真相。** 一个 spec 描述你的系统*此刻*如何行为。它住在 `openspec/specs/`，按领域组织（`auth/`、`payments/`、`ui/`）。specs 由需求（「系统 SHALL 在 30 分钟后使会话过期」）和场景（具体的 given/when/then 例证）构成。把 specs 理解为对「这个软件做什么」唯一公认的答案。
 
-**2. A change is one unit of work.** When you want to add, modify, or remove behavior, you create a change: a folder in `openspec/changes/` holding everything about that work in one place. A proposal, a design, a task list, and the spec edits. One change, one folder, one feature.
+**2. 一个 change 是一个工作单元。** 当你想增加、修改或移除行为时，你创建一个 change：`openspec/changes/` 里的一个文件夹，把那件工作的一切集中在一处。一份 proposal、一份 design、一份任务清单，加上 spec 改动。一个 change，一个文件夹，一个特性。
 
-**3. Delta specs describe what's changing, not the whole world.** Inside a change, you don't rewrite the entire spec. You write a small delta: `ADDED` this requirement, `MODIFIED` that one, `REMOVED` this other one. This is the trick that makes OpenSpec good at editing existing systems, not just green-field ones. You describe the diff, not the destination.
+**3. 增量 specs 描述*变的是什么*，而非整个世界。** 在一个 change 内，你不重写整份 spec，而是写一小段增量：`ADDED` 这条需求，`MODIFIED` 那条，`REMOVED` 另一条。正是这一招让 OpenSpec 擅长编辑既有系统，而不只是全新系统。你描述差异，而不是目的地。
 
-**4. Artifacts build on each other.** A change contains a few documents, created in a natural order, each feeding the next:
+**4. 产物逐层搭建。** 一个 change 含几份文档，按自然顺序创建，各自喂养下一份：
 
 ```text
 proposal ──► specs ──► design ──► tasks ──► implement
-   why        what       how       steps      do it
+   为什么      做什么      怎么做      步骤       去做
 ```
 
-You can revisit any of them at any time. They're enablers, not gates. (More on that below.)
+你随时可以回头改其中任何一个。它们是助推器，不是闸门。（下面再谈这点。）
 
-**5. Archiving folds the change back into the truth.** When the work is done, you archive the change. Its delta specs merge into your main specs, and the change folder moves to `changes/archive/` with a date stamp. Now your specs describe the new reality, and you're ready for the next change. The cycle closes.
+**5. 归档把 change 折回真相。** 工作完成时，你归档该 change。它的增量 specs 并入你的主 specs，change 文件夹带着日期戳移到 `changes/archive/`。此时你的 specs 描述新的现实，你准备好迎接下一个 change。循环闭合。
 
-## The picture
+## 图示
 
 ```text
 ┌─────────────────────────────────────────────────────────────────┐
@@ -42,50 +42,50 @@ You can revisit any of them at any time. They're enablers, not gates. (More on t
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Two folders. `specs/` is what's true. `changes/` is what you're proposing. Archiving moves a proposal into truth.
+两个文件夹。`specs/` 是已成立的事实。`changes/` 是你在提议的东西。归档把一个提议移进真相。
 
-## The loop you'll actually run
+## 你实际会跑的循环
 
-In the default setup, your day looks like this. Optionally think it through first; then one command drafts the plan, you read it, the next builds it, and the last files it away.
+默认设置下，你的一天是这样。可以先把想法想透；然后一条命令草拟计划，你读它，下一条实施它，最后一条把它归入档案。
 
 ```text
-/opsx:explore                   →  (optional) think it through with the AI first
-/opsx:propose add-dark-mode     →  AI drafts proposal, specs, design, tasks
-        (you read and adjust the plan)
-/opsx:apply                     →  AI builds it, checking off tasks
-/opsx:archive                   →  specs updated, change archived
+/opsx:explore                   →  （可选）先和 AI 把它想透
+/opsx:propose add-dark-mode     →  AI 草拟 proposal、specs、design、tasks
+        （你读并调整计划）
+/opsx:apply                     →  AI 实施，逐项勾掉 tasks
+/opsx:archive                   →  specs 已更新，change 已归档
 ```
 
-**When in doubt, start by exploring.** `/opsx:explore` is a no-stakes thinking partner: it reads your code, lays out options, and turns a fuzzy idea into a concrete plan before any code gets written. It's the best antidote to an AI that will otherwise build *something* from a vague prompt. Already know exactly what you want? Skip straight to `/opsx:propose`. Either way, explore ships in the default profile, so it's always there. See the [Explore guide](explore.md).
+**拿不准时，从探索开始。** `/opsx:explore` 是一个零风险的思考伙伴：它读你的代码、摆出选项，并在任何代码被写出来之前把模糊的想法变成具体计划。对一个否则会从含糊提示开始建*点什么*的 AI 来说，这是最好的解药。已经清楚知道自己要什么？直接跳到 `/opsx:propose`。无论哪种，explore 都随默认 profile 发布，所以它总在。见[探索指南](explore.md)。
 
-Those are slash commands, typed in your AI assistant's chat. Setup (`openspec init`) happens in your terminal. If that split is new to you, read [How Commands Work](how-commands-work.md) first; it's the most common point of confusion.
+那些是斜杠命令，在你的 AI 助手对话里输入。设置（`openspec init`）发生在终端里。若这个分工对你陌生，先读[命令如何工作](how-commands-work.md)；这是最常见的困惑点。
 
-## "Enablers, not gates"
+## 「助推器，不是闸门」
 
-This phrase shows up everywhere in OpenSpec, so here's what it means in plain terms.
+这句话在 OpenSpec 里到处出现，这里用平常话说明它的意思。
 
-Old-school spec processes are waterfalls: finish planning, *then* you're allowed to implement, and going back is painful. OpenSpec refuses that. The order `proposal → specs → design → tasks` shows what becomes *possible* next, not what you're *forced* to do next.
+老派的 spec 流程是瀑布：做完规划，*然后*才被允许实施，回头很痛苦。OpenSpec 拒绝这样。顺序 `proposal → specs → design → tasks` 展示的是接下来*可能*发生什么，而不是接下来*被迫*做什么。
 
-Discover during implementation that the design was wrong? Edit `design.md` and keep going. Realize the scope should shrink? Update the proposal. Nothing locks. The dependencies exist only so the AI has the context it needs (you can't write good tasks without specs to base them on), not to box you in.
+实施中发现设计错了？改 `design.md` 继续。意识到范围该缩？更新 proposal。什么都不锁。依赖之所以存在，只为了让 AI 有它需要的上下文（没有 specs 作依据就写不出好 tasks），而不是为了把你框住。
 
-The strength here is honesty: real work is messy and iterative, and OpenSpec lets it be. The tradeoff is discipline: because nothing forces you forward, it's on you to keep a change focused rather than letting it sprawl. The [Workflows](workflows.md) guide has good habits for that.
+这里的力量在于诚实：真实工作是混乱而迭代的，OpenSpec 允许它如此。代价是自律：因为没什么逼你向前，让 change 保持聚焦而不蔓延就得靠你。[工作流](workflows.md)指南里有好习惯。
 
-## Why this is worth the small overhead
+## 为什么这点小开销值得
 
-Plain truth: OpenSpec adds a step. You write a short plan before building. So what do you get for it?
+实话：OpenSpec 多加了一步。动工前先写一份简短计划。那么你换来什么？
 
-- **You catch wrong turns before they cost you.** Fixing a misunderstanding in a one-paragraph proposal is free. Fixing it after the AI wrote 400 lines is not.
-- **The plan and the code stay in the same repo.** Six months later, the spec tells you (and the next AI session) why the system works the way it does.
-- **Changes are reviewable.** A change folder is a tidy package: read the proposal, skim the deltas, check the tasks. No archaeology through chat history.
-- **It fits existing codebases.** Deltas mean you can specify a change to a 50,000-line app without first documenting the whole thing.
+- **在错误转向付出代价之前抓住它。** 在一段话的 proposal 里修正误解是免费的。等 AI 写了 400 行再修就不是了。
+- **计划与代码留在同一个 repo。** 六个月后，spec 告诉你（以及下一个 AI 会话）系统为何如此工作。
+- **change 是可评审的。** 一个 change 文件夹是一包整洁的东西：读 proposal、扫增量、看 tasks。不必在聊天历史里做考古。
+- **它适配既有代码库。** 增量意味着你可以为五万行的应用规定一个 change，而不必先把整个应用文档化。
 
-And the honest tradeoff: for a truly trivial one-line fix, the ceremony may not pay off, and that's fine. OpenSpec is designed to be lightweight, but it isn't free. Use it where agreement matters, which turns out to be most of the time once you're working with an AI that will confidently build whatever you vaguely asked for.
+也说说诚实的代价：对一行真正的琐碎修复，这套仪式可能不划算，这没关系。OpenSpec 被设计成轻量，但它不是免费的。在「对齐」重要的地方用它——而一旦你和那个会自信地把你含糊要求的任何东西都建出来的 AI 共事，你会发现大多数时候都属于这种地方。
 
-## Where to go next
+## 接下来去哪
 
-- New here? [Getting Started](getting-started.md) walks the first change in full.
-- Not sure what to build yet? [Explore First](explore.md) is the place to start.
-- Confused about where commands run? [How Commands Work](how-commands-work.md).
-- Want the deep version of everything above? [Concepts](concepts.md).
-- Learn by example? [Examples & Recipes](examples.md).
-- Need a term defined? [Glossary](glossary.md).
+- 初来乍到？[快速开始](getting-started.md)完整走一遍第一个 change。
+- 还不确定要建什么？[先探索](explore.md)是起点。
+- 搞不清命令在哪运行？[命令如何工作](how-commands-work.md)。
+- 想要上面所有内容的深入版？[概念](concepts.md)。
+- 想按例子学？[示例与配方](examples.md)。
+- 需要某个术语的定义？[术语表](glossary.md)。

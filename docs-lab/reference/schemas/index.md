@@ -1,20 +1,20 @@
-# Overview
+# 总览
 
-> Every available workflow schema and the artifacts it defines.
+> 所有可用的工作流 schema，以及它们各自定义的产物。
 
-<!-- This group states the formats. How schemas shape artifacts and how to
-change or write one is customize/schemas.md's job. -->
+<!-- 这一组说明格式。schema 如何塑造产物、如何修改或编写
+schema，是 customize/schemas.md 的职责。 -->
 
-A schema defines which artifacts a change proposal produces, and in what order. On disk it's a folder with a schema.yaml in it. Every field of that file is on the [schema.yaml](schema-yaml.md) page.
+一个 schema 定义 change 提案产出哪些产物、按什么顺序。在磁盘上，它是一个包含 schema.yaml 的文件夹。该文件的每个字段都在 [schema.yaml](schema-yaml.md) 页面。
 
-## Available schemas
+## 可用的 schema
 
-One schema ships with the CLI:
+CLI 自带一个 schema：
 
-| Schema | Artifacts |
+| Schema | 产物 |
 |---|---|
-| [spec-driven](spec-driven/index.md) (default) | `proposal`, `specs`, `design`, `tasks` |
+| [spec-driven](spec-driven/index.md)（默认） | `proposal`、`specs`、`design`、`tasks` |
 
-A project can add its own schemas, and a machine can override globally. Where those folders live and which copy wins is in schema.yaml's [Location](schema-yaml.md#location) section.
+项目可以添加自己的 schema，机器级也可以全局覆盖。这些文件夹放在哪里、哪一份优先，见 schema.yaml 的[位置](schema-yaml.md#location)一节。
 
-In your terminal, [`openspec schemas`](../cli.md#openspec-schemas) prints every schema your project can see.
+在终端里，[`openspec schemas`](../cli.md#openspec-schemas)会打印你的项目能看到的所有 schema。

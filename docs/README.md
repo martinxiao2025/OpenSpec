@@ -1,118 +1,118 @@
-# OpenSpec Documentation
+# OpenSpec 文档
 
 > [!WARNING]
-> These pages are legacy and some are out of date. The current docs are at **[openspec.dev/docs](https://openspec.dev/docs)** (source: [`docs-lab/`](../docs-lab/)).
+> 这些页面是 legacy，部分内容已经过时。当前文档在 **[openspec.dev/docs](https://openspec.dev/docs)**（源：[`docs-lab/`](../docs-lab/)）。
 
-Welcome. This is the home for everything OpenSpec.
+欢迎。这里是 OpenSpec 一切的家。
 
-OpenSpec helps you and your AI coding assistant **agree on what to build before any code is written.** You describe the change, the AI drafts a short spec and a task list, you both look at the same plan, and then the work happens. No more discovering halfway through that the AI built the wrong thing.
+OpenSpec 帮你和你的 AI 编码助手**在任何代码写出之前就先对齐要建什么。** 你描述变更，AI 草拟一份简短 spec 和任务清单，你们一起看同一份计划，然后工作才开始。再也不必到一半才发现 AI 建错了东西。
 
-If you read nothing else, read these two pages:
+若你只读两页，读这两页：
 
-1. [Getting Started](getting-started.md): install, initialize, and ship your first change.
-2. [How Commands Work](how-commands-work.md): where you actually type `/opsx:propose` (hint: in your AI chat, not the terminal). This trips up almost everyone once.
+1. [快速开始](getting-started.md)：安装、初始化，并交付你的第一个 change。
+2. [命令如何工作](how-commands-work.md)：你实际在哪里输入 `/opsx:propose`（提示：在你的 AI 对话里，不是终端）。几乎每个人都会在这里绊一次。
 
-That second one matters more than it looks. OpenSpec has two halves: a command line tool you run in your terminal, and slash commands you give to your AI assistant. Knowing which is which saves you the most common moment of confusion.
+第二页比看上去更重要。OpenSpec 有两半：你在终端运行的一个命令行工具，以及你交给 AI 助手的斜杠命令。分清这两者，就能避开最常见的困惑时刻。
 
-> **The best habit to build first: when you're not sure what to build, start with `/opsx:explore`.** It's a no-stakes thinking partner that reads your code, weighs options, and sharpens a fuzzy idea into a concrete plan before any code gets written. The [Explore First](explore.md) guide makes the case.
+> **最该先养成的习惯：当你不太确定要建什么时，从 `/opsx:explore` 开始。** 它是零风险的思考伙伴，读你的代码、权衡选项，并在任何代码写出前把模糊的想法磨成具体计划。[先探索](explore.md)指南论证了这一点。
 
-## Pick your path
+## 选你的路径
 
-**I'm brand new.** Start with [Getting Started](getting-started.md), then skim the [Core Concepts at a Glance](overview.md). When something feels mysterious, the [FAQ](faq.md) and [Glossary](glossary.md) are nearby.
+**我完全是新手。** 从[快速开始](getting-started.md)入手，然后速览[核心概念速览](overview.md)。遇到看不懂的地方，[FAQ](faq.md) 与[术语表](glossary.md)就在旁边。
 
-**I have a problem but not a plan.** This is the common case, and it has a dedicated answer: [Explore First](explore.md). Use `/opsx:explore` to think it through with the AI before committing to anything.
+**我有问题但没计划。** 这是常见情形，且有专门的答案：[先探索](explore.md)。用 `/opsx:explore` 先和 AI 想透，再承诺任何事。
 
-**I have a big existing codebase.** You don't document all of it. [Using OpenSpec in an Existing Project](existing-projects.md) shows how to start on real, brownfield code without boiling the ocean.
+**我有一个庞大的既有代码库。** 你不必把全部文档化。[在既有项目中使用 OpenSpec](existing-projects.md) 展示如何在真实的棕地代码上起步，而不去煮沸整个海洋。
 
-**I just want to get it working.** [Install](installation.md), run `openspec init`, then read [How Commands Work](how-commands-work.md) so your first slash command lands in the right place. Or hand the setup to your assistant with the [AI-assisted install prompt](installation.md#install-with-your-ai-assistant).
+**我只想让它跑起来。** [安装](installation.md)，运行 `openspec init`，然后读[命令如何工作](how-commands-work.md)，让你的第一条斜杠命令落在正确的位置。或者用 [AI 辅助安装提示词](installation.md#install-with-your-ai-assistant)把设置交给你的助手。
 
-**I learn by example.** The [Examples & Recipes](examples.md) page walks through real changes start to finish: a small feature, a bug fix, a refactor, an exploration.
+**我按例子学。** [示例与配方](examples.md)页从头到尾走真实的 change：一个小特性、一个 bug 修复、一次重构、一次探索。
 
-**The AI just drafted a plan — now what?** Read it. [Reviewing a Change](reviewing-changes.md) shows the two-minute pass that catches a wrong turn while it's still cheap, and [Writing Good Specs](writing-specs.md) covers what a plan worth approving is made of.
+**AI 刚草拟了计划 —— 然后呢？** 读它。[评审一个 change](reviewing-changes.md)展示那两分钟的过一遍，在错误转向还很便宜的阶段抓住它；[写好 specs](writing-specs.md)讲一份值得批准的计划由什么构成。
 
-**I work on a team.** [OpenSpec on a Team](team-workflow.md) shows how a change maps onto a branch and a pull request, and how teammates review a plan before the code.
+**我在团队里工作。** [团队中的 OpenSpec](team-workflow.md)展示一个 change 如何映射到分支与 pull request，以及队友如何在代码之前评审计划。
 
-**I'm coming from the old workflow.** The [Migration Guide](migration-guide.md) explains what changed and why, and promises your existing work is safe.
+**我从旧工作流过来。** [迁移指南](migration-guide.md)解释改了什么、为什么，并承诺你已有的工作安全。
 
-**I want to bend it to my team's process.** [Customization](customization.md) covers project config, custom schemas, and shared context.
+**我想让它贴合我们团队的流程。** [定制](customization.md)涵盖项目配置、自定义 schema 和共享上下文。
 
-**Something's broken.** [Troubleshooting](troubleshooting.md) collects the failures people actually hit, with fixes.
+**有东西坏了。** [故障排查](troubleshooting.md)收集人们真实踩到的失败与修法。
 
-## The whole map
+## 完整地图
 
-### Start here
+### 从这里开始
 
-| Doc | What it gives you |
+| 文档 | 给你什么 |
 |-----|-------------------|
-| [Getting Started](getting-started.md) | Install, initialize, and run your first change end to end |
-| [Explore First](explore.md) | Use `/opsx:explore` to think through an idea before you commit |
-| [How Commands Work](how-commands-work.md) | Where slash commands run, what "interactive mode" means, terminal vs chat |
-| [Core Concepts at a Glance](overview.md) | The whole mental model on one page: specs, changes, deltas, archive |
-| [Installation](installation.md) | npm, pnpm, yarn, bun, Nix, a prompt that hands setup to your AI assistant, and how to verify it worked |
+| [快速开始](getting-started.md) | 安装、初始化，并端到端跑完第一个 change |
+| [先探索](explore.md) | 用 `/opsx:explore` 在承诺之前把想法想透 |
+| [命令如何工作](how-commands-work.md) | 斜杠命令在哪运行、「交互模式」是什么、终端与对话之别 |
+| [核心概念速览](overview.md) | 整幅心智模型一页讲完：specs、changes、增量、归档 |
+| [安装](installation.md) | npm、pnpm、yarn、bun、Nix、把设置交给 AI 助手的提示词，以及如何验证成功 |
 
-### Use it day to day
+### 日常使用
 
-| Doc | What it gives you |
+| 文档 | 给你什么 |
 |-----|-------------------|
-| [Workflows](workflows.md) | Common patterns and when to reach for each command |
-| [Examples & Recipes](examples.md) | Full walkthroughs of real changes, copy-pasteable |
-| [Writing Good Specs](writing-specs.md) | What a strong requirement and scenario look like, and how to right-size a change |
-| [Reviewing a Change](reviewing-changes.md) | The two-minute pass on a drafted plan before any code is written |
-| [OpenSpec on a Team](team-workflow.md) | How changes fit branches, pull requests, and review |
-| [Using OpenSpec in an Existing Project](existing-projects.md) | Adopting OpenSpec on a large brownfield codebase |
-| [Editing & Iterating on a Change](editing-changes.md) | Update artifacts, go back, reconcile manual edits |
-| [Commands](commands.md) | Reference for every `/opsx:*` slash command |
-| [CLI](cli.md) | Reference for every `openspec` terminal command |
+| [工作流](workflows.md) | 常见模式，以及何时该用哪条命令 |
+| [示例与配方](examples.md) | 真实 change 的完整走查，可直接复制粘贴 |
+| [写好 specs](writing-specs.md) | 强需求与场景长什么样，以及如何把 change 的规模定对 |
+| [评审一个 change](reviewing-changes.md) | 在任何代码写出前对草拟计划的两分钟过一遍 |
+| [团队中的 OpenSpec](team-workflow.md) | change 如何嵌进分支、pull request 与评审 |
+| [在既有项目中使用 OpenSpec](existing-projects.md) | 在大型棕地代码库上采用 OpenSpec |
+| [编辑与迭代一个 change](editing-changes.md) | 更新产物、回头修改、对齐手工编辑 |
+| [命令](commands.md) | 每条 `/opsx:*` 斜杠命令的参考 |
+| [CLI](cli.md) | 每条 `openspec` 终端命令的参考 |
 
-### Understand it deeply
+### 深入理解
 
-| Doc | What it gives you |
+| 文档 | 给你什么 |
 |-----|-------------------|
-| [Concepts](concepts.md) | The long-form explanation of specs, changes, artifacts, schemas, and archive |
-| [OPSX Workflow](opsx.md) | Why the workflow is fluid instead of phase-locked, plus an architecture deep dive |
-| [Glossary](glossary.md) | Every term defined in one place |
+| [概念](concepts.md) | specs、changes、产物、schema 与归档的长版解释 |
+| [OPSX 工作流](opsx.md) | 为什么工作流是流动的而非阶段锁定，外加架构深入剖析 |
+| [术语表](glossary.md) | 每个术语一处定义 |
 
-### Make it yours
+### 变成你自己的
 
-| Doc | What it gives you |
+| 文档 | 给你什么 |
 |-----|-------------------|
-| [Customization](customization.md) | Project config, custom schemas, shared context |
-| [Multi-Language](multi-language.md) | Generate artifacts in languages other than English |
-| [Supported Tools](supported-tools.md) | The 30+ AI tools OpenSpec integrates with, and where files land |
-| [Community Showcase](community.md) | Projects and resources built with and for OpenSpec |
+| [定制](customization.md) | 项目配置、自定义 schema、共享上下文 |
+| [多语言](multi-language.md) | 用英语之外的语言生成产物 |
+| [支持的工具](supported-tools.md) | OpenSpec 集成的 30+ AI 工具，以及文件落在哪 |
+| [社区展示](community.md) | 围绕 OpenSpec 构建的项目与资源 |
 
-### When you need help
+### 需要帮助时
 
-| Doc | What it gives you |
+| 文档 | 给你什么 |
 |-----|-------------------|
-| [FAQ](faq.md) | Quick answers to the questions people ask most |
-| [Troubleshooting](troubleshooting.md) | Concrete fixes for concrete failures |
-| [Migration Guide](migration-guide.md) | Moving from the legacy workflow to OPSX |
+| [FAQ](faq.md) | 人们最常问的问题的快速回答 |
+| [故障排查](troubleshooting.md) | 针对具体失败的具体修法 |
+| [迁移指南](migration-guide.md) | 从旧工作流迁移到 OPSX |
 
-### Coordinate across repos (beta)
+### 跨仓库协作（beta）
 
-| Doc | What it gives you |
+| 文档 | 给你什么 |
 |-----|-------------------|
-| [Stores: User Guide](stores-beta/user-guide.md) | Plan in its own repo when your work spans repos or teams |
-| [Agent Contract](agent-contract.md) | The machine-readable CLI surfaces agents drive |
+| [Stores：用户指南](stores-beta/user-guide.md) | 当工作横跨 repo 或团队时，让规划住在自己的 repo |
+| [Agent 契约](agent-contract.md) | agent 驱动的机器可读 CLI 接口 |
 
-## The thirty-second version
+## 三十秒版
 
 ```text
-1. Install        curl -fsSL https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/scripts/binary/install.sh | sh
-2. Initialize     cd your-project && openspec init
-3. Explore        (in your AI chat)  /opsx:explore           ← optional, but a great habit
-4. Propose        (in your AI chat)  /opsx:propose add-dark-mode
-5. Build          (in your AI chat)  /opsx:apply
-6. Archive        (in your AI chat)  /opsx:archive
+1. 安装        curl -fsSL https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/scripts/binary/install.sh | sh
+2. 初始化      cd your-project && openspec init
+3. 探索        （在你的 AI 对话里）  /opsx:explore           ← 可选，但极好的习惯
+4. 提案        （在你的 AI 对话里）  /opsx:propose add-dark-mode
+5. 实施        （在你的 AI 对话里）  /opsx:apply
+6. 归档        （在你的 AI 对话里）  /opsx:archive
 ```
 
-Steps 1 and 2 happen in your terminal (for Windows or npm, see [Installation](installation.md)). The rest happen in your AI assistant's chat. That split is the one thing worth memorizing, and [How Commands Work](how-commands-work.md) explains exactly why. Step 3 is optional, but starting with `/opsx:explore` when you're unsure is the habit most worth forming.
+第 1、2 步在你的终端（Windows 或 npm 见[安装](installation.md)）。其余在你的 AI 助手对话里。这个分工是唯一值得背下来的事，[命令如何工作](how-commands-work.md)解释了确切原因。第 3 步可选，但拿不准时从 `/opsx:explore` 开始，是最值得养成的习惯。
 
-## Where else to get help
+## 还能去哪里求助
 
-- **Discord:** [discord.gg/YctCnvvshC](https://discord.gg/YctCnvvshC) for questions, ideas, and help.
-- **GitHub Issues:** [github.com/Fission-AI/OpenSpec/issues](https://github.com/Fission-AI/OpenSpec/issues) for bugs and feature requests.
-- **`openspec feedback "your message"`** sends feedback straight from your terminal (it opens a GitHub issue).
+- **Discord：** [discord.gg/YctCnvvshC](https://discord.gg/YctCnvvshC)，提问、想法与帮助。
+- **GitHub Issues：** [github.com/Fission-AI/OpenSpec/issues](https://github.com/Fission-AI/OpenSpec/issues)，报 bug 与提特性请求。
+- **`openspec feedback "your message"`** 直接从终端发反馈（它会开一个 GitHub issue）。
 
-Found something in these docs that's wrong, stale, or confusing? That's a bug — open a [docs issue](https://github.com/Fission-AI/OpenSpec/issues/new?template=docs.yml).
+发现这些文档里有错、过时或费解的地方？那是 bug —— 开一个 [docs issue](https://github.com/Fission-AI/OpenSpec/issues/new?template=docs.yml)。

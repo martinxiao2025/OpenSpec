@@ -1,10 +1,9 @@
-# Workflow runs
+# 工作流运行
 
-> How a workflow run executes, from invocation to written artifacts.
+> 一次工作流运行如何执行，从调用到写出产物。
 
-<!-- WIP, on the todo list: this page is not written yet and is held back from the
-site (its entry is commented out in website/docs.sync.config.mjs, 2026-08-21). The file
-stays so the structure and inbound links survive; re-list it in the sync config once the
-prose lands. -->
+<!-- 进行中，在待办清单上：本页尚未撰写，并且暂时从站点隐藏
+（它的条目在 website/docs.sync.config.mjs 里被注释掉了，2026-08-21）。
+文件保留下来，是为了让结构和入站链接不消失；正文落地后再在同步配置里重新列出。 -->
 
-<!-- Skeleton: heading only. Split from reference/architecture.md on 2026-08-10. -->
+<!-- 骨架：仅有标题。2026-08-10 从 reference/architecture.md 拆出。 -->

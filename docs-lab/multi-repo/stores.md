@@ -1,76 +1,76 @@
-# Stores (beta)
+# Stores（beta）
 
-> Plan changes that span repositories: one store, many repos.
+> 规划跨仓库的 change：一个 store，多个仓库。
 
-OpenSpec normally lives inside one repo: an `openspec/` folder next to the code it plans. A store moves that folder into a repository of its own, and several code repos can share it.
+OpenSpec 通常住在一个仓库里：`openspec/` 文件夹紧挨着它所规划的代码。store 把这个文件夹搬进它自己的仓库，多个代码仓库可以共享它。
 
-After a one-time setup on each machine, commands like `status`, `new change`, and `archive` can work in the store from any directory.
+在每台机器上做一次性配置后，`status`、`new change` 和 `archive` 这类命令就能从任意目录操作该 store。
 
 ```
-         team-plans  (a store: OpenSpec in its own repo)
-         ├── .openspec-store/store.yaml   the store's name
+         team-plans  （一个 store：OpenSpec 在自己的仓库里）
+         ├── .openspec-store/store.yaml   store 的名称
          └── openspec/
              ├── specs/
              └── changes/
                    ▲
-                   │ set up once on each machine,
-                   │ shared by pushing and cloning like any repo
+                   │ 每台机器配置一次，
+                   │ 像普通仓库一样通过推送和克隆共享
      ┌─────────────┼─────────────┐
      │             │             │
  web-app       api-server     mobile-app
-(code repo)   (code repo)    (code repo)
+（代码仓库）  （代码仓库）    （代码仓库）
 ```
 
-You share a store with git, the same way you share code: commit, push, pull, and review it yourself. Specs and changes get branches and pull requests the same way code does.
+你用 git 共享 store，方式和共享代码一样：提交、推送、拉取，自己评审。specs 和 changes 也像代码一样获得分支和 Pull Request。
 
-## When you need one
+## 什么时候需要它
 
-Two common reasons to use a store:
+使用 store 的两个常见理由：
 
-- **Frontend and backend in separate repos**: one feature touches both, and the plan needs a single home instead of two halves.
+- **前端和后端在各自独立的仓库里**：一个功能同时涉及两边，计划需要一个统一的家，而不是各存一半。
 
   ```
-        shop-plans  (store)
-        └── openspec/changes/add-discounts/    one plan for the feature
+        shop-plans  （store）
+        └── openspec/changes/add-discounts/    这个功能的单一计划
                   ▲
         ┌─────────┴─────────┐
         │                   │
     storefront             api
-  (frontend repo)     (backend repo)
+  （前端仓库）        （后端仓库）
   ```
 
-- **One product, several client repos**: Android, iOS, and web ship from their own repos but share one expected behavior. A spec describes behavior, not implementation, so one spec serves all three.
+- **一个产品，多个客户端仓库**：Android、iOS 和 web 各自从自己的仓库发布，但共享同一份预期行为。spec 描述的是行为而不是实现，所以一份 spec 就能服务这三者。
 
   ```
-          product-specs  (store)
-          └── openspec/specs/checkout/spec.md    the expected behavior
+          product-specs  （store）
+          └── openspec/specs/checkout/spec.md    预期行为
                     ▲
       ┌─────────────┼─────────────┐
       │             │             │
   android-app    ios-app       web-app
-  (code repo)   (code repo)   (code repo)
+ （代码仓库）  （代码仓库）   （代码仓库）
   ```
 
-You can have more than one store, though we recommend keeping the count low.
+你可以有多个 store，不过我们建议数量越少越好。
 
-## Set up a store
+## 配置一个 store
 
-One person creates the store, then everyone else joins it.
+由一个人创建 store，其他人再加入。
 
-1. **Create the store** (one person, once per team). Run `openspec store setup` and answer the prompts:
+1. **创建 store**（每人团队做一次）。运行 `openspec store setup` 并回答提示：
 
    ```bash
-   # run from anywhere; it asks what to create and where
+   # 可在任意目录运行；它会问你要创建什么、放在哪里
    openspec store setup
    ```
    
-   It asks three questions:
+   它会问三个问题：
    
-   - **Store name**: `team-plans`
-   - **Where should this store live?**: pre-filled with `~/openspec/<name>`, press Enter to accept it or type another path
-   - **Create this store?**: shows what it's about to make, answer `Yes`
+   - **Store 名称**：`team-plans`
+   - **这个 store 放在哪里？**：预填为 `~/openspec/<name>`，按回车接受，或输入其他路径
+   - **要创建这个 store 吗？**：展示即将创建的内容，回答 `Yes`
    
-   Then it reports what it created:
+   然后它会报告创建了什么：
    
    ```yaml
    Store ready: team-plans
@@ -83,24 +83,24 @@ One person creates the store, then everyone else joins it.
    Share this store by committing and pushing it like any Git repo.
    ```
 
-2. **Push it to your git host.** Create an empty `team-plans` repo on your host first. Setup doesn't add a git remote, so connect the store to that repo, then push:
+2. **推送到你的 git 托管平台。** 先在托管平台创建一个空的 `team-plans` 仓库。setup 不会添加 git remote，所以先把 store 连接到该仓库，再推送：
 
    ```bash
-   # connect the store to the empty repo on your git host
+   # 把 store 连接到 git 托管平台上的空仓库
    cd ~/openspec/team-plans
    git remote add origin git@github.com:acme/team-plans.git
 
-   # publish it
+   # 发布它
    git push -u origin main
    ```
    
-3. **Join the store** (every teammate, once per machine):
+3. **加入该 store**（每位队友、每台机器做一次）：
    
    ```bash
-   # get the store onto your machine
+   # 把 store 拉到你的机器上
    git clone git@github.com:acme/team-plans.git ~/openspec/team-plans
    
-   # tell OpenSpec where it lives
+   # 告诉 OpenSpec 它在哪里
    openspec store register ~/openspec/team-plans
    ```
 
@@ -111,12 +111,12 @@ One person creates the store, then everyone else joins it.
    Registry: registered
    ```
    
-   Registering tells your machine where this store lives. The store's name is already committed inside it, in `.openspec-store/store.yaml`. Setup registered the creator's copy, so only cloned copies need this step.
+   注册就是告诉你的机器这个 store 在哪里。store 的名称已经提交在它内部，位于 `.openspec-store/store.yaml`。setup 已经注册了创建者的副本，所以只有克隆出来的副本需要这一步。
    
-4. **Confirm it worked**, from any directory:
+4. **确认已生效**，从任意目录：
    
    ```bash
-   # any OpenSpec command reaches the store by name
+   # 任何 OpenSpec 命令都能按名字找到该 store
    openspec status --store team-plans
    ```
 
@@ -125,94 +125,94 @@ One person creates the store, then everyone else joins it.
    No active changes. Create one with: openspec new change <name> --store team-plans
    ```
    
-## Types of setups
+## 配置的几种形态
 
-OpenSpec has three setups. The rest of this page uses these names:
+OpenSpec 有三种配置形态。本页余下部分沿用这些叫法：
 
-- **repo-local**: OpenSpec inside your repo, no store. The default.
-- **store-only**: your repo keeps no specs or changes of its own. Everything lives in the store.
-- **store-optional**: your project has its own `openspec/` folder and also reaches a store when you ask.
+- **repo-local（仓库内）**：OpenSpec 在你的仓库里，不涉及 store。这是默认。
+- **store-only（仅 store）**：你的仓库不保留自己的 specs 或 changes，一切都在 store 里。
+- **store-optional（store 可选）**：你的项目有自己的 `openspec/` 文件夹，需要时也能访问某个 store。
 
-### The default: OpenSpec inside your repo (`repo-local`)
+### 默认：OpenSpec 在你的仓库里（`repo-local`）
 
-`openspec init` puts an `openspec/` folder next to your code, and that repo's specs and changes live there. No store is involved. This is the setup [Set up your project](../start/setup.md) teaches, and most projects never need another.
+`openspec init` 会在你的代码旁放一个 `openspec/` 文件夹，该仓库的 specs 和 changes 就住在那里。不涉及任何 store。这是[配置你的项目](../start/setup.md)教的形态，大多数项目永远不需要别的。
 
 ```
-web-app  (code repo)
+web-app  （代码仓库）
 └── openspec/
     ├── specs/
     └── changes/
 ```
 
-### OpenSpec outside your repo, in a store (`store-only`)
+### OpenSpec 在仓库之外，位于 store 里（`store-only`）
 
-The repo keeps no specs or changes of its own. Everything it plans lives in the store, and one line in the repo's config connects the two.
+仓库不保留自己的 specs 或 changes。它规划的一切都在 store 里，仓库配置里的一行把两者连起来。
 
-Common when one team builds all the repos and plans in one place. The [examples above](#when-you-need-one) all have this shape.
+当一个团队构建所有仓库并在同一处规划时，这很常见。[上面的例子](#when-you-need-one)都是这种形态。
 
 ```
-team-plans  (store)
+team-plans  （store）
 └── openspec/
-    ├── specs/       the repo's specs live here
-    └── changes/     its changes too
+    ├── specs/       该仓库的 specs 住在这里
+    └── changes/     它的 changes 也是
           ▲
-          │ store: team-plans   (the connecting line)
-web-app  (code repo)
+          │ store: team-plans   （连接的那一行）
+web-app  （代码仓库）
 └── openspec/
-    └── config.yaml    nothing else
+    └── config.yaml    别无他物
 ```
 
-### OpenSpec in your repo and in a store (`store-optional`)
+### OpenSpec 既在仓库里也在 store 里（`store-optional`）
 
-The repo stays repo-local for its own work, while the store holds the shared specs and changes. Inside the repo, OpenSpec uses your project's `openspec/` folder, and reaches the store only when you pass `--store`.
+仓库在自己的工作上保持 repo-local，而 store 持有共享的 specs 和 changes。在仓库内部，OpenSpec 使用你项目的 `openspec/` 文件夹，只有你传 `--store` 时才访问该 store。
 
-Common when a repo used OpenSpec before the store existed, or when a mostly independent repo only occasionally touches shared work.
+当某个仓库在 store 出现之前就用了 OpenSpec，或一个基本独立的仓库只是偶尔碰共享工作时，这很常见。
 
 ```
-team-plans  (store)
-└── openspec/          the shared specs and changes
+team-plans  （store）
+└── openspec/          共享的 specs 和 changes
           ▲
-          │ only when you pass --store team-plans
-web-app  (code repo)
-└── openspec/          this repo's own
+          │ 仅当你传 --store team-plans 时
+web-app  （代码仓库）
+└── openspec/          本仓库自己的
     ├── config.yaml
     ├── specs/
     └── changes/
 ```
 
-A repo can start repo-local and move its specs and changes into the store later. [Move a repo's specs and changes into the store](#move-a-repos-specs-and-changes-into-the-store) shows how.
+一个仓库可以从 repo-local 起步，之后再把自己的 specs 和 changes 搬进 store。[把仓库的 specs 和 changes 搬进 store](#move-a-repos-specs-and-changes-into-the-store)说明了怎么做。
 
-## Where artifacts get created when using stores
+## 使用 store 时产物创建在哪里
 
-When you use a store, OpenSpec also has to decide where the artifacts get created. It depends on your setup:
+使用 store 时，OpenSpec 还要决定产物创建在哪里。这取决于你的配置形态：
 
-- **store-only** (your project only writes to the store): every artifact is created in the store. The `store:` line below records that.
-- **store-optional** (your project has its own `openspec/` folder and also uses a store): artifacts are created in your project, unless you name the store in your request or pass `--store` for that change. Your agent then carries the flag through the rest of the workflow.
+- **store-only**（你的项目只写入 store）：每个产物都创建在 store 里。下面提到的 `store:` 行就记录这一点。
+- **store-optional**（你的项目有自己的 `openspec/` 文件夹，也使用某个 store）：产物创建在你的项目里，除非你在请求里点名该 store，或为那个 change 传了 `--store`。之后你的智能体会在工作流的其余部分一直带着这个参数。
 
-OpenSpec writes artifacts to one of two places: your project's `openspec/` folder, or the store's. It picks in this order, and the first option that applies wins:
+OpenSpec 把产物写到两处之一：你项目的 `openspec/` 文件夹，或 store 的。它按下面的顺序选择，第一个适用的胜出：
 
-1. **`--store <id>` on a command.** Always wins, from any directory.
-2. **Your project's `openspec/` folder.** If your project has its own `specs/` or `changes/` folders, OpenSpec uses them.
-3. **The `store:` line in your project.** How a store-only project records its store.
-4. **`defaultStore` on your machine.** The fallback when none of the above applies.
+1. **命令上的 `--store <id>`**。永远优先，任何目录下都成立。
+2. **你项目的 `openspec/` 文件夹**。如果项目有自己的 `specs/` 或 `changes/` 文件夹，OpenSpec 就用它们。
+3. **你项目里的 `store:` 行**。store-only 项目记录其 store 的方式。
+4. **你机器上的 `defaultStore`**。以上都不适用时的后备。
 
-If none of these applies and you have registered stores, the command fails and lists them. When one store's id matches your repo's name in its `origin` remote, the error names that store and the `store:` line that selects it. OpenSpec never picks a store by name on its own, because repos in different organizations can share a name.
+如果这些都不适用、而你又注册过 store，命令会失败并列出它们。当某个 store 的 id 与你仓库 `origin` remote 里的名字一致时，错误会点名该 store 以及选择它的 `store:` 行。OpenSpec 从不自行按名字挑选 store，因为不同组织下的仓库可能重名。
 
-When OpenSpec selects a store, it prints `Using OpenSpec root: ...` before the command output.
+当 OpenSpec 选中某个 store 时，它会在命令输出之前打印 `Using OpenSpec root: ...`。
 
-### The `store:` line (store-only projects)
+### `store:` 行（store-only 项目）
 
-Add one line to your project's `openspec/config.yaml`:
+在你项目的 `openspec/config.yaml` 里加一行：
 
 ```yaml
 # web-app/openspec/config.yaml
 store: team-plans
 ```
 
-Everything you or your agent run inside your project now uses the store, with no flag to type:
+此后你或你的智能体在项目里运行的一切都使用该 store，不用再敲参数：
 
 ```bash
-# inside web-app, connected
+# 在 web-app 里，已连接
 openspec status
 ```
 
@@ -221,59 +221,59 @@ Using OpenSpec root: team-plans (/Users/you/openspec/team-plans)
 No active changes. Create one with: openspec new change <name> --store team-plans
 ```
 
-- **Without the line**: run a plain command in a store-only project and OpenSpec stops with an error listing your registered stores.
-- **Commit it**: teammates who clone your project get the line too. They still need the store registered on their machine ([step 3 of Set up a store](#set-up-a-store)), or OpenSpec errors and tells them to register it.
-- **Next to real folders**: if your project also has `specs/` or `changes/` folders, OpenSpec uses those and ignores the line, with a warning.
+- **没有这一行**：在 store-only 项目里运行普通命令，OpenSpec 会停下并报错，列出你注册过的 store。
+- **提交它**：克隆你项目的队友也会拿到这一行。他们仍需在自己的机器上注册该 store（[配置 store 的第 3 步](#set-up-a-store)），否则 OpenSpec 会报错并让他们去注册。
+- **旁边有真实文件夹时**：如果项目同时还有 `specs/` 或 `changes/` 文件夹，OpenSpec 会使用那些并忽略该行，同时给出警告。
 
-### Install integrations in a store-only repo
+### 在 store-only 仓库里安装集成
 
-Run init from the code repo's root to install AI tool integration files without moving planning back into that repo:
+从代码仓库根目录运行 init，安装 AI 工具集成文件，同时不把规划搬回该仓库：
 
 ```bash
-# inside web-app, at the repository root
+# 在 web-app 里，位于仓库根目录
 openspec init --scope project --tools claude
 ```
 
-- **Integration files**: written in the code repo. Without `--scope project`, a new setup puts the skills on your machine instead and the repo gets none.
-- **`openspec/config.yaml`**: preserved byte-for-byte, including the `store:` line.
-- **`openspec/specs/` and `openspec/changes/`**: not created in the code repo.
+- **集成文件**：写在代码仓库里。不加 `--scope project` 时，新配置会把 skills 装到你机器上，仓库里什么也不会有。
+- **`openspec/config.yaml`**：逐字节保留，包括 `store:` 行。
+- **`openspec/specs/` 与 `openspec/changes/`**：不会在代码仓库里创建。
 
-OpenSpec refuses this command from a subdirectory of the code repo. Run it from the repository root.
+OpenSpec 拒绝在代码仓库的子目录里执行该命令。请从仓库根目录运行。
 
-OpenSpec also refuses `--language` here because the language belongs in the external store's config. Run init in the store root or edit that config directly.
+OpenSpec 在这里也会拒绝 `--language`，因为语言属于外部 store 的配置。请在该 store 的根目录运行 init，或直接编辑那份配置。
 
-### `defaultStore` on your machine
+### 你机器上的 `defaultStore`
 
-Set it once if every project you work in uses the same store. OpenSpec falls back to it when it finds no flag, no local `openspec/` folder, and no `store:` line:
+如果你参与的每个项目都使用同一个 store，设置一次即可。当它找不到参数、找不到本地 `openspec/` 文件夹、也找不到 `store:` 行时，OpenSpec 会回退到它：
 
 ```bash
-# use team-plans whenever nothing else names a store
+# 当别处都没有指名 store 时，使用 team-plans
 openspec config set defaultStore team-plans
 
-# undo it
+# 撤销
 openspec config unset defaultStore
 ```
 
-**Commands that stay local.** `init`, `update`, `templates`, `schemas`, and the `openspec schema` subcommands act on the current directory only and take no `--store`.
+**保持本地的命令。** `init`、`update`、`templates`、`schemas` 以及 `openspec schema` 子命令只作用于当前目录，不接受 `--store`。
 
-## Move a repo's specs and changes into the store
+## 把仓库的 specs 和 changes 搬进 store
 
-To take a repo from repo-local to store-only:
+要把一个仓库从 repo-local 变成 store-only：
 
-1. Move everything in the repo's `openspec/specs/` and `openspec/changes/` into the same folders in the store.
-2. Delete the now-empty folders, so the repo's `openspec/` folder holds only `config.yaml`.
-3. Add the `store:` line to that `config.yaml`.
+1. 把仓库 `openspec/specs/` 和 `openspec/changes/` 里的所有内容搬到 store 中相同的文件夹。
+2. 删除已经清空的文件夹，让仓库的 `openspec/` 里只剩 `config.yaml`。
+3. 在那份 `config.yaml` 里加上 `store:` 行。
 
-`openspec status` inside the repo now starts with `Using OpenSpec root: team-plans`.
+此后在仓库里运行 `openspec status`，会以 `Using OpenSpec root: team-plans` 开头。
 
-## Work in the store
+## 在 store 里工作
 
-The workflows don't change, for you or for your agent. Propose, apply, and archive run the way they always do. The only difference is where the artifacts get created, and [the section above](#where-artifacts-get-created-when-using-stores) covers that.
+工作流不会改变，对你和你的智能体都是如此。Propose、apply 和 archive 照常运行。唯一的差别是产物创建在哪里，[上一节](#where-artifacts-get-created-when-using-stores)讲的就是这个。
 
-Create a change from inside a store-only repo and it lands in the store:
+在 store-only 仓库里创建一个 change，它会落到 store 里：
 
 ```bash
-# inside web-app; the store: line routes this to team-plans
+# 在 web-app 里；store: 行会把它路由到 team-plans
 openspec new change add-login
 ```
 
@@ -284,14 +284,14 @@ Schema: spec-driven
 Next: openspec status --change add-login --store team-plans
 ```
 
-- **Where it went**: into the store repo, not next to your code.
-- **Sharing it**: the change exists only in your checkout until you commit and push the store repo. Teammates see it when they pull. The same goes for every artifact the workflows write.
-- **Paths in the docs**: wherever the docs show an `openspec/` path, in a store setup that folder is the store's.
+- **它去了哪里**：进了 store 仓库，而不是你代码旁边。
+- **如何共享**：在你提交并推送 store 仓库之前，这个 change 只存在于你的检出里。队友拉取后才能看到。工作流写入的每个产物都是如此。
+- **文档里的路径**：凡是文档展示 `openspec/` 路径的地方，在 store 配置下那个文件夹就是 store 的。
 
-When artifacts get created somewhere you didn't expect, `openspec doctor` checks your setup without changing anything and prints a fix for each finding:
+当产物创建到了你没预期的地方时，`openspec doctor` 会检查你的配置而不做任何改动，并针对每个发现打印修复方法：
 
 ```bash
-# check the current root and its stores
+# 检查当前根及其 store
 openspec doctor
 ```
 
@@ -307,13 +307,13 @@ References
   (none declared)
 ```
 
-`openspec context` lists the root and stores your current directory works with, when you want the same picture without the checks.
+想在不做检查的情况下看到同样的图景，用 `openspec context` 列出当前目录可用的根和 store。
 
-To open the store and a repo in one editor window, so your agent can read both, see [Worksets (beta)](worksets.md).
+如果想在一个编辑器窗口里同时打开 store 和某个仓库，让智能体两边都能读，见 [Worksets（beta）](worksets.md)。
 
-## Read specs from another store
+## 从另一个 store 读取 specs
 
-Your repo can keep its own `openspec/` folder and still let your agent read another store's specs. Declare that store under `references:` in the repo's `openspec/config.yaml`:
+你的仓库可以保留自己的 `openspec/` 文件夹，同时让智能体读取另一个 store 的 specs。在仓库的 `openspec/config.yaml` 的 `references:` 下声明该 store：
 
 ```yaml
 # api-server/openspec/config.yaml
@@ -321,9 +321,9 @@ references:
   - team-plans
 ```
 
-References are read-only. Your work stays in your repo, and the reference only changes what your agent is told.
+引用是只读的。你的工作留在你的仓库里，引用只改变智能体被告知的内容。
 
-When a workflow creates an artifact, its instructions gain an index of the referenced store's specs, each with a one-line summary and the exact command to fetch it:
+工作流创建产物时，它的指令会多出一份被引用 store 的 specs 索引，每项带一行摘要和拉取它的确切命令：
 
 ```xml
 <referenced_stores>
@@ -334,7 +334,7 @@ Store team-plans (/Users/you/openspec/team-plans):
 </referenced_stores>
 ```
 
-A reference can also carry the store's clone URL, for machines that don't have that store yet:
+引用还可以带上 store 的克隆 URL，供那些还没有该 store 的机器使用：
 
 ```yaml
 references:
@@ -342,7 +342,7 @@ references:
   - { id: design-system, remote: "git@github.com:acme/design-system.git" }
 ```
 
-With the URL declared, `openspec doctor` turns a missing store into a pasteable fix:
+声明了 URL 之后，`openspec doctor` 会把缺失的 store 变成一条可直接粘贴的修复：
 
 ```yaml
 # output wrapped to fit
@@ -353,8 +353,8 @@ References
          openspec store register '/Users/you/openspec/design-system' --id design-system
 ```
 
-## Beta limits
+## Beta 限制
 
-- **The shape may change**: command names, flags, and file formats can change between releases. Re-read this page after upgrading.
-- **No sync, by design**: OpenSpec never clones, pulls, or pushes. A stale checkout shows stale specs until you pull, and references are read from whatever is on disk.
-- **One checkout per store name**: registering a second folder under a name that's already registered fails, with a hint to run `openspec store unregister` first.
+- **形态可能变化**：命令名、参数和文件格式可能在不同版本之间改变。升级后请重读本页。
+- **有意不做同步**：OpenSpec 从不克隆、拉取或推送。过期的检出会显示过期的 specs，直到你拉取；引用也按磁盘上的内容读取。
+- **每个 store 名称一个检出**：用一个已注册的名称再注册第二个文件夹会失败，并提示先运行 `openspec store unregister`。

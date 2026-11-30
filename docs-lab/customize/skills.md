@@ -1,14 +1,14 @@
-# Customizing skills
+# 自定义 skills
 
-> Edit the installed skill prompts directly: what you can change, and what update overwrites.
+> 直接编辑已安装的 skill 提示词：你能改什么，以及 update 会覆盖什么。
 
-<!-- PARKED 2026-08-14 (README TODO): out of the page index, sidebar, and sync config.
-No good answer yet for edits surviving `openspec update`; the message map keeps
-"How should a user edit the installed skill prompts?" as a Gap. Skeleton below is
-the shape to revive. The honest page for the update-clobber caveat. -->
+<!-- 2026-08-14 搁置（见 README TODO）：已从页面索引、侧边栏和同步配置里移除。
+关于编辑如何在 `openspec update` 之后存活，目前还没有好答案；message-map 仍把
+"用户该如何编辑已安装的 skill 提示词？"记为缺口。下面的骨架是复活时的形状。
+这会是坦白说明 update 会覆盖编辑的那一页。 -->
 
-## What you can change
+## 你能改什么
 
-## What openspec update overwrites
+## openspec update 会覆盖什么
 
-## Supported alternatives
+## 受支持的替代方式

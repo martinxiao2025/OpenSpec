@@ -1,58 +1,58 @@
-# Upgrade to 2.0
+# 升级到 2.0
 
-> What changes in OpenSpec 2.0, and how to move a project over.
+> OpenSpec 2.0 有哪些变化，以及如何把一个项目迁移过来。
 
-Already on 2.0? [Upgrade to 2.1](upgrade-to-2-1.md) is the short page you need.
+已经在 2.0？你需要的是那篇更简短的通知：[升级到 2.1](upgrade-to-2-1.md)。
 
-To upgrade from 1.x, update the CLI, then run `openspec update` in each project. OpenSpec refreshes its built-in skills and removes old generated commands. It keeps command files you edited.
+从 1.x 升级，先更新 CLI，然后在每个项目里运行 `openspec update`。OpenSpec 会刷新内置 skills，并移除旧的生成命令。你编辑过的命令文件会保留。
 
 > [!WARNING]
-> `update` replaces each built-in skill folder in `.agents/skills/` whole and keeps no copy. An edit you made inside one, and any file you added to it, is removed without a message. Save them first: [Skills you customized](#skills-you-customized). `openspec update --dry-run` shows what will change.
+> `update` 会整目录替换 `.agents/skills/` 里的每个内置 skill 文件夹，不留备份。你在其中做过的编辑、以及你添加进该文件夹的任何文件，都会被静默删除。请先保存：[你自定义过的 skills](#skills-you-customized)。`openspec update --dry-run` 会展示将要发生的改动。
 
-## What changes
+## 有什么变化
 
 | | 1.x | 2.0 |
 |---|---|---|
-| Where skills live | A copy in each tool's own folder | One copy in `.agents/skills/`, with links for tools that need them |
-| Command files (`/opsx:propose`) | Installed beside the skills | Gone. Use the skills, which do the same work |
-| The `delivery` setting | Skills, commands, or both | Retired: everything is skills |
-| Amazon Q Developer | Prompt files and skills | Retired: it can't load skills. `update` removes its OpenSpec files; use Kiro |
+| skills 存放位置 | 每个工具自己的文件夹里各一份 | `.agents/skills/` 里一份，需要时给各工具建链接 |
+| 命令文件（`/opsx:propose`） | 与 skills 一起安装 | 已移除。改用 skills，它们做同样的事 |
+| `delivery` 设置 | skills、commands 或两者 | 已弃用：一切都是 skills |
+| Amazon Q Developer | 提示词文件和 skills | 已弃用：它无法加载 skills。`update` 会移除它的 OpenSpec 文件；请改用 Kiro |
 
-[Supported tools](../reference/supported-tools.md#where-skills-go) shows the new layout and which tools get links.
+[支持的工具](../reference/supported-tools.md#where-skills-go)展示了新的目录布局，以及哪些工具会得到链接。
 
-## Upgrade a project
+## 升级一个项目
 
-Commit your work first, so you can go back to it. That commit is also the only copy of any edit you made inside a skill in `.agents/skills/`. `git stash` can't hold the upgrade itself, because git can't stash a folder that became a link.
+先把你的工作提交，方便回退。这个提交也是你在 `.agents/skills/` 里某个 skill 内所做编辑的唯一副本。`git stash` 保存不了这次升级本身，因为 git 无法 stash 一个变成了链接的文件夹。
 
-**1. Update the CLI** the way you installed it ([Updating](../start/installation.md#updating)).
+**1. 更新 CLI**，按你当初的安装方式（见[更新](../start/installation.md#updating)）。
 
-**2. Run update in each project.** In your terminal:
+**2. 在每个项目里运行 update。** 在终端里：
 
 ```bash
 openspec update
 ```
 
-In a terminal it asks where to keep the skills. [Upgrade to 2.1](upgrade-to-2-1.md) covers both answers.
+在终端里它会问 skills 要放在哪里。[升级到 2.1](upgrade-to-2-1.md)讲了两种答案。
 
-**3. Commit the result.**
+**3. 提交结果。**
 
-Running `update` again changes nothing.
+再次运行 `update` 不会改变任何东西。
 
-## What update does
+## update 做了什么
 
-- **Project skills**: the installer writes to `.agents/skills/` and places each skill where the chosen tools can read it. On Windows it uses copies.
-- **Old skill copies**: the copies earlier versions wrote into each tool's folder are removed.
-- **Command files**: the command files earlier versions generated are removed.
-- **Old commands you edited**: update keeps them and lists them for review.
-- **Skills OpenSpec installs**: refreshed in place, as every 1.x update did. An edit inside one is replaced.
-- **Links**: never followed out of the project.
-- **Outside the project**: `update` changes only your global config, the list of projects OpenSpec keeps on your machine, and old OpenSpec prompts in `~/.codex/prompts/`. From 2.1 it also refreshes the global skills, if you installed them. It removes those prompts only with `--force` or after you confirm.
+- **项目内 skills**：安装器写入 `.agents/skills/`，并把每个 skill 放到所选工具能读取的位置。Windows 上使用副本。
+- **旧的 skill 副本**：早期版本写进各工具文件夹的副本会被移除。
+- **命令文件**：早期版本生成的命令文件会被移除。
+- **你编辑过的旧命令**：update 会保留它们并列出供你复核。
+- **OpenSpec 自己安装的 skills**：原地刷新，和每次 1.x 更新一样。其中的编辑会被替换。
+- **链接**：绝不会沿着链接跑到项目之外。
+- **项目之外**：`update` 只会改动你的全局配置、OpenSpec 在你机器上维护的项目列表，以及 `~/.codex/prompts/` 里的旧 OpenSpec 提示词。从 2.1 起，如果你装过全局 skills，它也会刷新它们。只有在 `--force` 或你确认之后，它才会删除那些提示词。
 
-## Old commands and their skills
+## 旧命令与对应的 skills
 
-Each 1.x command has a skill with the same instructions:
+每个 1.x 命令都有一个指令相同的 skill：
 
-| 1.x command | 2.0 skill |
+| 1.x 命令 | 2.0 skill |
 |---|---|
 | `/opsx:propose` | `openspec-propose` |
 | `/opsx:explore` | `openspec-explore` |
@@ -67,11 +67,11 @@ Each 1.x command has a skill with the same instructions:
 | `/opsx:bulk-archive` | `openspec-bulk-archive-change` |
 | `/opsx:onboard` | `openspec-onboard` |
 
-You can also ask for the work ("propose a change to add dark mode"). To invoke a skill by name, type `/openspec-propose` in Claude Code and most other tools, or `$openspec-propose` in Codex. [Supported tools](../reference/supported-tools.md#support-matrix) lists the spelling for each tool.
+你也可以直接提需求（"提出一个添加深色模式的 change"）。要按名字调用 skill，在 Claude Code 和大多数其他工具里输入 `/openspec-propose`，在 Codex 里输入 `$openspec-propose`。[支持的工具](../reference/supported-tools.md#support-matrix)列出了各工具的写法。
 
-## Command files you edited
+## 你编辑过的命令文件
 
-`update` removes only command files that match what OpenSpec generated. It keeps one you changed and lists it:
+`update` 只移除与 OpenSpec 生成内容一致的命令文件。你改过的会保留并列出：
 
 ```
 Kept 1 command file that does not match what OpenSpec generated (likely edited):
@@ -79,70 +79,70 @@ Kept 1 command file that does not match what OpenSpec generated (likely edited):
 Move anything worth keeping into the skill, then delete by hand.
 ```
 
-Your tool may still show a kept file as a command. Delete it once you've moved what you need.
+你的工具可能仍会把保留下来的文件显示为命令。把需要的内容迁移走后，手动删除它。
 
-A project set up before 1.0 has older files, such as `.claude/commands/openspec/`. When they're unchanged from an earlier release, `update` removes them without asking. Otherwise it asks first, and a non-interactive run leaves them alone. With `--force` it removes them without asking, edited or not, so back them up first.
+在 1.0 之前配置的项目还有更早的文件，例如 `.claude/commands/openspec/`。当它们与更早的发布版本相比没有改动时，`update` 会直接移除而不询问。否则会先询问，非交互运行则不动它们。使用 `--force` 时，不管改没改都会直接移除，所以请先备份。
 
-## Skills you customized
+## 你自定义过的 skills
 
-Save edits to built-in skills before updating, along with any file you added inside a built-in skill folder. OpenSpec replaces each of those folders with the instructions for your CLI’s version.
+更新前，先保存对内置 skills 的编辑，以及你在内置 skill 文件夹里添加的任何文件。OpenSpec 会用你 CLI 版本对应的指令替换这些文件夹。
 
-To keep a customization across updates, put it somewhere `update` doesn't write:
+想让自定义内容跨更新保留，就放到 `update` 不会写入的地方：
 
-- **Project instructions**: `context` and `rules` in `openspec/config.yaml` give the agent your instructions without editing a skill ([Project config](../customize/project-config.md)).
-- **A skill of your own**: a skill with a different name from any built-in, such as `.agents/skills/team-propose/`. `update` never touches it.
+- **项目指令**：`openspec/config.yaml` 里的 `context` 和 `rules` 能把你的要求交给智能体，而不必编辑 skill（见[项目配置](../customize/project-config.md)）。
+- **你自己的 skill**：与任何内置 skill 都不同名的 skill，例如 `.agents/skills/team-propose/`。`update` 永远不碰它。
 
-## Set up Windows for committed links
+## 为提交链接配置 Windows
 
-The links are committed like any other file. A teammate on Windows needs two settings to check them out as links:
+链接会像其他文件一样被提交。Windows 上的队友需要两项设置，才能把它们检出为链接：
 
-**1. Turn on links in git.** In your terminal:
+**1. 在 git 里开启链接。** 在终端里：
 
 ```bash
 git config --global core.symlinks true
 ```
 
-Or clone with `git clone -c core.symlinks=true <url>`.
+或者用 `git clone -c core.symlinks=true <url>` 克隆。
 
-**2. Turn on Developer Mode** in Windows settings, so links can be created.
+**2. 在 Windows 设置里开启"开发人员模式"**，这样才能创建链接。
 
-Without these, each link checks out as a small text file. `openspec update` replaces it with a plain copy of the skill.
+没有这两项设置，每个链接检出后都是一个很小的文本文件。`openspec update` 会用一个普通的 skill 副本替换它。
 
-## Link a tool that OpenSpec doesn't
+## 链接一个 OpenSpec 未支持的工具
 
-Most tools read `.agents/skills/` directly. If yours reads only its own folder, [Link another tool](../reference/supported-tools.md#link-another-tool) shows the one command to point it at the shared copy.
+大多数工具直接读取 `.agents/skills/`。如果你的工具只读自己的文件夹，[链接另一个工具](../reference/supported-tools.md#link-another-tool)给出了把它指向共享副本的那一条命令。
 
-## Teams on mixed versions
+## 版本混用的团队
 
-Upgrade the team’s CLIs before switching a repo to global skills. Earlier CLIs only understand project skills. If teammates run different releases against the same installed skills, each update restores the instructions from that CLI’s own version.
+在把某个仓库切换到全局 skills 之前，先升级团队所有成员的 CLI。更早的 CLI 只认识项目内 skills。如果队友用不同版本操作同一套已安装 skills，每次 update 都会恢复成各自 CLI 版本对应的指令。
 
-## Skills you already installed globally
+## 你已经全局安装过的 skills
 
-**Installed the official skills with `npx skills add`?** Keep that install and run `openspec update`. It refreshes the built-in workflows for your profile.
+**用 `npx skills add` 安装过官方 skills？** 保留那次安装，直接运行 `openspec update`。它会按你的 profile 刷新内置工作流。
 
-**Set up global skills by hand?** Save any edits and move custom skills to their own names. Remove any links you made from the repo to your home folder before switching. Use `openspec init --scope global --tools <id>` to set up the tool’s supported paths.
+**手工配置过全局 skills？** 先保存所有编辑，并把自定义 skills 改成自己的名字。切换前，移除你从仓库指向主目录的任何链接。用 `openspec init --scope global --tools <id>` 配置该工具支持的路径。
 
-## Stay on 1.x
+## 继续留在 1.x
 
-You don't have to upgrade yet. 1.x keeps working as it is. Pin it the way you installed it.
+你不必马上升级。1.x 照原样继续可用。按你安装的方式把它固定住。
 
-On npm, in your terminal:
+npm 安装，在终端里：
 
 ```npm
 npm install -g @fission-ai/openspec@1
 ```
 
-With the standalone install, name the release ([Install options](../start/installation.md#install-options)):
+独立安装的话，指定发布版本（见[安装选项](../start/installation.md#install-options)）：
 
 ```bash
 curl -fsSL https://openspec.dev/cli/install.sh | OPENSPEC_VERSION=v1.17.0 sh
 ```
 
-On Windows (PowerShell):
+Windows（PowerShell）：
 
 ```powershell
 $env:OPENSPEC_VERSION = 'v1.17.0'
 irm https://openspec.dev/cli/install.ps1 | iex
 ```
 
-When `openspec update` offers to upgrade the CLI, decline. To stop the offer, set `OPENSPEC_NO_UPDATE_CHECK=1`.
+当 `openspec update` 提议升级 CLI 时，拒绝即可。想彻底不再提示，设置 `OPENSPEC_NO_UPDATE_CHECK=1`。

@@ -1,16 +1,16 @@
-# Examples
+# 示例
 
-> See what a good change looks like: real drafts, what review caught, and the fixes.
+> 看看一个好的 change 长什么样：真实草稿、评审发现了什么，以及怎么改。
 
-<!-- Skeleton: headings only. PARKED 2026-08-11: out of the README index and sync config. Contrived examples teach the wrong lesson for this product; the page waits for real archived changes from actual usage. Plan when revived: weak-vs-reviewed pairs (4) plus an archived-changes gallery. Earlier decisions still hold: slimmed in review round 2, purely example pairs; apply technique lives in guides/apply.md. -->
+<!-- 骨架：仅有标题。2026-08-11 搁置：已从 README 索引和同步配置里移除。为这个产品编造的示例会教错东西；本页等待来自真实使用的已归档 change。复活时的计划：弱稿与评审后成稿的对照（4 组）加上已归档 change 的展示。早先的决定仍然有效：第二轮评审时精简为纯粹的示例对照；实施技巧留在 guides/apply.md。 -->
 
 
-## Adding a feature to an undocumented codebase
+## 在没有任何规范的代码库里添加功能
 
-## Changing an API without breaking clients
+## 修改 API 又不破坏客户端
 
-## A behavior-preserving refactor
+## 保持行为不变的重构
 
-## A database migration with rollback
+## 带回滚的数据库迁移
 
-## Real archived changes
+## 真实的已归档 change

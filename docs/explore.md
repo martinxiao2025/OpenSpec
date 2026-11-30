@@ -1,127 +1,127 @@
-# Explore First
+# 先探索
 
-**`/opsx:explore` is your thinking partner. Reach for it whenever you have a problem but not yet a plan.** It investigates your codebase, weighs options with you, and clarifies what you actually want, all before a line of code is written. When the picture is clear, it hands off to `/opsx:propose`.
+**`/opsx:explore` 是你的思考伙伴。有题目但还没计划时就用它。** 它会研究你的代码库、与你一起权衡选项、弄清你真正想要什么，这一切都发生在任何一行代码写出之前。图景清楚后，它把接力棒交给 `/opsx:propose`。
 
-If you take one habit from these docs, take this one: **when you're not sure, explore before you propose.**
+若你只带走这些文档里的一个习惯，带走这个：**拿不准时，先探索再提案。**
 
-Here's why that matters. AI coding assistants are eager. Ask vaguely and they'll confidently build *something*, just maybe not the thing you needed. Explore is the cure. It's a no-stakes conversation where you and the AI figure out the right move together, so that by the time you propose, you're proposing the right thing.
+为什么这事重要。AI 编码助手很积极。你含糊地一问，它们就会自信地建*点什么*，只是可能不是你需要的东西。探索是解药。它是一场零风险的对话，你和 AI 一起找出正确的动作，于是等你提案时，你提的是正确的东西。
 
-## When to explore
+## 何时探索
 
-Explore is the right first step more often than people expect. Use it when any of these is true:
+探索作为第一步比人们预想的更常合适。以下任一成立时就用它：
 
-- You know the *problem* but not the *solution*. ("Pages feel slow." "Auth is a mess." "We keep getting duplicate orders.")
-- You're choosing between approaches and want the tradeoffs laid out against your actual code.
-- You're new to a codebase and need to understand how something works before you change it.
-- The requirements are fuzzy and you want to sharpen them before committing.
-- You suspect the work is bigger or smaller than it looks and want to scope it honestly.
+- 你知道*问题*但不知道*解法*。（「页面感觉慢。」「认证一团糟。」「我们老是收到重复订单。」）
+- 你在几种做法间选择，想看到针对你实际代码的取舍。
+- 你刚接触一个代码库，改动前需要先理解它如何工作。
+- 需求模糊，你想在承诺前把它们磨利。
+- 你怀疑这件工作比看上去更大或更小，想诚实地定范围。
 
-Skip explore only when you already know exactly what you want and how. In that case go straight to [`/opsx:propose`](commands.md#opsxpropose).
+只有当你已经确切知道自己要什么、怎么做时才跳过探索。那时直接去 [`/opsx:propose`](commands.md#opsxpropose)。
 
-## What it does (and doesn't)
+## 它做什么（与不做什么）
 
-Explore is a **conversation**, not a generator.
+探索是**一场对话**，不是生成器。
 
-**It does:**
-- Read and search your codebase to answer real questions.
-- Compare options and name the tradeoffs of each.
-- Draw diagrams to make a design legible.
-- Help you narrow a vague idea into a concrete, buildable scope.
-- Capture the exploration when you ask, or when you accept its offer: it scaffolds the change with `openspec new change` and writes the planning artifacts you named, or updates an existing change's artifacts.
-- Transition to `/opsx:propose` when you're ready.
+**它做：**
+- 读取并搜索你的代码库，回答真实的问题。
+- 比较选项，点明各自的取舍。
+- 画图，让设计变得易读。
+- 帮你把一个模糊想法收窄为具体、可实施的范围。
+- 在你要求、或你接受它的提议时，记录这次探索：它用 `openspec new change` 搭好 change 的骨架，并写出你点名的规划产物，或更新既有 change 的产物。
+- 你准备好时，转入 `/opsx:propose`。
 
-**It does not:**
-- Write or modify code. Explore never writes code, on any path, capture included.
-- Design or edit your schemas or templates. Shaping those is a change, not thinking.
-- Start a change or write an artifact on its own. It writes nothing unless you ask, or say yes when it offers, and then only what you agreed to, plus the setup files starting a change needs (see below).
-- Push you toward capturing. It offers when the thinking crystallizes; you decide.
+**它不做：**
+- 写或改代码。探索在任何路径上都不写代码，记录时也不写。
+- 设计或编辑你的 schema 或模板。塑造它们是 change，不是思考。
+- 自行开启 change 或写产物。除非你要求，或它提议时你答应，否则它什么都不写；写了也只写你同意的内容，加上开启一个 change 所需的设置文件（见下）。
+- 推你去记录。当思考成形时它会提议；由你决定。
 
-That's the point. Exploring costs you nothing and commits you to nothing until you say so. You can explore three dead ends, learn something from each, and only then propose the path that survived.
+这就是重点。探索不花你什么，在你点头之前也不把你绑定到什么。你可以探索三条死路，每条学到点东西，然后才提案那条活下来的路。
 
-## It's already installed
+## 它已经装好了
 
-Good news: `/opsx:explore` ships in the default **core** profile, right alongside `propose`, `apply`, `update`, `sync`, and `archive`. You don't need to enable anything. If OpenSpec is set up in your project, explore is ready in your AI chat. (As with all `/opsx:*` commands, you type it in your assistant's chat, not the terminal. See [How Commands Work](how-commands-work.md).)
+好消息：`/opsx:explore` 随默认 **core** profile 发布，与 `propose`、`apply`、`update`、`sync`、`archive` 并列。你不需要启用任何东西。若你的项目已设置 OpenSpec，探索在你的 AI 对话里就绪。（与所有 `/opsx:*` 命令一样，你在助手的对话里输入它，不是终端。见[命令如何工作](how-commands-work.md)。）
 
-## A full example
+## 一个完整例子
 
-Watch how a vague worry becomes a sharp, buildable change.
+看一个模糊的担忧如何变成一个锐利、可实施的 change。
 
 ```text
-You: /opsx:explore
+你: /opsx:explore
 
-AI:  What would you like to explore?
+AI: 你想探索什么？
 
-You: Our checkout sometimes creates duplicate orders. I don't know why
-     and I don't know how to fix it safely.
+你: 我们的结账流程有时会创建重复订单。我不知道为什么，
+    也不知道怎么安全地修。
 
-AI:  Let me dig into the checkout path...
-     [reads the order service, the payment webhook handler, and the
-      client submit logic]
+AI: 让我挖一下结账路径……
+    [读取订单服务、支付 webhook 处理器，以及
+     客户端提交逻辑]
 
-     Here's what I found. There are two ways a duplicate can happen:
+    我发现了这些。重复有两种产生方式：
 
-     1. The client can submit twice (double-click, retry on slow network).
-        Nothing debounces it.
-     2. The payment webhook can fire more than once, and the handler
-        creates an order each time. There's no idempotency key.
+    1. 客户端可能提交两次（双击、慢网络重试）。
+       没有任何机制去抖。
+    2. 支付 webhook 可能触发不止一次，而处理器
+       每次都创建一个订单。没有幂等键。
 
-     Cause #2 is the dangerous one: it can charge and fulfill twice.
+    原因 #2 更危险：它可能收款并履约两次。
 
-     Three ways to fix it, roughly in order of robustness:
-     - Idempotency key on the order-creation endpoint (handles both causes)
-     - Dedup on the webhook by payment-intent id (handles #2 only)
-     - Client-side debounce (handles #1 only, papers over the real bug)
+    有三种修法，大致按健壮性排序：
+    - 在订单创建端点上加幂等键（同时覆盖两种原因）
+    - 在 webhook 里按 payment-intent id 去重（只覆盖 #2）
+    - 客户端去抖（只覆盖 #1，掩盖真正的 bug）
 
-     Given your code already stores the payment-intent id, the
-     idempotency-key approach is a small change with the biggest payoff.
-     Want me to scope that?
+    鉴于你的代码已经存了 payment-intent id，
+    幂等键做法是改动小、收益最大的一种。
+    要我来给它定范围吗？
 
-You: Yes, let's do the idempotency key.
+你: 好，就做幂等键。
 
-You: /opsx:propose add-order-idempotency-key
+你: /opsx:propose add-order-idempotency-key
 
-AI:  Created openspec/changes/add-order-idempotency-key/, with a proposal
-     and delta spec grounded in what we just found. Ready for implementation.
+AI: 已创建 openspec/changes/add-order-idempotency-key/，含一份 proposal
+    和基于我们刚才发现的增量 spec。可以实施了。
 ```
 
-Notice what happened. The starting point was "something is wrong and I'm scared to touch it." Twenty seconds of exploration turned that into a named root cause, three ranked options, a recommendation tied to the existing code, and a precise change. The proposal that follows is sharp because the thinking happened first.
+注意发生了什么。起点是「有东西不对，我不敢碰。」二十秒的探索把它变成：一个有名有姓的根本原因、三个排好序的选项、一条基于既有代码的建议，以及一个精确的 change。随后的 proposal 之所以锐利，是因为思考先发生了。
 
-## Handing off to propose
+## 交给 propose
 
-Explore doesn't archive into anything. When you're ready, you simply start a change, and the AI carries the context from your conversation into the artifacts.
+探索不归档进任何东西。你准备好时，直接开启一个 change，AI 会把对话中的上下文带进产物。
 
 ```text
 explore  ──►  propose  ──►  apply  ──►  archive
- (think)     (agree)       (build)     (record)
+ (思考)      (对齐)        (实施)      (记录)
 ```
 
-You can say it in plain language ("let's turn this into a change") or run `/opsx:propose <name>` directly. Either way, the exploration you just did becomes the foundation of the proposal, not throwaway chat.
+你可以用平实语言说（「把这个变成一个 change」），或直接运行 `/opsx:propose <name>`。无论哪种，你刚做的探索都成为 proposal 的基础，而不是一次性对话。
 
-You can also ask explore to capture the change itself, without leaving the conversation: "start a change for this" scaffolds the folder, and "write the proposal too" writes exactly the artifacts you named. Scaffolding also lays down the change's own metadata, and fills in anything your project is missing at the top level (`openspec/specs/`, `openspec/changes/archive/`, a `config.yaml`).
+你也可以让探索就地记录该 change，不必离开对话：「为此开一个 change」会搭好文件夹，「proposal 也一起写」则写出你点名的那些产物。搭骨架还会铺下该 change 自己的元数据，并补齐你项目在顶层缺失的东西（`openspec/specs/`、`openspec/changes/archive/`、一个 `config.yaml`）。
 
-That's the same destination as handing off, with one difference: propose writes the whole set your schema requires to reach implementation, while capture writes only the artifacts you named.
+这与交给 propose 目的地相同，只有一个区别：propose 写出你的 schema 为抵达实施所需的全套产物，而记录只写你点名的那些。
 
-If you use the expanded command set, explore can hand off to `/opsx:new` instead, for step-by-step artifact creation. See [Workflows](workflows.md).
+若你用 expanded 命令集，探索也可以改为交给 `/opsx:new`，逐步创建产物。见[工作流](workflows.md)。
 
-## Tips for a good exploration
+## 一次好探索的提示
 
-- **Bring the problem, not the solution.** "Logins feel slow" gives the AI room to investigate. "Add a Redis cache" pre-commits you to an answer you haven't tested yet.
-- **Ask for the tradeoffs out loud.** "What are the downsides of each option?" gets you a more honest comparison.
-- **Let it read first.** The best explorations start with the AI actually looking at your code, not guessing. Point it at the relevant area if it helps.
-- **It's okay to bail.** If exploration reveals the idea isn't worth it, that's a win. You learned it cheaply.
-- **Explore again mid-change.** Stuck during `/opsx:apply`? You can step back and explore a sub-problem, then return.
+- **带上问题，而不是解法。** 「登录感觉慢」给 AI 留了调查空间。「加个 Redis 缓存」则把你预先绑定在一个你还没验证的答案上。
+- **把取舍问出来。** 「每个选项的缺点是什么？」会让你得到更诚实的比较。
+- **让它先读。** 最好的探索始于 AI 真的去看你的代码，而不是猜。有帮助的话，把它指向相关区域。
+- **放弃也没关系。** 若探索揭示这个想法不值得，那是赢了。你便宜地学到了。
+- **在 change 中途再探索。** `/opsx:apply` 时卡住了？你可以退回去探索一个子问题，然后返回。
 
-## The honest tradeoffs
+## 诚实的取舍
 
-**What you gain:** explore catches wrong turns at the cheapest possible moment, before you've committed to anything. It's especially powerful in unfamiliar code, where the AI's ability to read and summarize the system saves you an afternoon of spelunking.
+**你得到什么：** 探索在最便宜的时点抓住错误转向，那时你还没承诺任何事。它在陌生代码里尤其强大，因为 AI 读并总结系统的能力替你省下一整个下午的摸索。
 
-**What it costs:** a little patience. Explore is a conversation, so it's slower than firing off `/opsx:propose` and hoping. For work you genuinely understand already, that extra step is pure overhead, and you should skip it.
+**你的代价：** 一点耐心。探索是对话，所以它比甩一个 `/opsx:propose` 再祈祷要慢。对你自己已经完全理解的工作，这一步是纯粹的开销，你应该跳过。
 
-The rule of thumb: the fuzzier the task, the more explore pays off. The clearer the task, the more you can skip straight to proposing.
+经验法则：任务越模糊，探索越划算。任务越清晰，你越可以直接去提案。
 
-## Where to go next
+## 接下来去哪
 
-- [Commands: `/opsx:explore`](commands.md#opsxexplore): the precise reference
-- [Workflows](workflows.md): explore as part of the everyday loop
-- [Examples & Recipes](examples.md#recipe-3-exploring-before-you-commit): explore in a full walkthrough
-- [Getting Started](getting-started.md): the first-change guide, exploration included
+- [命令：`/opsx:explore`](commands.md#opsxexplore)：精确参考
+- [工作流](workflows.md)：探索作为日常循环的一部分
+- [示例与配方](examples.md#recipe-3-exploring-before-you-commit)：完整走查中的探索
+- [快速开始](getting-started.md)：第一个 change 的指南，含探索

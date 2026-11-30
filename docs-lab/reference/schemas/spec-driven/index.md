@@ -1,21 +1,21 @@
 # spec-driven
 
-> The default workflow's artifacts: their order, their formats, and the change folder they produce.
+> 默认工作流的产物：顺序、格式，以及它们产出的 change 文件夹。
 
-`spec-driven` is OpenSpec's built-in default schema. [schema.yaml](../schema-yaml.md) defines the fields it sets.
+`spec-driven` 是 OpenSpec 内置的默认 schema。[schema.yaml](../schema-yaml.md)定义了它设置的字段。
 
-## Artifacts
+## 产物
 
-The workflow drafts four artifacts:
+工作流起草四个产物：
 
-| Artifact | File | Purpose |
+| 产物 | 文件 | 用途 |
 |---|---|---|
-| [`proposal`](#proposalmd) | `proposal.md` | Why the change is needed |
-| [`specs`](#delta-specs-specmd) | `specs/<capability-path>/spec.md`, one per capability | What behavior changes |
-| [`design`](#designmd) | `design.md` | How to build it |
-| [`tasks`](#tasksmd) | `tasks.md` | The implementation checklist |
+| [`proposal`](#proposalmd) | `proposal.md` | 这个 change 为什么需要 |
+| [`specs`](#delta-specs-specmd) | `specs/<capability-path>/spec.md`，每个能力一份 | 哪些行为会改变 |
+| [`design`](#designmd) | `design.md` | 怎么构建 |
+| [`tasks`](#tasksmd) | `tasks.md` | 实施清单 |
 
-## Drafting order
+## 起草顺序
 
 ```text
              ┌─ specs ──┐
@@ -23,35 +23,35 @@ proposal ────┤          ├── tasks ── apply
              └─ design ─┘
 ```
 
-Proposal comes first. Specs and design follow in either order, and tasks needs both. Implementation ([apply](#apply)) starts once `tasks.md` is in place.
+Proposal 最先。Specs 和 design 随后，两者顺序不限，tasks 则需要两者都完成。`tasks.md` 就位后，实施（[apply](#apply)）开始。
 
-Two artifacts can be skipped:
+有两个产物可以跳过：
 
-- **`design`**: when none of [its conditions](#designmd) apply, the agent leaves it out and drafts `tasks` anyway.
-- **`specs`**: set [`skip_specs: true`](../../configuration/change-metadata.md#skip_specs) in the change's `.openspec.yaml`.
+- **`design`**：当[它的条件](#designmd)都不适用时，智能体会略过它，照样起草 `tasks`。
+- **`specs`**：在 change 的 `.openspec.yaml` 里设置 [`skip_specs: true`](../../configuration/change-metadata.md#skip_specs)。
 
-## Example change folder
+## 示例 change 文件夹
 
-A change named `add-user-auth`, with every artifact drafted:
+一个名为 `add-user-auth` 的 change，所有产物都已起草：
 
 ```text
 openspec/changes/add-user-auth/
-├── .openspec.yaml      change metadata, written when the change is created
+├── .openspec.yaml      创建 change 时写入的 change 元数据
 ├── proposal.md
 ├── specs/
 │   └── user-auth/
-│       └── spec.md     one delta spec per capability
+│       └── spec.md     每个能力一份增量规范
 ├── design.md
 └── tasks.md
 ```
 
 ## proposal.md
 
-Establishes why the change is needed.
+确立这个 change 为什么需要。
 
-### Structure
+### 结构
 
-The template the agent receives as the output format ([templates/proposal.md](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/templates/proposal.md)):
+智能体作为输出格式收到的模板（[templates/proposal.md](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/templates/proposal.md)）：
 
 ```md
 # Proposal
@@ -90,9 +90,9 @@ The template the agent receives as the output format ([templates/proposal.md](ht
 <!-- Affected code, APIs, dependencies, systems -->
 ```
 
-### Instructions
+### 指令
 
-The instruction sent to the agent when it drafts this artifact (from [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)):
+智能体起草该产物时收到的指令（来自 [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)）：
 
 ```md
 Create the proposal document that establishes WHY this change is needed.
@@ -135,15 +135,15 @@ implementation details belong in design.md.
 This is the foundation - specs, design, and tasks all build on this.
 ```
 
-## Delta specs (spec.md)
+## 增量规范（spec.md）
 
-Defines what behavior changes, with one delta spec per capability the proposal lists.
+定义哪些行为会改变，提案列出的每个能力各一份增量规范。
 
-Each delta spec is the `spec.md` inside its capability folder. `openspec validate` and `openspec archive` reject delta sections written in any other file under `specs/`, such as `specs/user-auth.md`, because archive never merges them.
+每份增量规范就是其能力文件夹里的 `spec.md`。`openspec validate` 和 `openspec archive` 会拒绝写在 `specs/` 下其他文件里的增量章节，例如 `specs/user-auth.md`，因为归档永远不会合并它们。
 
-### Structure
+### 结构
 
-The template the agent receives as the output format ([templates/spec.md](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/templates/spec.md)):
+智能体作为输出格式收到的模板（[templates/spec.md](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/templates/spec.md)）：
 
 ```md
 # Spec Delta
@@ -161,9 +161,9 @@ The template the agent receives as the output format ([templates/spec.md](https:
 - **THEN** <!-- expected outcome -->
 ```
 
-### Instructions
+### 指令
 
-The instruction sent to the agent when it drafts this artifact (from [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)):
+智能体起草该产物时收到的指令（来自 [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)）：
 
 ````md
 Create specification files that define WHAT the system should do.
@@ -276,11 +276,11 @@ Specs should be testable - each scenario is a potential test case.
 
 ## design.md
 
-Explains how to implement the change. Drafted only when the change needs one.
+解释如何实施这个 change。仅当 change 需要时才起草。
 
-### Structure
+### 结构
 
-The template the agent receives as the output format ([templates/design.md](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/templates/design.md)):
+智能体作为输出格式收到的模板（[templates/design.md](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/templates/design.md)）：
 
 ```md
 # Design
@@ -306,9 +306,9 @@ The template the agent receives as the output format ([templates/design.md](http
 <!-- Known risks and trade-offs -->
 ```
 
-### Instructions
+### 指令
 
-The instruction sent to the agent when it drafts this artifact (from [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)):
+智能体起草该产物时收到的指令（来自 [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)）：
 
 ```md
 Create the design document that explains HOW to implement the change.
@@ -342,11 +342,11 @@ Good design docs explain the "why" behind technical decisions.
 
 ## tasks.md
 
-Breaks the implementation into checkable tasks. [apply](#apply) tracks progress here.
+把实施拆成可勾选的任务。[apply](#apply)在这里跟踪进度。
 
-### Structure
+### 结构
 
-The template the agent receives as the output format ([templates/tasks.md](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/templates/tasks.md)):
+智能体作为输出格式收到的模板（[templates/tasks.md](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/templates/tasks.md)）：
 
 ```md
 # Tasks
@@ -362,9 +362,9 @@ The template the agent receives as the output format ([templates/tasks.md](https
 - [ ] 2.2 <!-- Task description -->
 ```
 
-### Instructions
+### 指令
 
-The instruction sent to the agent when it drafts this artifact (from [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)):
+智能体起草该产物时收到的指令（来自 [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)）：
 
 ````md
 Create the task list that breaks down the implementation work.
@@ -431,15 +431,15 @@ Reference specs for what needs to be built, design for how to build it.
 
 ## Apply
 
-The handoff from planning to implementation. Apply is the phase that works through `tasks.md`, not an artifact.
+从规划到实施的交接。Apply 是逐个完成 `tasks.md` 的阶段，不是产物。
 
-- **Starts**: once `tasks.md` exists and lists at least one task.
-- **Tracks**: the checkboxes in `tasks.md`. Checking them off is the progress record.
-- **Ends**: every checkbox checked. OpenSpec then suggests archiving the change.
+- **开始**：`tasks.md` 存在且至少列出一个任务之后。
+- **跟踪**：`tasks.md` 里的复选框。勾掉它们就是进度记录。
+- **结束**：所有复选框都已勾选。此后 OpenSpec 会建议归档该 change。
 
-### Settings
+### 设置
 
-The apply settings (from [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)):
+apply 设置（来自 [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)）：
 
 ```yaml
 apply:
@@ -448,9 +448,9 @@ apply:
   # instruction: shown below
 ```
 
-### Instructions
+### 指令
 
-The instruction sent to the agent when implementation starts (from [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)):
+实施开始时智能体收到的指令（来自 [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)）：
 
 ```md
 Read context files, work through pending tasks, mark complete as you go.
@@ -459,7 +459,7 @@ Pause if you hit blockers or need clarification.
 
 ## schema.yaml
 
-The complete [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml), with instruction bodies elided. Each is shown in full in its section above.
+完整的 [schema.yaml](https://github.com/Fission-AI/OpenSpec/blob/main/schemas/spec-driven/schema.yaml)，指令正文已省略。每条指令都在上面各自的小节里完整展示。
 
 ```yaml
 name: spec-driven

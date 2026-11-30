@@ -1,31 +1,31 @@
-# Concepts
+# 概念
 
-This guide explains the core ideas behind OpenSpec and how they fit together. For practical usage, see [Getting Started](getting-started.md) and [Workflows](workflows.md).
+本指南解释 OpenSpec 背后的核心思想及它们如何拼在一起。实践用法见[入门](getting-started.md)与[工作流](workflows.md)。
 
-## Philosophy
+## 哲学
 
-OpenSpec is built around four principles:
+OpenSpec 建立在四条原则之上：
 
 ```
-fluid not rigid         — no phase gates, work on what makes sense
-iterative not waterfall — learn as you build, refine as you go
-easy not complex        — lightweight setup, minimal ceremony
-brownfield-first        — works with existing codebases, not just greenfield
+流动而非僵化         — 没有阶段门，做有意义的事
+迭代而非瀑布         — 边建边学，边走边修
+简单而非复杂         — 轻量设置，最少仪式
+存量优先             — 与现有代码库协作，不只服务绿地项目
 ```
 
-### Why These Principles Matter
+### 这些原则为什么重要
 
-**Fluid not rigid.** Traditional spec systems lock you into phases: first you plan, then you implement, then you're done. OpenSpec is more flexible — you can create artifacts in any order that makes sense for your work.
+**流动而非僵化。** 传统 spec 系统把你锁进阶段：先规划，再实施，然后结束。OpenSpec 更灵活 —— 你可以按对你的工作有意义的任意顺序创建产物。
 
-**Iterative not waterfall.** Requirements change. Understanding deepens. What seemed like a good approach at the start might not hold up after you see the codebase. OpenSpec embraces this reality.
+**迭代而非瀑布。** 需求会变。理解会加深。开局看着不错的路径，在看到代码库之后可能站不住。OpenSpec 拥抱这个现实。
 
-**Easy not complex.** Some spec frameworks require extensive setup, rigid formats, or heavyweight processes. OpenSpec stays out of your way. Initialize in seconds, start working immediately, customize only if you need to.
+**简单而非复杂。** 有些 spec 框架要求大量设置、僵化格式或重型流程。OpenSpec 不挡你的路。几秒初始化，立刻开工，需要时才定制。
 
-**Brownfield-first.** Most software work isn't building from scratch — it's modifying existing systems. OpenSpec's delta-based approach makes it easy to specify changes to existing behavior, not just describe new systems.
+**存量优先。** 多数软件工作不是从零建起 —— 而是修改现有系统。OpenSpec 基于 delta 的方式，让「对现有行为做变更」变得容易，而不只是描述新系统。
 
-## The Big Picture
+## 全局图景
 
-OpenSpec organizes your work into two main areas:
+OpenSpec 把你的工作组织成两大区域：
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
@@ -34,48 +34,48 @@ OpenSpec organizes your work into two main areas:
 │   ┌─────────────────────┐      ┌───────────────────────────────┐   │
 │   │       specs/        │      │         changes/              │   │
 │   │                     │      │                               │   │
-│   │  Source of truth    │◄─────│  Proposed modifications       │   │
-│   │  How your system    │ merge│  Each change = one folder     │   │
-│   │  currently works    │      │  Contains artifacts + deltas  │   │
+│   │  真相来源            │◄─────│  提议的修改                    │   │
+│   │  你的系统现在         │ 合并 │  每个 change = 一个文件夹      │   │
+│   │  如何运作            │      │  含产物 + deltas             │   │
 │   │                     │      │                               │   │
 │   └─────────────────────┘      └───────────────────────────────┘   │
 │                                                                    │
 └────────────────────────────────────────────────────────────────────┘
 ```
 
-**Specs** are the source of truth — they describe how your system currently behaves.
+**Specs** 是真相来源 —— 它们描述你的系统当前如何行为。
 
-**Changes** are proposed modifications — they live in separate folders until you're ready to merge them.
+**Changes** 是提议的修改 —— 它们待在自己的文件夹里，直到你准备合并。
 
-This separation is key. You can work on multiple changes in parallel without conflicts. You can review a change before it affects the main specs. And when you archive a change, its deltas merge cleanly into the source of truth.
+这种分离是关键。你可以并行处理多个 change 而不冲突。你可以在一个 change 影响主 specs 之前先评审它。而当你归档一个 change 时，它的 deltas 干净地合并进真相来源。
 
 ## Specs
 
-Specs describe your system's behavior using structured requirements and scenarios.
+Specs 用结构化的需求与场景描述你系统的行为。
 
-### Structure
+### 结构
 
 ```
 openspec/specs/
 ├── auth/
-│   └── spec.md           # Authentication behavior
+│   └── spec.md           # 认证行为
 ├── payments/
-│   └── spec.md           # Payment processing
+│   └── spec.md           # 支付处理
 ├── notifications/
-│   └── spec.md           # Notification system
+│   └── spec.md           # 通知系统
 └── ui/
-    └── spec.md           # UI behavior and themes
+    └── spec.md           # UI 行为与主题
 ```
 
-Organize specs by domain — logical groupings that make sense for your system. Common patterns:
+按领域组织 specs —— 对你系统有意义的逻辑分组。常见模式：
 
-- **By feature area**: `auth/`, `payments/`, `search/`
-- **By component**: `api/`, `frontend/`, `workers/`
-- **By bounded context**: `ordering/`, `fulfillment/`, `inventory/`
+- **按功能域**：`auth/`、`payments/`、`search/`
+- **按组件**：`api/`、`frontend/`、`workers/`
+- **按限界上下文**：`ordering/`、`fulfillment/`、`inventory/`
 
-### Spec Format
+### Spec 格式
 
-A spec contains requirements, and each requirement has scenarios:
+一份 spec 含若干需求，每条需求带若干场景：
 
 ```markdown
 # Auth Specification
@@ -110,129 +110,129 @@ The system MUST expire sessions after 30 minutes of inactivity.
 - AND the user must re-authenticate
 ```
 
-**Key elements:**
+**关键要素：**
 
-| Element | Purpose |
+| 要素 | 用途 |
 |---------|---------|
-| `## Purpose` | High-level description of this spec's domain |
-| `### Requirement:` | A specific behavior the system must have |
-| `#### Scenario:` | A concrete example of the requirement in action |
-| SHALL/MUST/SHOULD | RFC 2119 keywords indicating requirement strength |
+| `## Purpose` | 本 spec 所在领域的高层描述 |
+| `### Requirement:` | 系统必须具备的具体行为 |
+| `#### Scenario:` | 该需求在实际中运作的具体例子 |
+| SHALL/MUST/SHOULD | 标示需求强度的 RFC 2119 关键字 |
 
-### Why Structure Specs This Way
+### 为什么这样组织 specs
 
-**Requirements are the "what"** — they state what the system should do without specifying implementation.
+**需求是「什么」** —— 它们说明系统应做什么，而不规定实现。
 
-**Scenarios are the "when"** — they provide concrete examples that can be verified. Good scenarios:
-- Are testable (you could write an automated test for them)
-- Cover both happy path and edge cases
-- Use Given/When/Then or similar structured format
+**场景是「何时」** —— 它们提供可被验证的具体例子。好的场景：
+- 可测试（你能为它写自动化测试）
+- 同时覆盖正常路径与边界情况
+- 用 Given/When/Then 或类似的结构化格式
 
-**RFC 2119 keywords** (SHALL, MUST, SHOULD, MAY) communicate intent:
-- **MUST/SHALL** — absolute requirement
-- **SHOULD** — recommended, but exceptions exist
-- **MAY** — optional
+**RFC 2119 关键字**（SHALL、MUST、SHOULD、MAY）传达意图：
+- **MUST/SHALL** —— 绝对需求
+- **SHOULD** —— 推荐，但存在例外
+- **MAY** —— 可选
 
-### What a Spec Is (and Is Not)
+### Spec 是什么（以及不是什么）
 
-A spec is a **behavior contract**, not an implementation plan.
+一份 spec 是**行为契约**，不是实施计划。
 
-Good spec content:
-- Observable behavior users or downstream systems rely on
-- Inputs, outputs, and error conditions
-- External constraints (security, privacy, reliability, compatibility)
-- Scenarios that can be tested or explicitly validated
+好的 spec 内容：
+- 用户或下游系统依赖的可观察行为
+- 输入、输出与错误条件
+- 外部约束（安全、隐私、可靠性、兼容性）
+- 可被测试或显式验证的场景
 
-Avoid in specs:
-- Internal class/function names
-- Library or framework choices
-- Step-by-step implementation details
-- Detailed execution plans (those belong in `design.md` or `tasks.md`)
+specs 里应避免：
+- 内部类/函数名
+- 库或框架选型
+- 逐步的实施细节
+- 详细的执行计划（那些属于 `design.md` 或 `tasks.md`）
 
-Quick test:
-- If implementation can change without changing externally visible behavior, it likely does not belong in the spec.
+快速判断：
+- 若实现可以改变而外部可见行为不变，它大概率不该在 spec 里。
 
-### Keep It Lightweight: Progressive Rigor
+### 保持轻量：渐进式严谨
 
-OpenSpec aims to avoid bureaucracy. Use the lightest level that still makes the change verifiable.
+OpenSpec 力求避免官僚作风。用最轻、却仍能让该 change 可验证的层级。
 
-**Lite spec (default):**
-- Short behavior-first requirements
-- Clear scope and non-goals
-- A few concrete acceptance checks
+**轻量 spec（默认）：**
+- 简短的行为优先需求
+- 清晰的范围与非目标
+- 几条具体的验收检查
 
-**Full spec (for higher risk):**
-- Cross-team or cross-repo changes
-- API/contract changes, migrations, security/privacy concerns
-- Changes where ambiguity is likely to cause expensive rework
+**完整 spec（更高风险时）：**
+- 跨团队或跨 repo 的 change
+- API/契约变更、迁移、安全/隐私问题
+- 含糊很可能招致昂贵返工的 change
 
-Most changes should stay in Lite mode.
+多数 change 应停在轻量模式。
 
-### Human + Agent Collaboration
+### 人类 + Agent 协作
 
-In many teams, humans explore and agents draft artifacts. The intended loop is:
+在许多团队里，人做探索、agent 起草产物。预期的循环是：
 
-1. Human provides intent, context, and constraints.
-2. Agent converts this into behavior-first requirements and scenarios.
-3. Agent keeps implementation detail in `design.md` and `tasks.md`, not `spec.md`.
-4. Validation confirms structure and clarity before implementation.
+1. 人给出意图、上下文与约束。
+2. Agent 把它转成行为优先的需求与场景。
+3. Agent 把实现细节留在 `design.md` 与 `tasks.md`，而不是 `spec.md`。
+4. 校验在实施前确认结构与清晰度。
 
-This keeps specs readable for humans and consistent for agents.
+这让 specs 对人可读、对 agent 一致。
 
 ## Changes
 
-A change is a proposed modification to your system, packaged as a folder with everything needed to understand and implement it.
+一个 change 是对你系统的提议修改，打包成一个文件夹，内含理解与实施它所需的一切。
 
-### Change Structure
+### Change 结构
 
 ```
 openspec/changes/add-dark-mode/
-├── proposal.md           # Why and what
-├── design.md             # How (technical approach)
-├── tasks.md              # Implementation checklist
-├── .openspec.yaml        # Change metadata (optional): schema, created, skip_specs, retire_capabilities, plus your own x-* keys
+├── proposal.md           # 为什么与做什么
+├── design.md             # 怎么做（技术路径）
+├── tasks.md              # 实施清单
+├── .openspec.yaml        # change 元数据（可选）：schema、created、skip_specs、retire_capabilities，加上你自己的 x-* 键
 └── specs/                # Delta specs
     └── ui/
-        └── spec.md       # What's changing in ui/spec.md
+        └── spec.md       # ui/spec.md 里在变什么
 ```
 
-Each change is self-contained. It has:
-- **Artifacts** — documents that capture intent, design, and tasks
-- **Delta specs** — specifications for what's being added, modified, or removed
-- **Metadata** — optional configuration for this specific change
+每个 change 自包含。它有：
+- **产物** —— 捕捉意图、设计与任务的文档
+- **Delta specs** —— 描述增加、修改或移除什么的规格
+- **元数据** —— 针对这一个 change 的可选配置
 
-### Why Changes Are Folders
+### 为什么 change 是文件夹
 
-Packaging a change as a folder has several benefits:
+把 change 打包成文件夹有几样好处：
 
-1. **Everything together.** Proposal, design, tasks, and specs live in one place. No hunting through different locations.
+1. **一切在一处。** proposal、design、tasks 与 specs 都在同一处。不用在不同位置翻找。
 
-2. **Parallel work.** Multiple changes can exist simultaneously without conflicting. Work on `add-dark-mode` while `fix-auth-bug` is also in progress.
+2. **并行工作。** 多个 change 可同时存在而不冲突。你在做 `add-dark-mode` 的同时，`fix-auth-bug` 也可以在进行。
 
-3. **Clean history.** When archived, changes move to `changes/archive/` with their full context preserved. You can look back and understand not just what changed, but why.
+3. **干净的历史。** 归档时，change 移到 `changes/archive/`，完整上下文一并保留。回看时你能理解不只改了什么、还有为什么。
 
-4. **Review-friendly.** A change folder is easy to review — open it, read the proposal, check the design, see the spec deltas.
+4. **便于评审。** change 文件夹很好评审 —— 打开它、读 proposal、查 design、看 spec deltas。
 
-## Artifacts
+## 产物
 
-Artifacts are the documents within a change that guide the work.
+产物是 change 里指导工作的文档。
 
-### The Artifact Flow
+### 产物流
 
 ```
-proposal ──────► specs ──────► design ──────► tasks ──────► implement
+proposal ──────► specs ──────► design ──────► tasks ──────► 实施
     │               │             │              │
-   why            what           how          steps
- + scope        changes       approach      to take
+   为什么          什么          怎么           要走的
+ + 范围          变化          路径           步骤
 ```
 
-Artifacts build on each other. Each artifact provides context for the next.
+产物层层叠加。每个产物为下一个提供上下文。
 
-### Artifact Types
+### 产物类型
 
-#### Proposal (`proposal.md`)
+#### Proposal（`proposal.md`）
 
-The proposal captures **intent**, **scope**, and **approach** at a high level.
+proposal 在高层面捕捉**意图**、**范围**与**路径**。
 
 ```markdown
 # Proposal: Add Dark Mode
@@ -257,18 +257,18 @@ for state management. Detect system preference on first load,
 allow manual override.
 ```
 
-**When to update the proposal:**
-- Scope changes (narrowing or expanding)
-- Intent clarifies (better understanding of the problem)
-- Approach fundamentally shifts
+**何时更新 proposal：**
+- 范围变化（收窄或扩大）
+- 意图澄清（对问题理解更好）
+- 路径发生根本性转变
 
-#### Specs (delta specs in `specs/`)
+#### Specs（`specs/` 里的 delta specs）
 
-Delta specs describe **what's changing** relative to the current specs. See [Delta Specs](#delta-specs) below.
+Delta specs 描述相对当前 specs 的**在变什么**。见下文 [Delta Specs](#delta-specs)。
 
-#### Design (`design.md`)
+#### Design（`design.md`）
 
-The design captures **technical approach** and **architecture decisions**.
+design 捕捉**技术路径**与**架构决策**。
 
 ````markdown
 # Design: Add Dark Mode
@@ -308,14 +308,14 @@ CSS Variables (applied to :root)
 - `src/styles/globals.css` (modified)
 ````
 
-**When to update the design:**
-- Implementation reveals the approach won't work
-- Better solution discovered
-- Dependencies or constraints change
+**何时更新 design：**
+- 实施显示该路径走不通
+- 发现更好的方案
+- 依赖或约束变化
 
-#### Tasks (`tasks.md`)
+#### Tasks（`tasks.md`）
 
-Tasks are the **implementation checklist** — concrete steps with checkboxes.
+tasks 是**实施清单** —— 带复选框的具体步骤。
 
 ```markdown
 # Tasks
@@ -337,19 +337,19 @@ Tasks are the **implementation checklist** — concrete steps with checkboxes.
 - [ ] 3.3 Test contrast ratios for accessibility
 ```
 
-**Task best practices:**
-- Group related tasks under headings
-- Use hierarchical numbering (1.1, 1.2, etc.)
-- Keep tasks small enough to complete in one session
-- State how each task is verified (a test, command, or observable result)
-- Land the tests and documentation each group's work calls for inside that group, not in a final catch-up group
-- Check tasks off as you complete them
+**任务最佳实践：**
+- 把相关任务归在标题下
+- 用层级编号（1.1、1.2 等）
+- 让任务小到能在一个会话内完成
+- 说明每项任务如何被验证（测试、命令或可观察结果）
+- 某组工作需要的测试与文档，放进该组内，不要堆在最后的收尾组
+- 完成即勾选
 
 ## Delta Specs
 
-Delta specs are the key concept that makes OpenSpec work for brownfield development. They describe **what's changing** rather than restating the entire spec.
+Delta specs 是让 OpenSpec 适用于存量开发的关键概念。它们描述**在变什么**，而不是重述整份 spec。
 
-### The Format
+### 格式
 
 ```markdown
 # Delta for Auth
@@ -388,30 +388,30 @@ The system MUST expire sessions after 15 minutes of inactivity.
 (Deprecated in favor of 2FA. Users should re-authenticate each session.)
 ```
 
-### Delta Sections
+### Delta 段
 
-| Section | Meaning | What Happens on Archive |
+| 段 | 含义 | 归档时发生什么 |
 |---------|---------|------------------------|
-| `## ADDED Requirements` | New behavior | Appended to main spec |
-| `## MODIFIED Requirements` | Changed behavior | Replaces existing requirement |
-| `## REMOVED Requirements` | Deprecated behavior | Deleted from main spec; removing the last requirement retires the capability and deletes its spec file, when the change declares `retire_capabilities: true` |
-| `## Purpose` | What a brand-new capability is for | Seeds the Purpose of the main spec being created; ignored when the spec already exists |
+| `## ADDED Requirements` | 新行为 | 追加到主 spec |
+| `## MODIFIED Requirements` | 变化的行为 | 替换已有需求 |
+| `## REMOVED Requirements` | 被弃用的行为 | 从主 spec 删除；当 change 声明 `retire_capabilities: true` 时，移除最后一条需求会退役该 capability 并删除其 spec 文件 |
+| `## Purpose` | 一个全新 capability 是干什么的 | 为正在创建的主 spec 的 Purpose 播种；spec 已存在时忽略 |
 
-### Why Deltas Instead of Full Specs
+### 为什么用 delta 而不是完整 spec
 
-**Clarity.** A delta shows exactly what's changing. Reading a full spec, you'd have to diff it mentally against the current version.
+**清晰。** delta 精确展示在变什么。读完整 spec，你得在脑子里和当前版本做 diff。
 
-**Conflict avoidance.** Two changes can touch the same spec file without conflicting, as long as they modify different requirements.
+**避免冲突。** 两个 change 可以碰同一个 spec 文件而不冲突，只要它们改的是不同需求。
 
-**Review efficiency.** Reviewers see the change, not the unchanged context. Focus on what matters.
+**评审效率。** 评审者看到变化，而不是未变的上下文。聚焦要紧的。
 
-**Brownfield fit.** Most work modifies existing behavior. Deltas make modifications first-class, not an afterthought.
+**适配存量。** 多数工作在修改现有行为。deltas 让修改成为一等公民，而非事后补充。
 
 ## Schemas
 
-Schemas define the artifact types and their dependencies for a workflow.
+schema 定义一个工作流的产物类型及其依赖。
 
-### How Schemas Work
+### schema 如何工作
 
 ```yaml
 # openspec/schemas/spec-driven/schema.yaml
@@ -419,69 +419,69 @@ name: spec-driven
 artifacts:
   - id: proposal
     generates: proposal.md
-    requires: []              # No dependencies, can create first
+    requires: []              # 无依赖，可最先创建
 
   - id: specs
     generates: specs/**/*.md
-    requires: [proposal]      # Needs proposal before creating
+    requires: [proposal]      # 创建前需要 proposal
 
   - id: design
     generates: design.md
-    requires: [proposal]      # Can create in parallel with specs
+    requires: [proposal]      # 可与 specs 并行创建
 
   - id: tasks
     generates: tasks.md
-    requires: [specs, design] # Needs both specs and design first
+    requires: [specs, design] # 需要先有 specs 与 design
 ```
 
-**Artifacts form a dependency graph:**
+**产物构成依赖图：**
 
 ```
                     proposal
-                   (root node)
+                   （根节点）
                        │
          ┌─────────────┴─────────────┐
          │                           │
          ▼                           ▼
       specs                       design
-   (requires:                  (requires:
-    proposal)                   proposal)
+   （requires:                  （requires:
+    proposal）                   proposal）
          │                           │
          └─────────────┬─────────────┘
                        │
                        ▼
                     tasks
-                (requires:
-                specs, design)
+                （requires:
+                specs, design）
 ```
 
-**Dependencies are enablers, not gates.** They show what's possible to create, not what you must create next. You can skip design if you don't need it. You can create specs before or after design — both depend only on proposal.
+**依赖是使能者，不是门。** 它们显示什么可以创建，而不是你必须接着创建什么。不需要就可跳过 design。specs 可以在 design 之前或之后创建 —— 两者都只依赖 proposal。
 
-### Built-in Schemas
+### 内置 schema
 
-**spec-driven** (default)
+**spec-driven**（默认）
 
-The standard workflow for spec-driven development:
+spec 驱动开发的标准工作流：
 
 ```
-proposal → specs → design → tasks → implement
+proposal → specs → design → tasks → 实施
 ```
 
-Best for: Most feature work where you want to agree on specs before implementation.
+最适合：多数特性工作，你希望在实施前先把 specs 谈定。
 
-### Custom Schemas
+### 自定义 schema
 
-Create custom schemas for your team's workflow:
+为团队的工作流创建自定义 schema：
 
 ```bash
-# Create from scratch
+# 从零创建
 openspec schema init research-first
 
-# Or fork an existing one
+# 或复刻现有的
 openspec schema fork spec-driven research-first
 ```
 
-**Example custom schema:**
+**自定义 schema 示例：**
 
 ```yaml
 # openspec/schemas/research-first/schema.yaml
@@ -489,27 +489,27 @@ name: research-first
 artifacts:
   - id: research
     generates: research.md
-    requires: []           # Do research first
+    requires: []           # 先做调研
 
   - id: proposal
     generates: proposal.md
-    requires: [research]   # Proposal informed by research
+    requires: [research]   # proposal 以调研为依据
 
   - id: tasks
     generates: tasks.md
-    requires: [proposal]   # Skip specs/design, go straight to tasks
+    requires: [proposal]   # 跳过 specs/design，直奔 tasks
 ```
 
-See [Customization](customization.md) for full details on creating and using custom schemas.
+创建与使用自定义 schema 的完整细节见[定制](customization.md)。
 
-## Archive
+## 归档
 
-Archiving completes a change by merging its delta specs into the main specs and preserving the change for history.
+归档通过把 delta specs 合并进主 specs、并把 change 留作历史，来完成一个 change。
 
-### What Happens When You Archive
+### 归档时发生什么
 
 ```
-Before archive:
+归档前：
 
 openspec/
 ├── specs/
@@ -518,22 +518,22 @@ openspec/
 └── changes/                         │
     └── add-2fa/                     │
         ├── proposal.md              │
-        ├── design.md                │ merge
+        ├── design.md                │ 合并
         ├── tasks.md                 │
         └── specs/                   │
             └── auth/                │
                 └── spec.md ─────────┘
 
 
-After archive:
+归档后：
 
 openspec/
 ├── specs/
 │   └── auth/
-│       └── spec.md        # Now includes 2FA requirements
+│       └── spec.md        # 现在含 2FA 需求
 └── changes/
     └── archive/
-        └── 2025-01-24-add-2fa/    # Preserved for history
+        └── 2025-01-24-add-2fa/    # 为历史保留
             ├── proposal.md
             ├── design.md
             ├── tasks.md
@@ -542,90 +542,90 @@ openspec/
                     └── spec.md
 ```
 
-### The Archive Process
+### 归档过程
 
-1. **Merge deltas.** Each delta spec section (ADDED/MODIFIED/REMOVED) is applied to the corresponding main spec.
+1. **合并 deltas。** 每个 delta spec 段（ADDED/MODIFIED/REMOVED）被应用到对应的主 spec。
 
-2. **Move to archive.** The change folder moves to `changes/archive/` with a date prefix for chronological ordering.
+2. **移到归档。** change 文件夹移到 `changes/archive/`，带日期前缀以便按时间排序。
 
-3. **Preserve context.** All artifacts remain intact in the archive. You can always look back to understand why a change was made.
+3. **保留上下文。** 所有产物在归档中完好。你随时能回看理解一个 change 为何而生。
 
-### Why Archive Matters
+### 归档为什么重要
 
-**Clean state.** Active changes (`changes/`) shows only work in progress. Completed work moves out of the way.
+**干净的状态。** 进行中的 change（`changes/`）只显示在途工作。完成的工作让位。
 
-**Audit trail.** The archive preserves the full context of every change — not just what changed, but the proposal explaining why, the design explaining how, and the tasks showing the work done.
+**审计追溯。** 归档保留每个 change 的完整上下文 —— 不只改了什么，还有解释为什么的 proposal、解释怎么做的 design，以及展示所做工作的 tasks。
 
-**Spec evolution.** Specs grow organically as changes are archived. Each archive merges its deltas, building up a comprehensive specification over time.
+**spec 演进。** specs 随 change 归档而有机生长。每次归档合并它的 deltas，久而久之垒成一份全面的规格。
 
-## How It All Fits Together
+## 一切如何拼在一起
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                              OPENSPEC FLOW                                   │
+│                              OPENSPEC 流程                                   │
 │                                                                              │
 │   ┌────────────────┐                                                         │
-│   │  1. START      │  /opsx:propose (core) or /opsx:new (expanded)           │
+│   │  1. 开始       │  /opsx:propose（core）或 /opsx:new（扩展）               │
 │   │     CHANGE     │                                                         │
 │   └───────┬────────┘                                                         │
 │           │                                                                  │
 │           ▼                                                                  │
 │   ┌────────────────┐                                                         │
-│   │  2. CREATE     │  /opsx:ff or /opsx:continue (expanded workflow)         │
-│   │     ARTIFACTS  │  Creates proposal → specs → design → tasks              │
-│   │                │  (based on schema dependencies)                         │
+│   │  2. 创建       │  /opsx:ff 或 /opsx:continue（扩展工作流）                │
+│   │     产物       │  创建 proposal → specs → design → tasks                  │
+│   │                │  （依 schema 依赖）                                       │
 │   └───────┬────────┘                                                         │
 │           │                                                                  │
 │           ▼                                                                  │
 │   ┌────────────────┐                                                         │
-│   │  3. IMPLEMENT  │  /opsx:apply                                            │
-│   │     TASKS      │  Work through tasks, checking them off                  │
-│   │                │◄──── Update artifacts as you learn                      │
+│   │  3. 实施       │  /opsx:apply                                            │
+│   │     任务       │  挨个完成任务并勾选                                       │
+│   │                │◄──── 随学习更新产物                                      │
 │   └───────┬────────┘                                                         │
 │           │                                                                  │
 │           ▼                                                                  │
 │   ┌────────────────┐                                                         │
-│   │  4. VERIFY     │  /opsx:verify (optional)                                │
-│   │     WORK       │  Check implementation matches specs                     │
+│   │  4. 校验       │  /opsx:verify（可选）                                    │
+│   │     工作       │  检查实现与 specs 一致                                    │
 │   └───────┬────────┘                                                         │
 │           │                                                                  │
 │           ▼                                                                  │
 │   ┌────────────────┐     ┌──────────────────────────────────────────────┐    │
-│   │  5. ARCHIVE    │────►│  Delta specs merge into main specs           │    │
-│   │     CHANGE     │     │  Change folder moves to archive/             │    │
-│   └────────────────┘     │  Specs are now the updated source of truth   │    │
+│   │  5. 归档       │────►│  Delta specs 合并进主 specs                  │    │
+│   │     CHANGE     │     │  change 文件夹移到 archive/                   │    │
+│   └────────────────┘     │  specs 现在就是更新后的真相来源                │    │
 │                          └──────────────────────────────────────────────┘    │
 │                                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**The virtuous cycle:**
+**良性循环：**
 
-1. Specs describe current behavior
-2. Changes propose modifications (as deltas)
-3. Implementation makes the changes real
-4. Archive merges deltas into specs
-5. Specs now describe the new behavior
-6. Next change builds on updated specs
+1. specs 描述当前行为
+2. changes 提议修改（以 deltas 形式）
+3. 实施让修改成真
+4. 归档把 deltas 合并进 specs
+5. specs 此时描述新行为
+6. 下一个 change 基于更新后的 specs
 
-## Glossary
+## 术语表
 
-| Term | Definition |
+| 术语 | 定义 |
 |------|------------|
-| **Artifact** | A document within a change (proposal, design, tasks, or delta specs) |
-| **Archive** | The process of completing a change and merging its deltas into main specs |
-| **Change** | A proposed modification to the system, packaged as a folder with artifacts |
-| **Delta spec** | A spec that describes changes (ADDED/MODIFIED/REMOVED) relative to current specs |
-| **Domain** | A logical grouping for specs (e.g., `auth/`, `payments/`) |
-| **Requirement** | A specific behavior the system must have |
-| **Scenario** | A concrete example of a requirement, typically in Given/When/Then format |
-| **Schema** | A definition of artifact types and their dependencies |
-| **Spec** | A specification describing system behavior, containing requirements and scenarios |
-| **Source of truth** | The `openspec/specs/` directory, containing the current agreed-upon behavior |
+| **产物（Artifact）** | change 里的一份文档（proposal、design、tasks 或 delta specs） |
+| **归档（Archive）** | 完成一个 change 并把其 deltas 合并进主 specs 的过程 |
+| **Change** | 对系统的提议修改，打包成含产物的文件夹 |
+| **Delta spec** | 相对当前 specs 描述变化的 spec（ADDED/MODIFIED/REMOVED） |
+| **领域（Domain）** | specs 的逻辑分组（例如 `auth/`、`payments/`） |
+| **需求（Requirement）** | 系统必须具备的具体行为 |
+| **场景（Scenario）** | 一条需求的具体例子，通常为 Given/When/Then 格式 |
+| **Schema** | 产物类型及其依赖的定义 |
+| **Spec** | 描述系统行为的规格，含需求与场景 |
+| **真相来源（Source of truth）** | `openspec/specs/` 目录，含当前商定的行为 |
 
-## Next Steps
+## 下一步
 
-- [Getting Started](getting-started.md) - Practical first steps
-- [Workflows](workflows.md) - Common patterns and when to use each
-- [Commands](commands.md) - Full command reference
-- [Customization](customization.md) - Create custom schemas and configure your project
+- [入门](getting-started.md) —— 实际的第一步
+- [工作流](workflows.md) —— 常见模式与各自适用时机
+- [命令](commands.md) —— 完整命令参考
+- [定制](customization.md) —— 创建自定义 schema 并配置你的项目

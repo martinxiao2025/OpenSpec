@@ -1,11 +1,11 @@
-# Change course
+# 改变方向
 
-> Revise a change in flight, or decide it's cleaner to start fresh.
+> 在 change 推进途中修订它，或者判断干脆重来更干净。
 
-<!-- Skeleton: headings only. -->
+<!-- 骨架：仅有标题。 -->
 
-## Update or start fresh?
+## 修改还是重来？
 
-## Revising artifacts with openspec-update-change
+## 用 openspec-update-change 修订产物
 
-## Advanced: revising mid-implementation
+## 进阶：在实施中途修订

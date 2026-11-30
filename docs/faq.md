@@ -1,155 +1,155 @@
 # FAQ
 
-Quick answers to the questions people ask most. If your question is really a "something is broken" question, [Troubleshooting](troubleshooting.md) is the better page. If you want a term defined, see the [Glossary](glossary.md).
+人们问得最多的问题的快速回答。若你的问题实质上是「有东西坏了」，[故障排查](troubleshooting.md)是更合适的页面。想查某个术语的定义，见[术语表](glossary.md)。
 
-## The basics
+## 基础
 
-### What is OpenSpec, in one sentence?
+### 一句话说，OpenSpec 是什么？
 
-A lightweight layer that gets you and your AI coding assistant to agree on what to build, in writing, before any code is written.
+一层轻量的东西，让你和你的 AI 编码助手在任何代码写出之前，以书面形式先对齐要建什么。
 
-### Why would I want that?
+### 我为什么想要这个？
 
-Because AI assistants are confident even when they're wrong. When the requirements live only in a chat thread, the AI fills gaps with guesses, and you find out after the code exists. OpenSpec moves the agreement earlier, where mistakes are cheap to fix. See [Core Concepts at a Glance](overview.md) for the full case.
+因为 AI 助手即使错了也很自信。当需求只活在一段对话串里，AI 会用猜测填空，而你在代码存在之后才发现。OpenSpec 把这份对齐挪到更早，那时修错还便宜。完整论证见[核心概念速览](overview.md)。
 
-### Do I have to use it for everything?
+### 我必须什么都用它吗？
 
-No. Use it where agreement matters, which is most non-trivial work. For a one-character typo fix, the ceremony probably isn't worth it, and that's fine.
+不必。在「对齐」重要的地方用，也就是多数不平凡的工作。修一个错别字，这套仪式大概不划算，这没关系。
 
-### Can I use it on a big existing codebase, or only new projects?
+### 我能用在庞大的既有代码库上，还是只能用于新项目？
 
-Existing codebases are the main event. OpenSpec is brownfield-first: you do not document your whole app up front. You write specs only for what each change touches, and your specs fill in over time around the work you actually do. There's a dedicated guide: [Using OpenSpec in an Existing Project](existing-projects.md).
+既有代码库是主场。OpenSpec 天生面向棕地：你不必预先文档化整个应用。你只为每个 change 碰到的东西写 specs，你的 specs 随着你实际做的活儿慢慢长齐。有专门的指南：[在既有项目中使用 OpenSpec](existing-projects.md)。
 
-### Is it tied to one AI tool?
+### 它绑定某一个 AI 工具吗？
 
-No. OpenSpec works with 30+ assistants, including Claude Code, Cursor, Devin Desktop, GitHub Copilot, Gemini CLI, Codex, and more. The full list and per-tool details are in [Supported Tools](supported-tools.md).
+不。OpenSpec 支持 30+ 助手，包括 Claude Code、Cursor、Devin Desktop、GitHub Copilot、Gemini CLI、Codex 等。完整清单与逐工具细节见[支持的工具](supported-tools.md)。
 
-## Running commands
+## 运行命令
 
-### Where do I type `/opsx:propose`?
+### 我在哪输入 `/opsx:propose`？
 
-In your AI assistant's chat, not your terminal. This is the single most common point of confusion, so it has its own page: [How Commands Work](how-commands-work.md). Short version: `openspec ...` runs in the terminal, `/opsx:...` runs in chat.
+在你的 AI 助手对话里，不是终端。这是最常见的困惑点，所以它有独立页面：[命令如何工作](how-commands-work.md)。简短版：`openspec ...` 在终端跑，`/opsx:...` 在对话里跑。
 
-### How do I "start interactive mode"?
+### 我怎么「启动交互模式」？
 
-There isn't a separate mode to start. You open your AI assistant like normal and type a slash command into its chat. The slash command is how you "enter" OpenSpec. (The one genuinely interactive terminal feature is `openspec view`, a dashboard for browsing specs and changes.) Full explanation in [How Commands Work](how-commands-work.md).
+没有单独的模式要启动。你照常打开 AI 助手，把斜杠命令敲进它的对话。斜杠命令就是你「进入」OpenSpec 的方式。（终端里唯一真正交互的功能是 `openspec view`，一个浏览 specs 与 changes 的 dashboard。）完整解释见[命令如何工作](how-commands-work.md)。
 
-### I typed a slash command and nothing happened. Why?
+### 我敲了斜杠命令，什么都没发生。为什么？
 
-Most likely you typed it in the terminal instead of your AI chat, you used a spelling your tool doesn't register, or the commands aren't installed yet. If the files are missing — or you never set the tool up — run `openspec init`; `openspec update` only refreshes files that already exist. Then restart your assistant and use the form printed under "Getting started" — see [How To Invoke](supported-tools.md#how-to-invoke). [Troubleshooting](troubleshooting.md#commands-dont-show-up) has the full checklist.
+最可能是你在终端而不是 AI 对话里敲的、你用了工具不注册的写法，或命令还没安装。若文件缺失 —— 或你从未设置该工具 —— 运行 `openspec init`；`openspec update` 只刷新已存在的文件。然后重启助手，并使用「Getting started」下打印的写法 —— 见[如何调用](supported-tools.md#how-to-invoke)。[故障排查](troubleshooting.md#commands-dont-show-up)有完整清单。
 
-### Why is the syntax `/opsx:propose` in one tool and `/opsx-propose` in another?
+### 为什么在这个工具里语法是 `/opsx:propose`，在另一个里是 `/opsx-propose`？
 
-Each AI tool surfaces custom commands a little differently, and OpenSpec spells them the way your tool loads the file it wrote. A command file named `opsx-propose.md` is typed `/opsx-propose`; one filed under `commands/opsx/` is typed `/opsx:propose`. Tools that take skills instead of commands use the skill name — Codex needs `$openspec-propose`, Kimi Code `/skill:openspec-propose`. The `openspec init` "Getting started" line already prints the right form for the tools you picked; the full table is in [How To Invoke](supported-tools.md#how-to-invoke).
+每个 AI 工具呈现自定义命令的方式略有不同，OpenSpec 按你的工具加载它写的文件的方式来拼写。名为 `opsx-propose.md` 的命令文件输入为 `/opsx-propose`；放在 `commands/opsx/` 下的则输入为 `/opsx:propose`。改用 skills 而非 commands 的工具用 skill 名称 —— Codex 需要 `$openspec-propose`，Kimi Code 用 `/skill:openspec-propose`。`openspec init` 的「Getting started」行已经打印你选的那些工具的正确写法；完整表格见[如何调用](supported-tools.md#how-to-invoke)。
 
-### What's the difference between a skill and a command?
+### skill 与 command 有什么区别？
 
-Both are files OpenSpec writes so your assistant can run the workflow. Skills (`.../skills/openspec-*/SKILL.md`) are the newer cross-tool standard; commands (`.../commands/opsx-*`) are the older per-tool slash files. You don't need to pick. You just type the slash command, and OpenSpec installs whichever your tool uses.
+两者都是 OpenSpec 写的、让你的助手能跑工作流的文件。Skills（`.../skills/openspec-*/SKILL.md`）是较新的跨工具标准；commands（`.../commands/opsx-*`）是较早的逐工具斜杠文件。你不必挑。你只管输入斜杠命令，OpenSpec 装你工具用的那一种。
 
-## The workflow
+## 工作流
 
-### Where should I start if I'm not sure what to build?
+### 我不确定要建什么，该从哪开始？
 
-With `/opsx:explore`. It's a no-stakes thinking partner that reads your codebase, lays out options, and turns a fuzzy problem into a concrete plan, all before any code gets written. It's in the default profile, so it's always available. When the plan is clear, it hands off to `/opsx:propose`. This is the single best habit to form, because it stops an eager AI from confidently building the wrong thing. See [Explore First](explore.md).
+从 `/opsx:explore`。它是零风险的思考伙伴，读你的代码库、摆出选项、把模糊问题变成具体计划，全在任何代码写出之前。它在默认 profile 里，所以总可用。计划清晰后，它交给 `/opsx:propose`。这是最值得养成的习惯，因为它阻止一个急切的 AI 自信地建错东西。见[先探索](explore.md)。
 
-### What's the simplest possible flow?
+### 最简单的流程是什么？
 
 ```text
-/opsx:explore (optional)   then   /opsx:propose <what you want>   then   /opsx:apply   then   /opsx:archive
+/opsx:explore（可选）  然后  /opsx:propose <你要的东西>  然后  /opsx:apply  然后  /opsx:archive
 ```
 
-Explore to think it through, propose to draft the plan, apply to build it, archive to file it away. Skip explore when you already know exactly what you want.
+探索是想透，提案是草拟计划，实施是建它，归档是把它收起。已经清楚知道自己要什么就跳过探索。
 
-### What's the difference between `/opsx:propose` and `/opsx:new`?
+### `/opsx:propose` 与 `/opsx:new` 有什么区别？
 
-`/opsx:propose` is the default one-step command: it creates the change and drafts all the planning artifacts at once. `/opsx:new` is part of the expanded command set and only scaffolds an empty change, leaving you to create artifacts one at a time with `/opsx:continue` (or all at once with `/opsx:ff`). Use propose unless you want step-by-step control. See [Commands](commands.md).
+`/opsx:propose` 是默认的一步式命令：它创建 change 并一次草拟全部规划产物。`/opsx:new` 属于 expanded 命令集，只搭出一个空 change，留你用 `/opsx:continue` 逐个创建产物（或用 `/opsx:ff` 一次全建）。除非你想要逐步控制，用 propose。
 
-### What are `core` and expanded profiles?
+### `core` 与 expanded profile 是什么？
 
-A profile decides which slash commands get installed. **Core** (the default) gives you `propose`, `explore`, `apply`, `update`, `sync`, `archive`. The **expanded** set adds `new`, `continue`, `ff`, `verify`, `bulk-archive`, and `onboard` for finer control. Switch with `openspec config profile`, then apply with `openspec update`.
+profile 决定安装哪些斜杠命令。**Core**（默认）给你 `propose`、`explore`、`apply`、`update`、`sync`、`archive`。**expanded** 集合另加 `new`、`continue`、`ff`、`verify`、`bulk-archive` 与 `onboard`，用于更细控制。用 `openspec config profile` 切换，然后用 `openspec update` 应用。
 
-### Do I need to run `/opsx:sync`?
+### 我需要运行 `/opsx:sync` 吗？
 
-Usually not. Sync merges a change's delta specs into your main specs, and `/opsx:archive` will offer to do it for you. Run sync manually only when you want the specs merged before archiving, for example on a long-running change. See [Commands](commands.md#opsxsync).
+通常不需要。sync 把 change 的增量 specs 并入你的主 specs，而 `/opsx:archive` 会提出替你完成。只有在你希望归档前就合并 specs 时才手动运行，例如一个长期运行的 change。见[命令](commands.md#opsxsync)。
 
-### How do I edit a proposal, spec, or task after I've started?
+### 开始之后，我怎么编辑 proposal、spec 或 task？
 
-Just edit the file. Every artifact is plain Markdown in `openspec/changes/<name>/`, and there's no locked phase or special edit mode. Change it by hand, or ask your AI to revise it ("update the design to use a queue"), then keep going. The AI always works from the current file contents. Full guide: [Editing & Iterating on a Change](editing-changes.md).
+直接改文件。每个产物都是 `openspec/changes/<name>/` 里的纯 Markdown，没有锁定的阶段，也没有特殊编辑模式。手改，或让 AI 改（「把 design 改成用队列」），然后继续。AI 永远依据文件当前内容工作。完整指南：[编辑与迭代一个 change](editing-changes.md)。
 
-### Can I go back and change the plan after implementing some of it?
+### 实施了一部分之后，我能回去改计划吗？
 
-Yes, at any time. The workflow is fluid, so review and editing aren't phases you get locked out of. Edit the artifact, then continue. If you want a structured check that the code still matches the plan, run `/opsx:verify`. See [Editing & Iterating on a Change](editing-changes.md#how-do-i-go-back-to-review-after-implementing).
+能，随时能。工作流是流动的，所以评审与编辑不是会把你锁在外面的阶段。改产物，然后继续。想要一次结构化检查确认代码仍符合计划，运行 `/opsx:verify`。见[编辑与迭代一个 change](editing-changes.md#how-do-i-go-back-to-review-after-implementing)。
 
-### I edited the code by hand. How do I reconcile it with the spec?
+### 我手工改了代码。怎么和 spec 对上？
 
-Bring them back in sync before you archive, since archiving makes your specs the record of truth. If the code is now correct, update the delta spec to match what you shipped; if the spec is correct, keep building until the code agrees. `/opsx:verify` surfaces the mismatches. See [Editing & Iterating on a Change](editing-changes.md#i-edited-the-code-by-hand-how-do-i-reconcile-that-with-openspec).
+归档前把它们对齐，因为归档会让你的 specs 成为记录在案的真相。若代码现在是对的，更新增量 spec 以匹配你交付的行为；若 spec 是对的，继续构建直到代码一致。`/opsx:verify` 会暴露不一致。见[编辑与迭代一个 change](editing-changes.md#i-edited-the-code-by-hand-how-do-i-reconcile-that-with-openspec)。
 
-### When should I update an existing change versus start a new one?
+### 何时该更新既有 change，何时该开新的？
 
-Update when it's the same work, refined. Start fresh when the intent fundamentally changed or the scope exploded into different work. There's a decision flowchart and examples in [Workflows](workflows.md#when-to-update-vs-start-fresh).
+是同一件工作被精修就更新。意图根本改变、或范围炸成另一件工作就开新的。[工作流](workflows.md#when-to-update-vs-start-fresh)里有决策流程图与例子。
 
-### What if my session runs out of context, or requirements change mid-implementation?
+### 若我的会话上下文用尽，或需求在实施中途变了呢？
 
-This is where specs earn their keep. Because the plan lives in files (not only in chat history), you can clear your context, start a fresh AI session, and pick up with `/opsx:apply`; it reads the artifacts and resumes from the first unchecked task. If requirements change, edit the artifacts to match the new reality and continue. Keeping a clean context window also produces better results; clear it before implementation.
+这正是 specs 回本的地方。因为计划住在文件里（而不只在对话历史里），你可以清空上下文、开一个新的 AI 会话，然后用 `/opsx:apply` 接着做；它读产物并从第一个未勾选的任务继续。若需求变了，改产物以匹配新现实然后继续。保持干净的上下文窗口也会产出更好的结果；实施前清一下。
 
-### Should I commit the `openspec/` folder to git?
+### 我该把 `openspec/` 文件夹提交进 git 吗？
 
-Yes. Your specs, active changes, and archive are part of your project's history. Commit them like any other source. The archive in particular becomes a durable record of why your system works the way it does.
+该。你的 specs、进行中的 change 与归档都是你项目历史的一部分。像任何源码一样提交它们。归档尤其会成为系统为何如此工作的持久记录。
 
-## Specs and changes
+## specs 与 changes
 
-### What goes in a spec versus a design?
+### spec 里放什么，design 里放什么？
 
-A spec describes observable behavior: what the system does, its inputs, outputs, and error conditions. A design describes how you'll build it: the technical approach, architecture decisions, file changes. If implementation could change without changing externally visible behavior, it belongs in the design, not the spec. [Concepts](concepts.md#what-a-spec-is-and-is-not) goes deeper.
+spec 描述可观察的行为：系统做什么、输入、输出、错误情形。design 描述你怎么建：技术做法、架构决策、文件改动。若实现可以变而不改变对外可见行为，它就属于 design，不属于 spec。[概念](concepts.md#what-a-spec-is-and-is-not)讲得更深。
 
-### What's a delta spec?
+### 什么是增量 spec？
 
-A spec that describes only what's changing, using `ADDED`, `MODIFIED`, and `REMOVED` sections, rather than restating the whole spec. It's how OpenSpec handles edits to existing systems cleanly. See [Concepts](concepts.md#delta-specs).
+只描述变的是什么、用 `ADDED`、`MODIFIED`、`REMOVED` 各节的 spec，而不重述整份 spec。OpenSpec 靠它干净地处理对既有系统的编辑。见[概念](concepts.md#delta-specs)。
 
-### Where do archived changes go?
+### 归档的 change 去哪了？
 
-To `openspec/changes/archive/YYYY-MM-DD-<name>/`, with all change artifacts preserved. The change moves out of your active list. A change that explicitly declares `retire_capabilities: true` can also delete a main capability spec when it removes that capability's final requirement.
+去 `openspec/changes/archive/YYYY-MM-DD-<name>/`，所有 change 产物都被保留。该 change 从进行中列表移出。显式声明 `retire_capabilities: true` 的 change，在删掉某项能力最后一条需求时，也可以删除该能力的主 spec。
 
-## Configuration and customization
+## 配置与定制
 
-### How do I tell the AI about my tech stack?
+### 我怎么告诉 AI 我的技术栈？
 
-Put it in `openspec/config.yaml` under `context:`. That text is injected into every planning request, so the AI always knows your stack and conventions. See [Customization](customization.md#project-configuration).
+把它放进 `openspec/config.yaml` 的 `context:` 下。那段文字注入每个规划请求，所以 AI 永远知道你的技术栈与约定。见[定制](customization.md#project-configuration)。
 
-### Can I generate specs in a language other than English?
+### 我能用英语之外的语言生成 specs 吗？
 
-Yes. Add a language instruction to your config's `context:`. [Multi-Language](multi-language.md) has copy-paste snippets for several languages.
+能。在你的配置 `context:` 里加一条语言指令。[多语言](multi-language.md)有几个语言的可直接复制片段。
 
-### Can I change the workflow itself?
+### 我能改工作流本身吗？
 
-Yes, with custom schemas. A schema defines which artifacts exist and how they depend on each other. Fork the default with `openspec schema fork spec-driven my-workflow`, then edit it. See [Customization](customization.md#custom-schemas).
+能，用自定义 schema。schema 定义有哪些产物、它们如何互相依赖。用 `openspec schema fork spec-driven my-workflow` 复刻默认的，然后编辑它。见[定制](customization.md#custom-schemas)。
 
-## Models, privacy, and upgrades
+## 模型、隐私与升级
 
-### Which AI model should I use?
+### 我该用哪个 AI 模型？
 
-OpenSpec works best with high-reasoning models. The README recommends models like Codex 5.5 and Opus 4.7 for both planning and implementation. Also keep your context window clean: clear it before implementation for best results.
+OpenSpec 与高推理能力的模型配合最好。README 推荐 Codex 5.5 与 Opus 4.7 这类模型用于规划与实施。同时也保持上下文窗口干净：实施前清空以获得最佳结果。
 
-### Does OpenSpec collect data?
+### OpenSpec 会收集数据吗？
 
-It collects anonymous usage stats: command names and version only. No arguments, paths, content, or personal data, and it's off automatically in CI. Opt out with `export OPENSPEC_TELEMETRY=0` or `export DO_NOT_TRACK=1`.
+它收集匿名使用统计：只有命令名与版本。没有参数、路径、内容或个人信息，且在 CI 中自动关闭。用 `export OPENSPEC_TELEMETRY=0` 或 `export DO_NOT_TRACK=1` 退出。
 
-### How do I upgrade?
+### 我怎么升级？
 
-Two steps. Upgrade the package (`npm install -g @fission-ai/openspec@latest`), then run `openspec update` inside each project to refresh the generated skills and commands.
+两步。升级包（`npm install -g @fission-ai/openspec@latest`），然后在每个项目里运行 `openspec update` 刷新生成的 skills 与 commands。
 
-### How do I uninstall OpenSpec?
+### 我怎么卸载 OpenSpec？
 
-There's no uninstall command, because it's just a global package plus files in your project. Remove the package (`npm uninstall -g @fission-ai/openspec`), and optionally delete the `openspec/` directory and the generated tool files. Step-by-step, including what's safe to keep, is in [Installation: Uninstalling](installation.md#uninstalling).
+没有卸载命令，因为它只是一个全局包加上你项目里的文件。移除该包（`npm uninstall -g @fission-ai/openspec`），可选地删掉 `openspec/` 目录与生成的工具文件。逐步说明（包括哪些可以安全保留）见[安装：卸载](installation.md#uninstalling)。
 
-## Getting help
+## 获取帮助
 
-### Where do I ask questions or report bugs?
+### 我在哪提问或报 bug？
 
-- **Discord:** [discord.gg/YctCnvvshC](https://discord.gg/YctCnvvshC)
-- **GitHub Issues:** [github.com/Fission-AI/OpenSpec/issues](https://github.com/Fission-AI/OpenSpec/issues)
-- **From your terminal:** `openspec feedback "your message"` opens a GitHub issue for you.
+- **Discord：** [discord.gg/YctCnvvshC](https://discord.gg/YctCnvvshC)
+- **GitHub Issues：** [github.com/Fission-AI/OpenSpec/issues](https://github.com/Fission-AI/OpenSpec/issues)
+- **从终端：** `openspec feedback "your message"` 替你开一个 GitHub issue。
 
-### These docs are wrong or confusing. What do I do?
+### 这些文档有错或难懂。我该怎么办？
 
-Tell us. Open a [docs issue](https://github.com/Fission-AI/OpenSpec/issues/new?template=docs.yml) with the page and what is wrong — doc fixes are some of the most useful reports we get.
+告诉我们。开一个 [docs issue](https://github.com/Fission-AI/OpenSpec/issues/new?template=docs.yml)，写明页面和错在哪 —— 文档修复是我们收到的最有用的报告之一。

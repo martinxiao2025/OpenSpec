@@ -1,18 +1,18 @@
-# Upgrade to 2.1
+# 升级到 2.1
 
-> OpenSpec 2.1 supports global skills for coding agents. What changes, and what to do about it.
+> OpenSpec 2.1 支持为编码智能体安装全局 skills。有哪些变化，以及该怎么做。
 
-**In short:** OpenSpec can now install its skills globally, so every project on your machine uses the same ones. To upgrade, update the CLI and run `openspec update` in each repo. It asks one question, and nothing changes until you answer.
+**一句话说明：** OpenSpec 现在可以把 skills 安装到全局，让你机器上的每个项目共用同一套。升级只需更新 CLI，并在每个仓库里运行 `openspec update`。它会问一个问题，在你回答之前什么都不会变。
 
-## What’s changing
+## 有什么变化
 
-As more teams adopt Vercel’s `skills` installer, it’s becoming a common way to install skills across coding tools. OpenSpec is adopting it too, so we can spend less time maintaining installer code and more time improving the skills themselves.
+随着越来越多团队采用 Vercel 的 `skills` 安装器，它正成为跨编码工具安装 skills 的常见方式。OpenSpec 也采用了它，这样我们可以少花时间维护安装器代码，多花时间改进 skills 本身。
 
-Moving to Vercel’s installer gives OpenSpec native support for **global skill installation**. Your coding agent can use the same OpenSpec skills across projects.
+改用 Vercel 的安装器后，OpenSpec 原生支持**全局 skills 安装**。你的编码智能体可以跨项目使用同一套 OpenSpec skills。
 
-## What you’ll see
+## 你会看到什么
 
-The next time you run `openspec update` in a repo that has its own OpenSpec skills, you’ll see this choice:
+下次在自带 OpenSpec skills 的仓库里运行 `openspec update` 时，你会看到这个选择：
 
 ```text
 Where should OpenSpec keep this project’s skills?
@@ -21,36 +21,36 @@ Where should OpenSpec keep this project’s skills?
   Switch to global       Install the skills globally, for every project on this machine.
 ```
 
-Nothing changes until you choose. In CI or from an agent there is no question: update refreshes the skills where they are.
+在你做出选择之前，什么都不会变。在 CI 里或由智能体执行时不会提问：update 会就地刷新 skills。
 
-## Keep in this project
+## 保留在项目里（Keep in this project）
 
-Press Enter. The skills stay in your repo.
+按回车。skills 留在你的仓库里。
 
-1. Commit `openspec/config.yaml`. It records your choice, so your teammates aren’t asked.
+1. 提交 `openspec/config.yaml`。它记录你的选择，这样队友就不会被询问。
 
-Choose this if GitHub’s hosted Copilot agent reads the skills from the repo. You can switch later with `openspec init --scope global`.
+如果 GitHub 托管的 Copilot agent 要从仓库里读 skills，就选这个。以后可以用 `openspec init --scope global` 切换。
 
-## Switch to global
+## 切换到全局（Switch to global）
 
-We recommend this for most teams. The skills are installed globally on your machine, and the copies in the repo are removed.
+多数团队我们推荐这个。skills 会安装到你机器上的全局位置，仓库里的副本会被删除。
 
-1. Commit the removed files.
-2. Each teammate pulls, runs `openspec update`, and answers **Yes** when it offers to set up skills on their machine.
+1. 提交被删除的文件。
+2. 每位队友拉取后运行 `openspec update`，当它提议在本机配置 skills 时回答 **Yes**。
 
-In a script, run `openspec init --tools <ids>` in place of step 2. Upgrade everyone’s CLI before you switch a repo: earlier versions only know project skills.
+在脚本里，用 `openspec init --tools <ids>` 替代第 2 步。在切换某个仓库之前，先把所有人的 CLI 升级好：更早的版本只认识项目内 skills。
 
-## If a script sets up your repos
+## 如果你的脚本负责配置仓库
 
-In 2.0, `openspec init --tools claude` in a new repo wrote the skills into that repo. It now installs them globally. To keep them in your project repo, add `--scope project`:
+在 2.0 里，新仓库执行 `openspec init --tools claude` 会把 skills 写进那个仓库。现在它改为全局安装。要把 skills 留在项目仓库里，加上 `--scope project`：
 
 ```bash
 openspec init --scope project --tools claude
 ```
 
-## Before you update
+## 更新之前
 
-- **Edited a built-in skill?** Update replaces the built-in skill folders. Save your edits first, along with any file you added inside one. `openspec update --dry-run` shows what will change.
-- **Already ran `npx skills add`?** Keep that install and run `openspec update`.
+- **编辑过内置 skill？** update 会替换内置 skill 文件夹。先保存你的编辑，以及你在其中添加的任何文件。`openspec update --dry-run` 会展示将要发生的改动。
+- **已经跑过 `npx skills add`？** 保留那次安装，然后运行 `openspec update`。
 
-Coming from 1.x? [Upgrade to 2.0](upgrade-to-2.md) covers the rest.
+从 1.x 过来？[升级到 2.0](upgrade-to-2.md)讲了剩下的部分。

@@ -1,68 +1,68 @@
-# Profiles
+# Profiles（工作流配置）
 
-> Choose which workflows are installed.
+> 选择安装哪些工作流。
 
-A profile is your preference for which OpenSpec workflows (the [skills](../start/setup.md#the-workflow-files-skills) in your AI tool) are installed across your machine. The default profile is `core`. Include or exclude workflows and your selection is saved as the `custom` profile.
+profile 是你对"本机安装哪些 OpenSpec 工作流"（即 AI 工具里的 [skills](../start/setup.md#the-workflow-files-skills)）的偏好。默认 profile 是 `core`。增删工作流后，你的选择会保存为 `custom` profile。
 
-## The core set
+## 核心集合
 
-The `core` profile installs six workflows, covering the whole loop from idea to archive:
+`core` profile 安装六个工作流，覆盖从想法到归档的整个循环：
 
-| Workflow | What it's for |
+| 工作流 | 用途 |
 |---|---|
-| [`explore`](../reference/skills.md#openspec-explore) | Think through an idea before it becomes a change proposal |
-| [`propose`](../reference/skills.md#openspec-propose) | Create a change proposal and generate all its planning artifacts in one step |
-| [`apply`](../reference/skills.md#openspec-apply-change) | Implement a change proposal's tasks |
-| [`update`](../reference/skills.md#openspec-update-change) | Revise a change proposal's existing planning artifacts |
-| [`sync`](../reference/skills.md#openspec-sync-specs) | Merge a change proposal's spec updates into `specs/` without archiving it |
-| [`archive`](../reference/skills.md#openspec-archive-change) | Move a finished change proposal to the archive |
+| [`explore`](../reference/skills.md#openspec-explore) | 在想法变成 change 提案之前先把它想透 |
+| [`propose`](../reference/skills.md#openspec-propose) | 创建 change 提案，并一步生成它的全部规划产物 |
+| [`apply`](../reference/skills.md#openspec-apply-change) | 实施 change 提案里的任务 |
+| [`update`](../reference/skills.md#openspec-update-change) | 修订 change 提案已有的规划产物 |
+| [`sync`](../reference/skills.md#openspec-sync-specs) | 把提案的规范更新合并进 `specs/`，但不归档 |
+| [`archive`](../reference/skills.md#openspec-archive-change) | 把已完成的 change 提案移入归档 |
 
-Each links to its full contract: arguments, what it creates, and what it responds with.
+每一项都链接到它的完整约定：参数、创建什么、以及如何响应。
 
-Every profile also gets the [`openspec`](../reference/skills.md#openspec) skill, the router you can ask for anything. It isn't a workflow you pick, so it isn't in the list or the picker. It's installed as long as the profile has at least one workflow.
+每个 profile 还会得到 [`openspec`](../reference/skills.md#openspec) skill，也就是你什么都能问的路由技能。它不是你挑选的工作流，所以不在列表和选择器里。只要 profile 里至少有一个工作流，它就会安装。
 
-## Expanding the set: optional workflows
+## 扩展集合：可选工作流
 
-Six more workflows are available beyond the core set. Three of them (`new`, `continue`, `ff`) create a change proposal artifact by artifact, instead of all at once like `propose`.
+核心集合之外还有六个工作流。其中三个（`new`、`continue`、`ff`）逐个产物地创建 change 提案，而不像 `propose` 那样一次到位。
 
-| Workflow | What it's for |
+| 工作流 | 用途 |
 |---|---|
-| [`new`](../reference/skills.md#openspec-new-change) | Start a change proposal as an empty scaffold |
-| [`continue`](../reference/skills.md#openspec-continue-change) | Create the next planning artifact in a change proposal, one at a time |
-| [`ff`](../reference/skills.md#openspec-ff-change) | Create a change proposal and every planning artifact implementation needs, in one pass |
-| [`verify`](../reference/skills.md#openspec-verify-change) | Check that the implementation matches the change proposal's artifacts |
-| [`bulk-archive`](../reference/skills.md#openspec-bulk-archive-change) | Archive several change proposals at once |
-| [`onboard`](../reference/skills.md#openspec-onboard) | Learn the workflow by doing one real change proposal end to end |
+| [`new`](../reference/skills.md#openspec-new-change) | 以空脚手架的形式起一个 change 提案 |
+| [`continue`](../reference/skills.md#openspec-continue-change) | 在提案里逐个创建下一个规划产物 |
+| [`ff`](../reference/skills.md#openspec-ff-change) | 一次创建提案以及实施所需的全部规划产物 |
+| [`verify`](../reference/skills.md#openspec-verify-change) | 检查实现是否与提案的产物一致 |
+| [`bulk-archive`](../reference/skills.md#openspec-bulk-archive-change) | 一次归档多个 change 提案 |
+| [`onboard`](../reference/skills.md#openspec-onboard) | 完整做一个真实的 change 提案，借此学会工作流 |
 
-To change the set, run the interactive picker:
+要改变集合，运行交互式选择器：
 
 ```bash
 openspec config profile
 ```
 
-The picker lists all twelve workflows as checkboxes, with the installed ones checked. Any selection that isn't exactly the core six is saved as the `custom` profile, so you can also uncheck core workflows you don't use.
+选择器把十二个工作流都列成复选框，已安装的处于勾选状态。只要选择结果不是恰好那六个核心工作流，就会保存为 `custom` profile，所以你也可以取消勾选不用的核心工作流。
 
-## Delivery (retired in 2.0)
+## 交付方式（2.0 中已弃用）
 
-OpenSpec 2.0 installs skills only, so the `delivery` setting no longer changes anything. An existing value is kept. `openspec config set delivery <value>` still saves the value, and prints a note that it has no effect.
+OpenSpec 2.0 只安装 skills，因此 `delivery` 设置已不再改变任何东西。已有的值会保留。`openspec config set delivery <value>` 仍会保存该值，并打印一条说明表示它不生效。
 
-In 1.x, delivery chose between skills, commands, or both. [Upgrade to 2.0](../help/upgrade-to-2.md) covers what happens to command files.
+在 1.x 里，delivery 用于在 skills、commands 或两者之间做选择。[升级到 2.0](../help/upgrade-to-2.md)介绍了命令文件的去向。
 
-## Switching profiles
+## 切换 profile
 
-Switching is two steps: change the profile on your machine, then update each project to apply it.
+切换分两步：先在本机更改 profile，再更新每个项目使其生效。
 
-1. Change the profile:
+1. 更改 profile：
 
    ```bash
-   openspec config profile        # interactive
-   openspec config profile core   # reset to the core six
+   openspec config profile        # 交互式
+   openspec config profile core   # 重置为核心六个
    ```
 
-2. Run the update in each project you work in:
+2. 在你工作的每个项目里运行更新：
 
    ```bash
    openspec update
    ```
 
-When your current directory is an existing OpenSpec project, the interactive flow offers to run step 2 there for you.
+当你的当前目录是一个已有的 OpenSpec 项目时，交互流程会提供替你在那里执行第 2 步。

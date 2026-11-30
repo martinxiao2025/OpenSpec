@@ -1,158 +1,158 @@
-# Quickstart
+# 快速上手
 
-> Your first change, from idea to archived, in a new or existing project.
+> 你的第一个 change：从想法到归档，无论在新项目还是已有项目里。
 
-Before you start, you need the CLI on your machine ([Installation](installation.md)) and OpenSpec initialized in your project ([Set up your project](setup.md)).
+开始之前，你需要在机器上装好 CLI（见[安装](installation.md)），并在项目里初始化 OpenSpec（见[配置你的项目](setup.md)）。
 
-## Start from an empty project
+## 从空项目开始
 
-You can start without a chosen stack or a complete architecture. Initialize OpenSpec in your project folder, then ask your agent to explore the options with you. In your AI chat:
+你可以在没有选定技术栈、也没有完整架构的情况下开始。在项目文件夹里初始化 OpenSpec，然后让你的智能体和你一起探索各种选项。在你的 AI 对话里：
 
 ```text
-Help me explore a task tracker from scratch. I have not picked a stack. Compare the options and help me choose the first behavior to build.
+帮我从零开始探索一个任务追踪器。我还没选技术栈。比较各种方案，帮我选定第一个要构建的功能。
 ```
 
-Decide what the first change needs and leave later architecture choices open. Ask your agent to propose that one change, then follow the steps below. You can revisit the architecture as the project grows.
+先确定第一个 change 需要什么，把后面的架构选择留到以后再定。让智能体提出那一个 change，然后按下面的步骤走。随着项目成长，你可以回头再调整架构。
 
-## The loop at a glance
+## 一眼看懂这个循环
 
-Every change moves through the same five steps: you think the idea through with your agent, it drafts a plan, you correct the plan before any code exists, the agent builds from it, and archiving updates your specs with what shipped.
+每个 change 都走过同样的五步：你先和智能体把想法想透，它起草一份计划，你在任何代码出现之前修正这份计划，然后智能体照着计划构建，最后归档会把实际交付的内容写回你的 specs。
 
 ```mermaid
 flowchart LR
-    explore["1 · Explore<br/>think it through together"] --> propose["2 · Propose<br/>agent drafts the plan"]
-    propose --> review["3 · Review<br/>you correct the plan"]
-    review --> apply["4 · Apply<br/>agent builds, task by task"]
-    apply --> archive["5 · Archive<br/>specs absorb the change"]
-    archive -. "next change" .-> explore
+    explore["1 · 探索<br/>一起把想法想透"] --> propose["2 · 提出<br/>智能体起草计划"]
+    propose --> review["3 · 评审<br/>你来修正计划"]
+    review --> apply["4 · 实施<br/>智能体逐项构建"]
+    apply --> archive["5 · 归档<br/>规范吸收这次变更"]
+    archive -. "下一个 change" .-> explore
 ```
 
-Every prompt below goes in your AI chat, the same place you ask for code. The examples use plain language so they work across tools. You can also invoke a skill directly; the syntax varies by tool ([supported tools](../reference/supported-tools.md)).
+下面每一段提示词都写在你的 AI 对话里，和你平时让 AI 写代码的地方一样。示例用的是大白话，因此在各种工具里都能用。你也可以直接调用某个 skill；具体语法因工具而异（见[支持的工具](../reference/supported-tools.md)）。
 
-## Not sure what to ask? Start with `openspec`
+## 不知道该问什么？从 `openspec` 开始
 
-`openspec` is the router skill, one entry point for anything OpenSpec. You don't need to learn the skill list. Invoke it and say what you want. It checks your project's real state, then answers you or hands the work to the skill built for it. Ask for several things at once and it does them in order, stopping wherever a step needs your OK.
+`openspec` 是路由技能，是 OpenSpec 所有事情的一个入口。你不需要记住 skill 清单。调用它，说出你想做什么就行。它会检查项目的真实状态，然后直接回答你，或把工作交给为这件事准备的 skill。一次提几件事也可以，它会按顺序做，遇到需要你确认的步骤就停下来。
 
-Use it when you're not sure how to do something, want to know where a change stands, or want a few steps done together. When you already know the skill you want, invoke that skill directly.
+当你不知道怎么下手、想知道某个 change 进展到哪一步，或者想一次做完好几步时，就用它。已经明确知道要哪个 skill 时，直接调用那个 skill。
 
-| Tool | Invoke it |
+| 工具 | 调用方式 |
 |---|---|
-| Claude Code, Cursor, Gemini CLI, GitHub Copilot, and most others | `/openspec` |
+| Claude Code、Cursor、Gemini CLI、GitHub Copilot 以及大多数其他工具 | `/openspec` |
 | Codex | `$openspec` |
 | Kimi Code | `/skill:openspec` |
 
 ```text
-/openspec what should I do next on add-rate-limiting?
-/openspec how do I make proposals always list what's out of scope?
-/openspec verify add-rate-limiting, then archive it
+/openspec 在 add-rate-limiting 上我接下来该做什么？
+/openspec 怎么让提案总是列出不在范围内的事项？
+/openspec 先验证 add-rate-limiting，然后归档它
 ```
 
-It's installed with every [profile](../customize/profiles.md). If a request needs a skill you haven't installed, it does that step with the CLI instead and tells you how to add the skill.
+它随每个 [profile](../customize/profiles.md) 一起安装。如果某个请求需要你还没安装的 skill，它会改用 CLI 完成那一步，并告诉你如何添加该 skill。
 
-## Step 1: Explore
+## 第 1 步：探索
 
-Think the idea through with your agent before you ask for a plan. In your AI chat:
+在索要计划之前，先和智能体把想法想透。在你的 AI 对话里：
 
 ```text
-Help me explore how rate limiting should work in this app.
+帮我探索一下这个应用里的速率限制该怎么设计。
 ```
 
-Explore is a thinking mode. The agent investigates your codebase, asks the questions that matter, sketches options, and challenges assumptions. It never writes code. It writes nothing else unless you ask it to capture what you decided, or say yes when it offers. The output is a sharper idea.
+探索是一种思考模式。智能体会调查你的代码库、提出关键问题、勾勒方案、挑战你的假设。它不写代码。除非你让它记录你们的结论，或者它主动提议时你答应了，否则它也不会写别的东西。它的产出是更清晰的想法。
 
-Stay here as long as the problem needs. When the shape feels right, hand it off:
+问题需要多久就停留多久。等形状对了，就交接出去：
 
 ```text
-Propose the change we just discussed.
+把我们刚讨论的内容提成 change。
 ```
 
-That line starts propose for you, carrying everything you settled. Skip the first prompt in step 2.
+这句话会替你启动 propose，并带上你们已经敲定的全部内容。第 2 步的第一段提示词就可以跳过。
 
-## Step 2: Propose
+## 第 2 步：提出
 
-Propose turns the idea into a reviewable plan. Coming from explore, it's already running. Starting cold, when the change is clear in your head, ask directly. In your AI chat:
+Propose 把想法变成一份可评审的计划。从探索过来时，它已经在运行了。如果是直接开始、脑子里已经很清楚，就直接提要求。在你的 AI 对话里：
 
 ```text
-Propose a change to add rate limiting.
+提出一个添加速率限制的 change。
 ```
 
-The agent asks what it needs to, then writes a change folder:
+智能体会问它需要问的东西，然后写出一个 change 文件夹：
 
 ```
 openspec/changes/add-rate-limiting/
-├── proposal.md    why, and what changes
-├── specs/         what "done" means, as testable requirements
-├── design.md      technical decisions (only when the change needs one)
-└── tasks.md       the implementation checklist
+├── proposal.md    为什么做、要改什么
+├── specs/         "完成"意味着什么，写成可测试的需求
+├── design.md      技术决策（仅当这次 change 需要时）
+└── tasks.md       实施清单
 ```
 
-No code yet. Propose stops at the plan.
+还没有代码。Propose 止步于计划。
 
-## Step 3: Review and correct the plan
+## 第 3 步：评审并修正计划
 
-Fix the plan while it's still words and nothing is built yet. Read in this order:
+趁计划还只是文字、什么都还没构建时把它改对。按这个顺序读：
 
-- **`proposal.md`**: is this the right problem, at the right size?
-- **`specs/`**: the highest-value read. Would you accept these requirements as done?
-- **`tasks.md`**: do the tasks cover the specs, and nothing more?
+- **`proposal.md`**：这是不是对的问题，大小是否合适？
+- **`specs/`**：最值得读的部分。这些需求做到之后，你会认可它"完成"吗？
+- **`tasks.md`**：任务是否覆盖了 specs，而且没有多出别的？
 
-To fix something, either works:
+要修正，任选一种：
 
-- Edit the file yourself. The artifacts are plain markdown, and the files are the plan.
-- Tell your agent what's wrong ("the spec is missing the unauthenticated case"). It revises the artifacts.
+- 自己编辑文件。这些产物就是纯 markdown，文件本身就是计划。
+- 告诉智能体哪里不对（"规范漏了未认证的情况"）。它会修订产物。
 
-## Step 4: Apply
+## 第 4 步：实施
 
-Apply turns the plan into code. Start a fresh chat session, since implementation goes better on a clean context window. In your AI chat:
+Apply 把计划变成代码。开一个新的对话会话，因为在干净的上下文窗口里实施效果更好。在你的 AI 对话里：
 
 ```text
-Apply the add-rate-limiting change.
+实施 add-rate-limiting 这个 change。
 ```
 
-The agent reads the change folder, then works through `tasks.md`, checking off each task as it lands.
+智能体会读取 change 文件夹，然后逐项完成 `tasks.md`，每完成一项就勾选。
 
-- **Interrupted, or out of context?** Open a new session and ask it to apply again. It resumes at the first unchecked task.
-- **Plan turned out wrong?** Fix the artifacts (either way from step 3), then continue applying.
-- **Progress** lives in the `tasks.md` checkboxes. There is no hidden state.
+- **被打断了，或者上下文用完了？** 开一个新会话，让它再实施一次。它会从第一个未勾选的任务继续。
+- **发现计划错了？** 修正产物（第 3 步的两种方式都行），然后继续实施。
+- **进度**就在 `tasks.md` 的复选框里。没有隐藏状态。
 
-## Step 5: Archive
+## 第 5 步：归档
 
-Archiving does two things: it updates your main specs with the change's requirements, and it moves the change folder into the archive folder (in `/openspec/changes/archive/*`).
+归档做两件事：用这次 change 的需求更新你的主 specs，并把 change 文件夹移进归档文件夹（`/openspec/changes/archive/*`）。
 
-When every box in `tasks.md` is checked, in your AI chat:
+当 `tasks.md` 里每个复选框都勾上后，在你的 AI 对话里：
 
 ```text
-Archive the add-rate-limiting change.
+归档 add-rate-limiting 这个 change。
 ```
 
-Step through what archiving does:
+一步步看清归档做了什么：
 
 ```file-steps
-## The finished change
-> Implementation is done. The delta spec (what this change adds) still sits inside the change folder; specs/ doesn't know about rate limiting yet.
+## 已完成的 change
+> 实现已经完成。增量规范（这次 change 新增的内容）仍留在 change 文件夹里；specs/ 还不知道速率限制的存在。
   openspec/
-  ├── specs/                                   (no rate-limiting spec yet)
+  ├── specs/                                   （还没有 rate-limiting 规范）
   └── changes/
       └── add-rate-limiting/
           ├── proposal.md
-          ├── tasks.md                         every box checked
+          ├── tasks.md                         所有复选框都已勾选
           └── specs/
               └── rate-limiting/
-                  └── spec.md                  the delta: ADDED requirements
+                  └── spec.md                  增量：ADDED 需求
 
-## Requirements land in specs/
-> Each requirement in the delta lands in the main spec: added ones append, modified ones replace their old version. A new capability gets a new spec file.
+## 需求落入 specs/
+> 增量里的每条需求都落进主规范：新增的追加，修改的替换旧版本。新的能力会得到一个新的规范文件。
   openspec/
   ├── specs/
 + │   └── rate-limiting/
-+ │       └── spec.md                          gains "Requirement: Rate limiting"
++ │       └── spec.md                          增加 "Requirement: Rate limiting"
   └── changes/
       └── add-rate-limiting/
           └── specs/
               └── rate-limiting/
-                  └── spec.md                  the delta, source of the merge
+                  └── spec.md                  增量，是这次合并的来源
 
-## The folder moves to archive/
-> The whole change folder, delta included, moves into the archive under a date prefix. Nothing is deleted.
+## 文件夹移入 archive/
+> 整个 change 文件夹（含增量）在日期前缀下移入归档。不会有任何东西被删除。
   openspec/
   ├── specs/
   │   └── rate-limiting/
@@ -165,43 +165,43 @@ Step through what archiving does:
 +             ├── tasks.md
 +             └── specs/rate-limiting/spec.md
 
-## Specs describe the system as built
-> changes/ is clear for the next change. specs/ is the source of truth for what the system does; archive/ is the history of how it got there.
+## specs 描述系统实际的样子
+> changes/ 已清空，迎接下一个 change。specs/ 是系统行为的唯一事实来源；archive/ 是它演变至此的历史。
   openspec/
   ├── specs/
   │   └── rate-limiting/
-  │       └── spec.md                          the spec as built
+  │       └── spec.md                          实际构建出的规范
   └── changes/
       └── archive/
           └── 2026-08-08-add-rate-limiting/
 ```
 
-Git is a separate concern. Commit the change folder with the code, and nothing else about your workflow changes.
+Git 是另一回事。把 change 文件夹和代码一起提交，工作流的其余部分没有任何变化。
 
-### Keep or prune archived changes
+### 保留还是清理已归档的 change
 
-`openspec/changes/archive/` keeps the proposal, design, tasks, and delta for each finished change. In the archive flow above, the delta has already updated `openspec/specs/`.
+`openspec/changes/archive/` 会为每个已完成的 change 保留 proposal、design、tasks 和增量。上面的归档流程里，增量已经更新过 `openspec/specs/`。
 
-- **Keep the whole change folder** when you want a self-contained record in the current checkout.
-- **Remove an archived change's `specs/` folder** when Git is your spec history. Commit the archive first, then delete `openspec/changes/archive/<change>/specs/`. The proposal, design, and tasks remain in the checkout. `openspec validate --archived` still works because it checks task completion, not applied deltas.
-- **Remove the whole change folder** only when you no longer need its proposal, design, or task history in the checkout. The current specs do not change, but `openspec validate --archived` and searches of the checkout no longer include that change.
+- **保留整个 change 文件夹**：当你希望在当前检出里留下一份自包含的记录时。
+- **删除某个已归档 change 的 `specs/` 文件夹**：当 Git 就是你的规范历史时。先提交归档，再删除 `openspec/changes/archive/<change>/specs/`。proposal、design 和 tasks 仍留在检出里。`openspec validate --archived` 依然可用，因为它检查的是任务完成情况，而不是已应用的增量。
+- **删除整个 change 文件夹**：只有当你不再需要它在检出里的 proposal、design 或任务历史时才这么做。当前 specs 不会改变，但 `openspec validate --archived` 和对检出的搜索将不再包含这个 change。
 
 > [!WARNING]
-> Keep the archive commit in your repository history if you want Git to retain the deleted files. Squashing the archive and cleanup commits together removes that intermediate snapshot.
+> 如果你希望 Git 保留被删除的文件，就把归档提交留在仓库历史里。把归档提交和清理提交压成一个，会丢掉那个中间快照。
 
-OpenSpec does not prune archived changes automatically or provide a retention setting.
+OpenSpec 不会自动清理已归档的 change，也没有提供保留策略设置。
 
-## Going further
+## 继续深入
 
-- [Delta specs](../reference/schemas/spec-driven/index.md#delta-specs-specmd): how to write the behavior changes in a delta spec.
-- [Profiles](../customize/profiles.md): optional workflows beyond the core set (verify before archive, incremental planning).
+- [增量规范](../reference/schemas/spec-driven/index.md#delta-specs-specmd)：如何在增量规范里写行为变更。
+- [Profiles](../customize/profiles.md)：核心集合之外的可选工作流（归档前验证、增量规划）。
 
-## Advanced guides
+## 进阶指南
 
-<!-- Planned pages, not yet written or in the README page map. Listed here so the quickstart routes to them once they exist. -->
+<!-- 计划中的页面，尚未撰写，也不在 README 的页面地图里。先列在这里，等它们写好后让快速上手链过去。 -->
 
-Not written yet; guides we plan to add:
+尚未撰写；我们计划补充的指南：
 
-- **Prototype first**: spike the code before any spec, then backfill the proposal from what the prototype taught you.
-- **Building iteratively**: a sequence of small changes instead of one big proposal.
-- **Revising an implemented change**: the plan needs to move again after apply, but the change hasn't merged or archived yet.
+- **先做原型**：在写任何规范之前先用代码验证，再把原型教给你的东西补写进 proposal。
+- **迭代式构建**：用一串小 change 代替一个大提案。
+- **修订已实施的 change**：apply 之后计划还需要再调整，但这个 change 尚未合并或归档。

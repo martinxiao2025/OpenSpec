@@ -1,91 +1,91 @@
-# Glossary
+# 术语表
 
-Every OpenSpec term in one place, defined in plain language. Skim it once and the rest of the docs read faster.
+OpenSpec 的所有术语集中一处，用平实语言定义。通读一遍，其余文档会读得更快。
 
-Terms are grouped by topic, then alphabetized within each group.
+术语先按主题分组，组内按字母顺序排列。
 
-## The core nouns
+## 核心名词
 
-**Spec.** A document describing how part of your system behaves. Specs live in `openspec/specs/`, are organized by domain, and are made of requirements and scenarios. The spec is the agreed-upon answer to "what does this software do?" See [Concepts](concepts.md#specs).
+**Spec（规范）。** 描述系统某部分如何行为的文档。specs 住在 `openspec/specs/`，按领域组织，由需求和场景构成。spec 是对「这个软件做什么」公认的答案。见[概念](concepts.md#specs)。
 
-**Source of truth.** The `openspec/specs/` directory as a whole. It holds the current, agreed-upon behavior of your system. Changes propose edits to it; archiving applies them.
+**真相源（Source of truth）。** 整体指 `openspec/specs/` 目录。它承载你系统当前公认的行为。change 提出对它的编辑，归档时应用这些编辑。
 
-**Change.** One unit of work, packaged as a folder under `openspec/changes/<name>/`. A change holds everything about that work: its proposal, design, tasks, and the spec edits it introduces. One change, one feature or fix.
+**Change（变更）。** 一个工作单元，打包为 `openspec/changes/<name>/` 下的文件夹。一个 change 装着那件工作的一切：它的 proposal、design、tasks，以及它引入的 spec 编辑。一个 change，一个特性或修复。
 
-**Artifact.** A document inside a change. The standard artifacts are the proposal, the delta specs, the design, and the tasks. They're created in dependency order and feed into each other.
+**Artifact（产物）。** change 内的一份文档。标准产物是 proposal、增量 specs、design 和 tasks。它们按依赖顺序创建，并彼此喂养。
 
-**Delta spec.** A spec inside a change that describes only what's changing, using `ADDED`, `MODIFIED`, and `REMOVED` sections, rather than restating the entire spec. This is what lets OpenSpec edit existing systems cleanly. See [Concepts](concepts.md#delta-specs).
+**Delta spec（增量规范）。** change 内的一份 spec，只描述变的是什么，使用 `ADDED`、`MODIFIED`、`REMOVED` 各节，而不重述整份 spec。这正是 OpenSpec 能干净地编辑既有系统的原因。见[概念](concepts.md#delta-specs)。
 
-**Domain.** A logical grouping for specs, like `auth/`, `payments/`, or `ui/`. You choose domains that match how you think about your system.
+**Domain（领域）。** specs 的逻辑分组，如 `auth/`、`payments/`、`ui/`。领域由你按自己理解系统的方式来选。
 
-## Inside a spec
+## spec 内部
 
-**Requirement.** A single behavior the system must have, usually written with an RFC 2119 keyword: "The system SHALL expire sessions after 30 minutes." Requirements state the *what*, not the *how*.
+**Requirement（需求）。** 系统必须具备的单项行为，通常用 RFC 2119 关键词书写：「系统 SHALL 在 30 分钟后使会话过期」。需求陈述*做什么*，而非*怎么做*。
 
-**Scenario.** A concrete, testable example of a requirement in action, typically in Given/When/Then form. Scenarios make a requirement verifiable: you could write an automated test from one.
+**Scenario（场景）。** 需求落地时的具体、可测示例，通常采用 Given/When/Then 形式。场景让需求可验证：你可以据此写出自动化测试。
 
-**RFC 2119 keywords.** The words MUST, SHALL, SHOULD, and MAY, which carry standardized meaning about how strict a requirement is. MUST and SHALL are absolute. SHOULD is recommended with room for exceptions. MAY is optional. The name comes from the internet standards document that defined them.
+**RFC 2119 关键词。** MUST、SHALL、SHOULD、MAY，它们携带标准化含义，表明需求的严格程度。MUST 与 SHALL 是绝对的。SHOULD 是推荐，留有例外空间。MAY 是可选的。这个名字来自定义它们的互联网标准文档。
 
-## The artifacts
+## 产物
 
-**Proposal (`proposal.md`).** The *why* and *what* of a change: its intent, scope, and high-level approach. The first artifact you create.
+**Proposal（`proposal.md`）。** change 的*为什么*与*做什么*：意图、范围和高层做法。你创建的第一个产物。
 
-**Design (`design.md`).** The *how*: technical approach, architecture decisions, and the files you expect to touch. Optional for simple changes.
+**Design（`design.md`）。** *怎么做*：技术做法、架构决策，以及你预计会碰的文件。简单 change 可省略。
 
-**Tasks (`tasks.md`).** The implementation checklist, with checkboxes. The AI works through it during `/opsx:apply` and checks items off as it goes.
+**Tasks（`tasks.md`）。** 实施清单，带复选框。AI 在 `/opsx:apply` 期间逐项推进并勾掉。
 
-## The lifecycle
+## 生命周期
 
-**Archive.** The act of finishing a change. Its delta specs merge into the main specs, and the change folder moves to `openspec/changes/archive/YYYY-MM-DD-<name>/`. After archiving, your specs describe the new reality. See [Concepts](concepts.md#archive).
+**Archive（归档）。** 完成一个 change 的动作。它的增量 specs 并入主 specs，change 文件夹移到 `openspec/changes/archive/YYYY-MM-DD-<name>/`。归档之后，你的 specs 描述新的现实。见[概念](concepts.md#archive)。
 
-**Sync.** Merging a change's delta specs into the main specs *without* archiving the change. Usually automatic (archive offers to do it), but available on its own as `/opsx:sync` for long-running changes. See [Commands](commands.md#opsxsync).
+**Sync（同步）。** 把 change 的增量 specs 并入主 specs，但*不*归档该 change。通常自动进行（archive 会提议做），也可单独作为 `/opsx:sync` 用于长期运行的 change。见[命令](commands.md#opsxsync)。
 
-## Workflow and commands
+## 工作流与命令
 
-**OPSX.** The current standard OpenSpec workflow, built around fluid actions instead of rigid phases. Its slash commands all start with `/opsx:`. See [OPSX Workflow](opsx.md).
+**OPSX。** OpenSpec 当前的标准工作流，围绕流动的动作而非僵硬的阶段构建。它的斜杠命令都以 `/opsx:` 开头。见 [OPSX 工作流](opsx.md)。
 
-**Slash command.** A command you type into your AI assistant's chat, like `/opsx:propose`. Slash commands drive the workflow. They are not terminal commands. See [How Commands Work](how-commands-work.md).
+**Slash command（斜杠命令）。** 你在 AI 助手对话里输入的命令，如 `/opsx:propose`。斜杠命令驱动工作流。它们不是终端命令。见[命令如何工作](how-commands-work.md)。
 
-**Explore (`/opsx:explore`).** The thinking-partner command. It reads your codebase, compares options, and clarifies a fuzzy idea into a concrete plan. It never writes code, and writes nothing else unless you ask it to capture the exploration as a change, or say yes when it offers. The recommended starting point whenever you have a problem but not yet a plan. See [Explore First](explore.md).
+**Explore（`/opsx:explore`）。** 思考伙伴命令。它读你的代码库、比较选项，把模糊想法理清为具体计划。它从不写代码，也不写别的，除非你让它把这次探索记录成一个 change，或它提议时你答应。有题目但还没计划时的推荐起点。见[先探索](explore.md)。
 
-**CLI.** The `openspec` program you run in your terminal. It sets up projects, lists and validates changes, opens the dashboard, and archives. The terminal half of OpenSpec. See [CLI](cli.md).
+**CLI。** 你在终端运行的 `openspec` 程序。它设置项目、列出并校验 change、打开 dashboard、执行归档。OpenSpec 的终端半边。见 [CLI](cli.md)。
 
-**Skill.** A folder of instructions (`.../skills/openspec-*/SKILL.md`) that your AI assistant auto-detects and follows. Skills are the emerging cross-tool standard for delivering the OpenSpec workflow to your assistant.
+**Skill。** 一个指令文件夹（`.../skills/openspec-*/SKILL.md`），你的 AI 助手会自动检测并遵循。skills 是把 OpenSpec 工作流交付给助手的、正在形成的跨工具标准。
 
-**Command file.** A per-tool slash command file (`.../commands/opsx-*`). The older delivery mechanism, still supported alongside skills. You rarely touch these directly.
+**Command file（命令文件）。** 按工具生成的斜杠命令文件（`.../commands/opsx-*`）。更早的交付机制，与 skills 并存仍受支持。你很少直接碰它们。
 
-**Profile.** The set of slash commands installed in your project. **Core** (the default) is `propose`, `explore`, `apply`, `update`, `sync`, `archive`. The **expanded** set adds `new`, `continue`, `ff`, `verify`, `bulk-archive`, `onboard`. Change it with `openspec config profile`.
+**Profile（配置档）。** 装进你项目的那组斜杠命令。**Core**（默认）是 `propose`、`explore`、`apply`、`update`、`sync`、`archive`。**expanded** 集合另加 `new`、`continue`、`ff`、`verify`、`bulk-archive`、`onboard`。用 `openspec config profile` 切换。
 
-**Delivery.** Whether OpenSpec installs skills, command files, or both for your tools. Configured globally and applied with `openspec update`.
+**Delivery（交付方式）。** OpenSpec 为你的工具安装 skills、命令文件，还是两者都装。全局配置，通过 `openspec update` 生效。
 
-## Customization
+## 定制
 
-**Schema.** The definition of which artifacts a workflow has and how they depend on one another. The built-in default is `spec-driven` (proposal → specs → design → tasks). You can fork it or write your own. See [Customization](customization.md#custom-schemas).
+**Schema（模式）。** 定义一个工作流有哪些产物、它们彼此如何依赖。内置默认是 `spec-driven`（proposal → specs → design → tasks）。你可以复刻它或自己写。见[定制](customization.md#custom-schemas)。
 
-**Template.** A Markdown file inside a schema that shapes what the AI generates for a given artifact. Editing a template changes the AI's output immediately, with no rebuild.
+**Template（模板）。** schema 内的 Markdown 文件，塑造 AI 为某个产物生成什么。编辑模板会立刻改变 AI 的输出，无需重建。
 
-**Project config (`openspec/config.yaml`).** Per-project settings: the default schema, the `context:` injected into every planning request, and per-artifact `rules:`. The easiest way to teach OpenSpec about your stack and conventions. See [Customization](customization.md#project-configuration).
+**项目配置（`openspec/config.yaml`）。** 逐项目设置：默认 schema、注入每个规划请求的 `context:`，以及逐产物的 `rules:`。让 OpenSpec 了解你的技术栈与约定最省事的办法。见[定制](customization.md#project-configuration)。
 
-**Context injection.** Putting project background in `config.yaml`'s `context:` field so it's automatically added to every artifact the AI generates. More reliable than hoping the AI reads a separate file.
+**上下文注入（Context injection）。** 把项目背景放进 `config.yaml` 的 `context:` 字段，使它自动加到 AI 生成的每个产物里。比指望 AI 去读另一个文件更可靠。
 
-**Dependency graph.** The directed graph formed by artifact `requires:` relationships. It's a DAG (directed acyclic graph: arrows only point forward, never in a loop), and OpenSpec uses it to know what you can create next.
+**依赖图（Dependency graph）。** 由产物 `requires:` 关系形成的有向图。它是 DAG（有向无环图：箭头只向前，不成环），OpenSpec 靠它知道接下来你能创建什么。
 
-**Enablers, not gates.** The principle that artifact dependencies show what becomes *possible* next, not what's *required* next. You can revisit and edit any artifact at any time. See [Core Concepts at a Glance](overview.md#enablers-not-gates).
+**助推器，不是闸门（Enablers, not gates）。** 这一原则：产物依赖展示的是接下来*可能*做什么，而不是接下来*必须*做什么。你随时可以回头改任何产物。见[核心概念速览](overview.md#enablers-not-gates)。
 
-## Coordination across repos (beta)
+## 跨仓库协作（beta）
 
-These terms apply only if your planning spans more than one repo. They're in beta. Most users can ignore them. See the [Stores User Guide](stores-beta/user-guide.md).
+这些术语仅当你的规划横跨多个 repo 时适用。它们处于 beta。多数用户可忽略。见 [Stores 用户指南](stores-beta/user-guide.md)。
 
-**Store.** A standalone repo whose whole job is planning. It has the same `openspec/` shape you already know (specs and changes) plus a small identity file. You register it on your machine once, by name, and then any OpenSpec command can work in it from anywhere.
+**Store（存储仓）。** 一个独立 repo，其全部职责就是规划。它有你已经熟悉的 `openspec/` 形态（specs 与 changes），外加一个小身份文件。你在自己机器上按名称注册一次，此后任何 OpenSpec 命令都能从任何地方在其中工作。
 
-**Reference.** A declaration, in a code repo's `openspec/config.yaml`, of a store that repo draws on. References are read-only: the repo keeps its own root, and `openspec instructions` gains an index of the referenced store's specs, each with the exact command to fetch it.
+**Reference（引用）。** 在代码 repo 的 `openspec/config.yaml` 里声明它借用的某个 store。引用是只读的：repos 保留自己的根，而 `openspec instructions` 会多出一份被引用 store 的 specs 索引，每条附带取用它的确切命令。
 
-**Working context.** What `openspec context` assembles for the current repo: its OpenSpec root plus every store it references, each with how to fetch it. The answer to "what am I working with?"
+**Working context（工作上下文）。** `openspec context` 为当前 repo 汇总的东西：它的 OpenSpec 根，加上它引用的每个 store，各自附带取用方式。「我正在和什么一起工作？」的答案。
 
-**Workset.** A personal, machine-local set of folders you open together (a store alongside the code repos you work on). Created explicitly with `openspec workset create`; nothing about those local paths is committed to the shared planning repo.
+**Workset（工作集）。** 一份个人、机器本地的文件夹集合，供你一起打开（一个 store 加上你正在做的代码 repos）。用 `openspec workset create` 显式创建；这些本地路径不会被提交到共享的规划 repo。
 
-## See also
+## 另见
 
-- [Core Concepts at a Glance](overview.md): the five ideas, on one page
-- [Concepts](concepts.md): the long-form explanation
-- [How Commands Work](how-commands-work.md): slash commands versus the CLI
+- [核心概念速览](overview.md)：五个想法，一页讲完
+- [概念](concepts.md)：长版解释
+- [命令如何工作](how-commands-work.md)：斜杠命令与 CLI 之别

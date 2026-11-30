@@ -1,122 +1,122 @@
 # CLI
 
-> The `openspec` terminal commands.
+> `openspec` 终端命令。
 
-<!-- Installing, updating, and uninstalling the CLI itself live in installation.md. -->
+<!-- CLI 自身的安装、更新和卸载见 installation.md。 -->
 
-## Commands
+## 命令
 
-**Set up**
+**环境配置**
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| [`openspec init`](#openspec-init) | Initialize OpenSpec in a project. |
-| [`openspec update`](#openspec-update) | Update OpenSpec's installed instruction files. |
-| [`openspec config`](#openspec-config) | View and change global configuration. |
+| [`openspec init`](#openspec-init) | 在项目中初始化 OpenSpec。 |
+| [`openspec update`](#openspec-update) | 更新 OpenSpec 已安装的指令文件。 |
+| [`openspec config`](#openspec-config) | 查看和修改全局配置。 |
 
-**Changes and specs**
+**Change 与 spec**
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| [`openspec list`](#openspec-list) | List changes, or specs with `--specs`. |
-| [`openspec show`](#openspec-show) | Print a change or spec, as markdown or JSON. |
-| [`openspec view`](#openspec-view) | One-screen dashboard of specs and changes. |
-| [`openspec validate`](#openspec-validate) | Check changes and specs for structural issues. |
-| [`openspec archive`](#openspec-archive) | Move a completed change to the archive and update the main specs. |
+| [`openspec list`](#openspec-list) | 列出 change，或加 `--specs` 列出 spec。 |
+| [`openspec show`](#openspec-show) | 以 markdown 或 JSON 打印一个 change 或 spec。 |
+| [`openspec view`](#openspec-view) | 一屏看全 specs 和 changes 的仪表盘。 |
+| [`openspec validate`](#openspec-validate) | 检查 change 和 spec 的结构问题。 |
+| [`openspec archive`](#openspec-archive) | 把已完成的 change 移入归档，并更新主 specs。 |
 
-**Workflows and schemas**
+**工作流与 schema**
 
-Your agent runs most of these during the workflow.
+其中大多数由你的智能体在工作流中运行。
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| [`openspec new`](#openspec-new) | Create a new change directory. |
-| [`openspec status`](#openspec-status) | Artifact completion status for one or every active change. |
-| [`openspec instructions`](#openspec-instructions) | Instructions for creating an artifact, applying, or archiving. |
-| [`openspec templates`](#openspec-templates) | Resolved template paths for a schema's artifacts. |
-| [`openspec schemas`](#openspec-schemas) | List available workflow schemas. |
-| [`openspec schema`](#openspec-schema) | Inspect, fork, or create a schema (experimental). |
+| [`openspec new`](#openspec-new) | 创建一个新的 change 目录。 |
+| [`openspec status`](#openspec-status) | 单个或全部进行中 change 的产物完成状态。 |
+| [`openspec instructions`](#openspec-instructions) | 创建产物、执行 apply 或归档时用的指令。 |
+| [`openspec templates`](#openspec-templates) | 某个 schema 各产物解析后的模板路径。 |
+| [`openspec schemas`](#openspec-schemas) | 列出可用的工作流 schema。 |
+| [`openspec schema`](#openspec-schema) | 查看、fork 或创建 schema（实验性）。 |
 
-**Multi-repo (beta)**
+**多仓库（beta）**
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| [`openspec store`](#openspec-store) | Create and manage stores: standalone OpenSpec repos registered on your machine. |
-| [`openspec doctor`](#openspec-doctor) | Report relationship health for the resolved OpenSpec root. |
-| [`openspec context`](#openspec-context) | Print the working context for the resolved OpenSpec root. |
-| [`openspec workset`](#openspec-workset) | Compose, keep, and open personal working views. |
+| [`openspec store`](#openspec-store) | 创建和管理 store：在你机器上注册的独立 OpenSpec 仓库。 |
+| [`openspec doctor`](#openspec-doctor) | 报告解析出的 OpenSpec 根的关系健康状况。 |
+| [`openspec context`](#openspec-context) | 打印解析出的 OpenSpec 根的工作上下文。 |
+| [`openspec workset`](#openspec-workset) | 组合、保存并打开个人工作视图。 |
 
-**Utilities**
+**实用工具**
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| [`openspec version`](#openspec-version) | Report the installed version and optionally check for an update. |
-| [`openspec install`](#openspec-install) | Install the standalone `openspec`, which runs without Node.js. |
-| [`openspec feedback`](#openspec-feedback) | Submit feedback about OpenSpec. |
-| [`openspec completion`](#openspec-completion) | Install or generate shell completions. |
+| [`openspec version`](#openspec-version) | 报告已安装版本，并可选择检查更新。 |
+| [`openspec install`](#openspec-install) | 安装独立版 `openspec`，无需 Node.js 即可运行。 |
+| [`openspec feedback`](#openspec-feedback) | 提交关于 OpenSpec 的反馈。 |
+| [`openspec completion`](#openspec-completion) | 安装或生成 shell 补全。 |
 
-**Deprecated**
+**已弃用**
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| [`openspec change`](#openspec-change) | Noun form of show, list, and validate for changes. The CLI warns and points to the verb-first commands. |
-| [`openspec spec`](#openspec-spec) | Noun form of show, list, and validate for specs, with the same warning. |
+| [`openspec change`](#openspec-change) | change 的 show、list、validate 的名词形式。CLI 会给出警告并指向动词优先的命令。 |
+| [`openspec spec`](#openspec-spec) | spec 的 show、list、validate 的名词形式，同样会给出警告。 |
 
-Every command takes `-h, --help`. The bare `openspec` command also takes:
+每个命令都接受 `-h, --help`。裸 `openspec` 命令还接受：
 
-- `-V, --version`: print the CLI version.
-- `--no-color`: disable colored output.
+- `-V, --version`：打印 CLI 版本。
+- `--no-color`：关闭彩色输出。
 
 ## openspec init
 
-Initializes OpenSpec in a project.
+在项目中初始化 OpenSpec。
 
 ```bash
-openspec init                        # current directory, interactive tool picker
-openspec init --tools claude,cursor  # set up specific tools, no prompts
-openspec init --tools none           # openspec/ structure only, no tool files
+openspec init                        # 当前目录，交互式工具选择
+openspec init --tools claude,cursor  # 指定工具，不提问
+openspec init --tools none           # 只建 openspec/ 结构，不写工具文件
 ```
 
-With no `--tools`, init prompts you to pick tools in an interactive terminal. Outside one, it sets up the tools it detects in the project. With none detected it exits 1 and lists the valid ids, unless the [global skills](../start/setup.md#install-the-skills-once-for-every-project) are installed: then the project uses those.
+不带 `--tools` 时，在交互式终端里 init 会提示你选工具。非交互环境下，它会配置在项目中检测到的工具。一个都没检测到时，它以退出码 1 结束并列出合法 id；除非已安装[全局 skills](../start/setup.md#install-the-skills-once-for-every-project)，那时项目会直接使用那些 skills。
 
-**Store-only repositories**
+**仅 store 的仓库**
 
-When `openspec/config.yaml` contains a `store:` line and the repo has no local specs or changes, run init from the repository root:
+当 `openspec/config.yaml` 含 `store:` 行、且仓库没有本地 specs 或 changes 时，从仓库根目录运行 init：
 
 ```bash
-# install Claude Code integration files in the code repo
+# 在代码仓库里安装 Claude Code 集成文件
 openspec init --scope project --tools claude
 ```
 
-- **Integration files**: written in the code repo.
-- **`openspec/config.yaml`**: preserved byte-for-byte.
-- **`openspec/specs/` and `openspec/changes/`**: not created in the code repo.
+- **集成文件**：写在代码仓库里。
+- **`openspec/config.yaml`**：逐字节保留。
+- **`openspec/specs/` 与 `openspec/changes/`**：不会在代码仓库里创建。
 
-Running init from a subdirectory exits 1 and tells you to run it from the repository root. `--language` also exits 1 because the language belongs in the external store's config. Run init in the store root or edit that config directly.
+从子目录运行 init 会以退出码 1 结束，并提示你改在仓库根目录运行。`--language` 同样以退出码 1 结束，因为语言属于外部 store 的配置。请在该 store 的根目录运行 init，或直接编辑那份配置。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `path` | The project directory to initialize. Default: current directory. Created if missing. |
+| `path` | 要初始化的项目目录。默认：当前目录。不存在时会创建。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--tools <tools>` | Comma-separated tool ids, `all`, or `none`. Skips the picker. Ids are listed in [Supported tools](supported-tools.md). |
-| `--language <language>` | Add a language instruction to a new project config. Rejected when the repo's `store:` line points to an external store. |
-| `--force` | Remove files from older OpenSpec layouts without asking. Interactive runs otherwise confirm the cleanup first. |
-| `--profile <profile>` | Override the global config profile for this run: `core` (the standard workflow set) or `custom` (the workflows saved in global config). |
-| `--no-animation` | Show a static welcome screen instead of the animated one. |
-| `--copilot-cloud`, `--no-copilot-cloud` | Write, or don't write, the files GitHub's hosted Copilot agent needs. They need the skills in the project. See [GitHub Copilot](supported-tools.md#github-copilot). |
-| `--scope <scope>` | Install skills for this machine (`global`) or commit them with the repo (`project`). |
+| `--tools <tools>` | 逗号分隔的工具 id、`all` 或 `none`。跳过选择界面。id 列在[支持的工具](supported-tools.md)。 |
+| `--language <language>` | 向新项目配置里加一条语言指令。仓库的 `store:` 行指向外部 store 时会被拒绝。 |
+| `--force` | 不提问就移除旧版 OpenSpec 布局的文件。交互运行时默认会先确认清理。 |
+| `--profile <profile>` | 为本次运行覆盖全局配置 profile：`core`（标准工作流集合）或 `custom`（全局配置里保存的工作流）。 |
+| `--no-animation` | 显示静态欢迎界面，而不是动画界面。 |
+| `--copilot-cloud`、`--no-copilot-cloud` | 写入或不写入 GitHub 托管 Copilot agent 所需的文件。它需要项目里有 skills。见 [GitHub Copilot](supported-tools.md#github-copilot)。 |
+| `--scope <scope>` | 把 skills 装到本机（`global`），或随仓库提交（`project`）。 |
 
-Without `--scope`, existing repo skills stay in the project. `--scope global` in such a repo installs the skills on your machine and removes the repo copies without asking. For new setups, `--scope` takes precedence over `OPENSPEC_SKILLS_SCOPE`, then the machine’s `skillsScope` setting. The default is global unless a requested tool needs project scope or you request hosted Copilot.
+不带 `--scope` 时，已有仓库的 skills 留在项目里。在这类仓库里用 `--scope global` 会把 skills 装到本机，并不提问就移除仓库里的副本。对新配置，`--scope` 优先于 `OPENSPEC_SKILLS_SCOPE`，后者优先于机器的 `skillsScope` 设置。默认是 global，除非所选工具需要项目作用域，或你要求托管 Copilot。
 
-**Output**
+**输出**
 
-With the skills in the project (`--scope project`), OpenSpec writes them once, to `.agents/skills/`. Tools that need them get links in their own folder. Windows uses copies.
+skills 装在项目里（`--scope project`）时，OpenSpec 会把它们写一次，写到 `.agents/skills/`。需要它们的工具会在自己的文件夹里得到链接。Windows 使用副本。
 
 ```
 ▌ OpenSpec structure created
@@ -132,51 +132,51 @@ Getting started:
   Start your first change: /openspec-propose "your idea"
 ```
 
-With the skills on this machine, the summary line reads `7 skills in ~/.agents/skills/ for every project on this machine` and the project holds only `openspec/`.
+skills 装在本机时，摘要行显示 `7 skills in ~/.agents/skills/ for every project on this machine`，项目里只有 `openspec/`。
 
-`--tools none` creates only the `openspec/` folder and sets up no tool. On an already-initialized project, init rewrites the installed files in place and the summary reads `Refreshed: Claude Code` with `Config: openspec/config.yaml (exists)`.
+`--tools none` 只创建 `openspec/` 文件夹，不配置任何工具。在已初始化的项目上，init 会原地重写已安装文件，摘要显示 `Refreshed: Claude Code` 和 `Config: openspec/config.yaml (exists)`。
 
-**Exit codes**
+**退出码**
 
-- `0`: setup completed.
-- `1`: invalid `--tools`, `--profile` or `--scope` value (or `OPENSPEC_SKILLS_SCOPE`), a non-interactive run with no tools detected and no `--tools`, a global install that failed or that none of the selected tools can use, or an invalid store-only invocation.
+- `0`：配置完成。
+- `1`：`--tools`、`--profile` 或 `--scope`（或 `OPENSPEC_SKILLS_SCOPE`）取值非法；非交互运行且未检测到工具也没给 `--tools`；全局安装失败或所选工具都无法使用它；或 store-only 调用非法。
 
 ## openspec update
 
-Updates OpenSpec's installed instruction files.
+更新 OpenSpec 已安装的指令文件。
 
 ```bash
-openspec update             # refresh tools whose files are older than the CLI
-openspec update --force     # rewrite files even when they're current
-openspec update --dry-run   # list what an update would change, and change nothing
+openspec update             # 刷新文件比 CLI 旧的工具
+openspec update --force     # 即使文件是最新的也重写
+openspec update --dry-run   # 列出 update 会改什么，什么也不改
 ```
 
-Run update in a terminal to switch an existing project to global skills. Enter keeps the project skills. After the maintainer commits the removals, teammates run update in their checkouts to set up their tools. Runs without a terminal keep the current scope.
+在终端里运行 update，可把已有项目切换到全局 skills。按回车保留项目内 skills。维护者提交删除后，队友在自己的检出里运行 update 来配置各自的工具。没有终端时，运行会保持当前作用域。
 
-Update refreshes the installed instructions from the running CLI, including after a downgrade. A pending global refresh appears as a note in the dry-run plan. Set `OPENSPEC_NO_UPDATE_CHECK=1` to skip the CLI upgrade offer.
+update 会用当前运行的 CLI 刷新已安装的指令，降级之后也一样。待执行的全局刷新会作为一条说明出现在 dry-run 计划里。设置 `OPENSPEC_NO_UPDATE_CHECK=1` 可跳过 CLI 升级提示。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `path` | The project directory to update. Default: current directory. |
+| `path` | 要更新的项目目录。默认：当前目录。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--force` | Rewrite every configured tool's files even when they're up to date. |
-| `--dry-run` | Report every file the update would add, change, or delete, and write nothing. No CLI upgrade check, no prompts. Combine with `--force` to preview a forced update. |
-| `--json` | With `--dry-run`, print the plan as JSON. Without `--dry-run` it exits 1. |
+| `--force` | 即使是最新的，也重写每个已配置工具的文件。 |
+| `--dry-run` | 报告 update 将新增、修改或删除的每个文件，且不写入任何东西。不检查 CLI 升级，也不提问。与 `--force` 组合可预览强制更新。 |
+| `--json` | 配合 `--dry-run` 时以 JSON 打印计划；单独使用时以退出码 1 结束。 |
 
-**Previewing an update**
+**预览一次更新**
 
-`--dry-run` plans the update a non-interactive run would make: the same code path, with every write and delete recorded instead of performed. Every file the real update would touch is listed, including:
+`--dry-run` 规划的是非交互运行会做的更新：同一条代码路径，但把每次写入和删除记录下来而不是执行。真实 update 会触碰的每个文件都会列出，包括：
 
-- moving OpenSpec files out of a tool's former directory (`.kimi/` to `.kimi-code/`, `.windsurf/` to `.devin/`, `.codex/` and `.agent/` to `.agents/`);
-- saving the global config when an install from before profiles gets one;
-- syncing the GitHub Copilot cloud agent files;
-- with `--force`, setting up tools found only in legacy artifacts and cleaning those artifacts up, including retired global Codex prompts.
+- 把 OpenSpec 文件从工具的旧目录移出（`.kimi/` 到 `.kimi-code/`，`.windsurf/` 到 `.devin/`，`.codex/` 和 `.agent/` 到 `.agents/`）；
+- 当 profiles 之前的安装拿到全局配置时，保存它；
+- 同步 GitHub Copilot 云端 agent 文件；
+- 加上 `--force` 时，配置只存在于旧布局产物里的工具并清理这些产物，包括已退役的全局 Codex 提示词。
 
 ```bash
 openspec update --dry-run
@@ -188,7 +188,7 @@ openspec update --dry-run
   add     ~/.config/openspec/config.json  (openspec)
 ```
 
-`--dry-run --json` prints the same plan as one JSON document:
+`--dry-run --json` 以单个 JSON 文档打印同样的计划：
 
 ```json
 {
@@ -201,19 +201,19 @@ openspec update --dry-run
 }
 ```
 
-| Field | What it holds |
+| 字段 | 内容 |
 |---|---|
-| `changes[].path` | Project-relative path. A file outside the project, such as a global skill or the global config, is shown from your home directory as `~/...`, or as an absolute path when it is outside home too. |
-| `changes[].action` | `add`, `update`, or `delete`. A file whose new bytes match the old ones is not listed. |
-| `changes[].tool` | The configured tool the file belongs to, such as `claude`. Files that belong to no one tool are `openspec`: the shared skills in `.agents/skills/`, the global config, and legacy-artifact cleanup. |
-| `notes[]` | `{ code, message }` for a step a terminal user would be asked about or warned of. `legacy-tool-directories`: a move that an interactive run asks about first; `changes` lists it as made. `legacy-artifacts`: files from OpenSpec's older layout were found, such as `openspec-proposal.md` slash commands or OpenSpec marker blocks in `AGENTS.md`. Without `--force` a non-interactive update leaves them alone, so `changes` does too; `--dry-run --force` lists their cleanup. Empty for an ordinary refresh. |
-| `failures[]` | `{ tool, error }` for each tool the real update would fail on, including a write it cannot make: a directory where a file belongs, a file where a directory belongs, or a file or folder without write permission. For that tool, `changes` stops where the real update stops; the other tools are still planned. Failures the disk only reports while writing, such as running out of space, cannot be foreseen. |
+| `changes[].path` | 相对项目的路径。项目之外的文件（例如全局 skill 或全局配置）从主目录显示为 `~/...`，若也在主目录之外则显示为绝对路径。 |
+| `changes[].action` | `add`、`update` 或 `delete`。新字节与旧字节相同的文件不会列出。 |
+| `changes[].tool` | 该文件所属的已配置工具，例如 `claude`。不属于任何单一工具的文件标为 `openspec`：`.agents/skills/` 里的共享 skills、全局配置，以及旧布局清理。 |
+| `notes[]` | `{ code, message }`，对应终端用户会被询问或警告的步骤。`legacy-tool-directories`：交互运行会先询问的移动，`changes` 会把它列为已执行。`legacy-artifacts`：发现了旧版 OpenSpec 布局的文件，例如 `openspec-proposal.md` 斜杠命令或 `AGENTS.md` 里的 OpenSpec 标记块。不带 `--force` 时非交互 update 不会动它们，`changes` 也不会列出；`--dry-run --force` 会列出它们的清理。普通刷新时为空。 |
+| `failures[]` | `{ tool, error }`，对应真实 update 会失败的每个工具，包括它无法完成的写入：文件该在的位置是目录、目录该在的位置是文件，或文件/文件夹没有写权限。对该工具，`changes` 停在真实 update 停下的地方；其他工具仍会规划。只有在写入时才由磁盘报告的错误（例如空间不足）无法预知。 |
 
-A failure before planning, such as no OpenSpec directory, still prints exactly one JSON document: the empty plan plus a `status` array with `severity`, `code` (`update_error`), and `message`. The exit code is 1.
+规划之前就失败（例如没有 OpenSpec 目录）时，仍会打印恰好一个 JSON 文档：空计划加一个 `status` 数组，含 `severity`、`code`（`update_error`）和 `message`。退出码为 1。
 
-**Output**
+**输出**
 
-When every tool's files match the CLI version:
+当每个工具的文件都已是 CLI 版本：
 
 ```
 ✓ All 1 tool(s) up to date (v1.7.0)
@@ -222,7 +222,7 @@ When every tool's files match the CLI version:
 Use --force to refresh files anyway.
 ```
 
-When a tool's files came from an older CLI (or with `--force`, which prints `Force updating 1 tool(s): claude` instead):
+当某个工具的文件来自更旧的 CLI（或用 `--force` 时会先打印 `Force updating 1 tool(s): claude`）：
 
 ```
 Updating 1 tool(s): claude (1.6.0 → 1.7.0)
@@ -233,41 +233,42 @@ Updating 1 tool(s): claude (1.6.0 → 1.7.0)
 Tools: Claude Code
 ```
 
-An update that touches an IDE-based tool, such as Cursor or Kiro, ends with `Restart your IDE to refresh skills.`
+如果 update 触及了基于 IDE 的工具（例如 Cursor 或 Kiro），结尾会显示 `Restart your IDE to refresh skills.`。
 
-In a directory without OpenSpec, update refuses:
+在没有 OpenSpec 的目录里，update 会拒绝执行：
 
 ```
 ✖ Error: No OpenSpec directory found. Run 'openspec init' first.
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: files updated, or everything already up to date.
-- `1`: no OpenSpec directory at the path, or the update failed.
+- `0`：文件已更新，或一切已是最新。
+- `1`：该路径下没有 OpenSpec 目录，或更新失败。
+
 
 ## openspec config
 
-Views and changes global configuration.
+查看和修改全局配置。
 
 ```bash
-openspec config list                  # see current settings
-openspec config set profile core      # change one value
-openspec config profile               # interactive workflow picker
+openspec config list                  # 查看当前设置
+openspec config set profile core      # 修改一个值
+openspec config profile               # 交互式工作流选择器
 ```
 
-| Subcommand | What it does |
+| 子命令 | 作用 |
 |---|---|
-| `path` | Print the config file location. |
-| `list` | Show all current settings. |
-| `get <key>` | Print one value, raw and scriptable. |
-| `set <key> <value>` | Set a value, coercing its type. |
-| `unset <key>` | Remove a key so its default applies. |
-| `reset` | Reset all configuration to defaults. |
-| `edit` | Open the config file in `$EDITOR`. |
-| `profile [preset]` | Configure which workflows are installed. |
+| `path` | 打印配置文件位置。 |
+| `list` | 显示全部当前设置。 |
+| `get <key>` | 打印单个值，原始格式，便于脚本使用。 |
+| `set <key> <value>` | 设置一个值，并做类型转换。 |
+| `unset <key>` | 删除某个键，让其默认值生效。 |
+| `reset` | 把所有配置重置为默认。 |
+| `edit` | 用 `$EDITOR` 打开配置文件。 |
+| `profile [preset]` | 配置安装哪些工作流。 |
 
-Config is global to your machine, stored as JSON where `config path` points: `$XDG_CONFIG_HOME/openspec/config.json` if set, else `~/.config/openspec/config.json` (macOS, Linux) or `%APPDATA%\openspec\config.json` (Windows). Every subcommand accepts `--scope <scope>`, but only `global` works today. Any other scope exits 1 with `Error: Project-local config is not yet implemented`.
+配置是你机器上的全局设置，以 JSON 存放在 `config path` 指向的位置：设置了 `$XDG_CONFIG_HOME` 时用 `$XDG_CONFIG_HOME/openspec/config.json`，否则 macOS、Linux 用 `~/.config/openspec/config.json`，Windows 用 `%APPDATA%\openspec\config.json`。每个子命令都接受 `--scope <scope>`，但目前只有 `global` 可用。其他作用域会以退出码 1 结束，并报 `Error: Project-local config is not yet implemented`。
 
 ### openspec config path
 
@@ -282,19 +283,19 @@ openspec config path
 ### openspec config list
 
 ```bash
-openspec config list          # readable settings plus profile summary
-openspec config list --json   # raw config as JSON
+openspec config list          # 可读的设置加 profile 摘要
+openspec config list --json   # 原始配置的 JSON
 ```
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--json` | Print the config object as JSON. |
+| `--json` | 以 JSON 打印配置对象。 |
 
-**Output**
+**输出**
 
-Each setting, then a profile summary. It marks the profile as explicit or default and flags `delivery` as retired:
+逐项列出每个设置，然后给出 profile 摘要。它会标明 profile 是显式设置还是默认值，并把 `delivery` 标记为已弃用：
 
 ```
 featureFlags: {}
@@ -313,24 +314,24 @@ Profile settings:
 openspec config get profile
 ```
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `key` | The key to read. Dots reach nested values (`featureFlags.workspaces`). |
+| `key` | 要读取的键。点号可进入嵌套值（`featureFlags.workspaces`）。 |
 
-**Output**
+**输出**
 
-The bare value, ready for scripts. Objects print as compact JSON:
+就是裸值，方便脚本使用。对象以紧凑 JSON 打印：
 
 ```
 core
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: value printed.
-- `1`: key has no value, and nothing is printed.
+- `0`：已打印值。
+- `1`：该键没有值，什么也不打印。
 
 ### openspec config set
 
@@ -339,34 +340,34 @@ openspec config set profile core
 openspec config set featureFlags.workspaces true
 ```
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `key` | The key to write, dotted for nested values. |
-| `value` | The new value. `true`/`false` become booleans, numeric strings become numbers. |
+| `key` | 要写入的键，嵌套值用点号。 |
+| `value` | 新值。`true`/`false` 转为布尔，数字字符串转为数字。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--string` | Store the value as a string, skipping type coercion. |
-| `--allow-unknown` | Permit keys the schema doesn't know. |
+| `--string` | 把值存为字符串，跳过类型转换。 |
+| `--allow-unknown` | 允许 schema 不认识的键。 |
 
-**Output**
+**输出**
 
 ```
 Set featureFlags.workspaces = true
 ```
 
-`delivery` is still accepted, so older scripts keep working, but it no longer changes anything ([Upgrade to 2.0](../help/upgrade-to-2.md)):
+`delivery` 仍被接受，所以旧脚本还能用，但它不再改变任何东西（[升级到 2.0](../help/upgrade-to-2.md)）：
 
 ```
 Set delivery = "skills"
 Note: delivery no longer changes anything; OpenSpec 2.0 installs skills only.
 ```
 
-Unknown keys and invalid values fail with exit 1 before anything is saved:
+未知键和非法值会在保存前以退出码 1 失败：
 
 ```
 Error: Invalid configuration key "bogus.key". Unknown top-level key "bogus".
@@ -378,14 +379,14 @@ Pass --allow-unknown to bypass this check.
 Error: Invalid configuration - profile: Invalid option: expected one of "core"|"custom"
 ```
 
-If the config file exists but does not hold a JSON object, whether because it is not valid JSON at all or because its root is something else such as `null` or an array, `config set`, `config unset` and `config profile` exit 1 and leave the file unchanged. Fix it with `openspec config edit`, or replace it with `openspec config reset --all`:
+如果配置文件存在但不是 JSON 对象——无论是完全不是合法 JSON，还是根是 `null` 或数组之类——`config set`、`config unset` 和 `config profile` 都会以退出码 1 结束，并保持文件不变。用 `openspec config edit` 修复，或用 `openspec config reset --all` 替换：
 
 ```
 Error: /home/you/.config/openspec/config.json could not be parsed, so it was left unchanged.
 Fix it with "openspec config edit", or reset it with "openspec config reset --all".
 ```
 
-Until it is fixed, telemetry and the background update check in `openspec update` stay off. An explicit `openspec version --check` still runs.
+在修好之前，遥测和 `openspec update` 里的后台更新检查都保持关闭。显式运行 `openspec version --check` 仍会执行。
 
 ### openspec config unset
 
@@ -393,41 +394,41 @@ Until it is fixed, telemetry and the background update check in `openspec update
 openspec config unset profile
 ```
 
-Removes the key so the default applies again. Keys with built-in defaults always count as set, so this reports success even if you never set them:
+删除该键，让默认值重新生效。带内置默认值的键始终算作已设置，所以即使你从未设置过，它也会报告成功：
 
 ```
 Unset profile (reverted to default)
 ```
 
-A key with no value at all prints `Key "featureFlags.nothere" was not set`. Both cases exit 0. A config file that cannot be parsed exits 1 instead, as for `config set`.
+完全没有值的键会打印 `Key "featureFlags.nothere" was not set`。两种情况都以退出码 0 结束。无法解析的配置文件则以退出码 1 结束，和 `config set` 一样。
 
 ### openspec config reset
 
 ```bash
-openspec config reset --all      # asks for confirmation
-openspec config reset --all -y   # no prompt
+openspec config reset --all      # 会要求确认
+openspec config reset --all -y   # 不提示
 ```
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--all` | Required. Reset everything. |
-| `-y, --yes` | Skip the confirmation prompt. |
+| `--all` | 必填。重置一切。 |
+| `-y, --yes` | 跳过确认提示。 |
 
-**Output**
+**输出**
 
 ```
 Configuration reset to defaults
 ```
 
-Without `--all` it exits 1 and prints the usage line.
+不带 `--all` 时以退出码 1 结束并打印用法行。
 
-**Exit codes**
+**退出码**
 
-- `0`: reset done, or you answered no at the prompt.
-- `1`: `--all` missing.
-- `130`: prompt cancelled with Ctrl-C.
+- `0`：重置完成，或你在提示处回答了 no。
+- `1`：缺少 `--all`。
+- `130`：用 Ctrl-C 取消了提示。
 
 ### openspec config edit
 
@@ -435,11 +436,11 @@ Without `--all` it exits 1 and prints the usage line.
 openspec config edit
 ```
 
-Opens the config file in `$EDITOR` (falling back to `$VISUAL`), creating it with defaults first if missing. When the editor closes, the file is validated. Invalid JSON or an invalid config exits 1.
+用 `$EDITOR`（回退到 `$VISUAL`）打开配置文件；文件缺失时先按默认值创建。编辑器关闭后会校验文件。非法 JSON 或非法配置以退出码 1 结束。
 
-The editor value may carry arguments and quoted paths, for example `code --wait` or `"/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl" -w`. It is split into words without a shell, so `$VAR`, `~` and `;` are passed through literally. An editor that cannot start, or exits non-zero, prints a one-line error and exits 1.
+编辑器取值可以带参数和带引号的路径，例如 `code --wait` 或 `"/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl" -w`。它按空格切分而不经过 shell，所以 `$VAR`、`~` 和 `;` 会按字面传入。编辑器无法启动、或以非零状态退出时，打印一行错误并以退出码 1 结束。
 
-With no editor configured it exits 1:
+没有配置编辑器时以退出码 1 结束：
 
 ```
 Error: No editor configured
@@ -450,72 +451,73 @@ Example: export EDITOR=vim
 ### openspec config profile
 
 ```bash
-openspec config profile        # interactive picker (needs a terminal)
-openspec config profile core   # apply the core preset directly
+openspec config profile        # 交互式选择器（需要终端）
+openspec config profile core   # 直接应用核心预设
 ```
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `preset` | Optional preset name. Only `core` exists. It selects the core workflows. |
+| `preset` | 可选的预设名。只有 `core`。它选中核心工作流。 |
 
-With no preset, an interactive picker shows your current workflows, lets you change them (a checkbox list), prints the diff, and inside an OpenSpec project offers to run `openspec update` for you. Outside a terminal it exits 1:
+不带预设时，交互式选择器会显示你当前的工作流，让你修改（复选框列表），打印差异，并在 OpenSpec 项目里提议替你运行 `openspec update`。在终端之外它会以退出码 1 结束：
 
 ```
 Interactive mode required. Use `openspec config profile core` or set config via environment/flags.
 ```
 
-**Output**
+**输出**
 
-Changed config doesn't reach projects until they update:
+改过的配置要等项目更新后才生效：
 
 ```
 Config updated. Run `openspec update` in your projects to apply.
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: profile saved, or you kept current settings.
-- `1`: unknown preset, no terminal, or the offered `openspec update` failed.
-- `130`: picker cancelled with Ctrl-C.
+- `0`：profile 已保存，或你保持了当前设置。
+- `1`：未知预设、没有终端，或提议的 `openspec update` 失败。
+- `130`：用 Ctrl-C 取消了选择器。
+
 
 ## openspec list
 
-Lists changes, or specs with `--specs`.
+列出 change，或加 `--specs` 列出 spec。
 
 ```bash
-openspec list                    # active changes, most recently modified first
-openspec list --archived         # archived changes
-openspec list --all              # active and archived changes
-openspec list --specs            # specs with requirement counts
-openspec list --json             # machine-readable, includes the resolved root
+openspec list                    # 进行中的 change，最近修改优先
+openspec list --archived         # 已归档的 change
+openspec list --all              # 进行中和已归档的 change
+openspec list --specs            # 带需求数量的 spec
+openspec list --json             # 机器可读，含解析出的根
 ```
 
-Rows come from `openspec/changes/` and `openspec/specs/` under the resolved root. The default change listing skips `openspec/changes/archive/`.
+行来自解析出的根下的 `openspec/changes/` 和 `openspec/specs/`。默认的 change 列表会跳过 `openspec/changes/archive/`。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--specs` | List specs instead of changes. |
-| `--changes` | List changes. This is the default. |
-| `--archived` | List only archived changes. Can't be combined with `--specs`. |
-| `--all` | List active and archived changes. Can't be combined with `--specs`. Takes precedence over `--archived`. |
-| `--sort <order>` | `recent` (last modified first) or `name`. Default: `recent`. Specs always sort by name. |
-| `--json` | Print JSON instead of the table. |
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
+| `--specs` | 列出 spec 而非 change。 |
+| `--changes` | 列出 change。这是默认。 |
+| `--archived` | 只列已归档的 change。不能与 `--specs` 组合。 |
+| `--all` | 列出进行中和已归档的 change。不能与 `--specs` 组合。优先于 `--archived`。 |
+| `--sort <order>` | `recent`（最近修改优先）或 `name`。默认：`recent`。spec 始终按名称排序。 |
+| `--json` | 打印 JSON 而非表格。 |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
 
-**Output**
+**输出**
 
-One row per change: name, task status, last modified. The status column reads `No tasks`, `2/5 tasks`, or `✓ Complete`.
+每个 change 一行：名称、任务状态、最后修改时间。状态列显示 `No tasks`、`2/5 tasks` 或 `✓ Complete`。
 
 ```
 Changes:
   add-rate-limit     No tasks      just now
 ```
 
-`--all` groups active and archived changes under separate headings. Each group uses the selected sort order:
+`--all` 会把进行中和已归档的 change 分组在两个标题下，每组使用所选的排序：
 
 ```
 Changes:
@@ -530,7 +532,7 @@ Specs:
   api     requirements 1
 ```
 
-`--json` adds task counts and a `status` of `no-tasks`, `in-progress`, or `complete`:
+`--json` 会加上任务计数和 `status`（`no-tasks`、`in-progress` 或 `complete`）：
 
 ```json
 {
@@ -550,61 +552,61 @@ Specs:
 }
 ```
 
-With `--archived` or `--all`, every change object includes an `archived` boolean. The combined array uses the selected sort order. An archived change can still have an `in-progress` status when its tracked task file has unchecked tasks. Without either flag, the JSON shape stays unchanged.
+带 `--archived` 或 `--all` 时，每个 change 对象都会带一个 `archived` 布尔值。合并后的数组使用所选的排序。已归档的 change 若其被跟踪任务文件里仍有未勾选任务，状态仍可能是 `in-progress`。两个参数都不带时，JSON 形态保持不变。
 
-An empty listing prints `No active changes found.`, `No archived changes found.`, `No changes found.`, or `No specs found.` and still exits 0.
+空列表会打印 `No active changes found.`、`No archived changes found.`、`No changes found.` 或 `No specs found.`，仍以退出码 0 结束。
 
-A change is a directory directly under `openspec/changes/`. Unlike specs, changes cannot be nested in a namespace folder. A folder like `changes/mobile/` that only wraps a change (`changes/mobile/refresh-token/`) is listed with the status `not a change`, followed by a warning that names the nested directories. `--json` marks that entry with a `nested` array and adds a top-level `warnings` array. `show`, `status`, `validate` and `archive` refuse the folder with the same message. To fix it, move the change up and fold the namespace into its name:
+一个 change 就是 `openspec/changes/` 下直接的一个目录。与 spec 不同，change 不能嵌套在命名空间文件夹里。像 `changes/mobile/` 这种只包着一个 change（`changes/mobile/refresh-token/`）的文件夹，会以状态 `not a change` 列出，随后是一条点名嵌套目录的警告。`--json` 会给该条目加一个 `nested` 数组，并加一个顶层 `warnings` 数组。`show`、`status`、`validate` 和 `archive` 会以同样的信息拒绝该文件夹。修复方法是把 change 上移，并把命名空间并入它的名字：
 
 ```bash
 mv openspec/changes/mobile/refresh-token openspec/changes/mobile-refresh-token
 rmdir openspec/changes/mobile
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: listing printed, even when empty.
-- `1`: no OpenSpec root found (outside a project, no `--store`).
+- `0`：已打印列表，即使为空。
+- `1`：找不到 OpenSpec 根（在项目之外，且没有 `--store`）。
 
 ## openspec show
 
-Prints a change or spec, as markdown or JSON.
+以 markdown 或 JSON 打印一个 change 或 spec。
 
 ```bash
-openspec show add-rate-limit              # change: prints proposal.md
-openspec show add-rate-limit --diff       # change: append requirement diffs
-openspec show api                         # spec: prints spec.md
-openspec show api --json --no-scenarios   # spec JSON without scenario text
+openspec show add-rate-limit              # change：打印 proposal.md
+openspec show add-rate-limit --diff       # change：追加需求差异
+openspec show api                         # spec：打印 spec.md
+openspec show api --json --no-scenarios   # 不含场景文本的 spec JSON
 ```
 
-With no name, show asks change or spec, then lists items to pick from. Outside an interactive terminal it exits 1 and prints the direct forms instead.
+不指定名称时，show 会问你要 change 还是 spec，然后列出条目供选择。在交互式终端之外，它以退出码 1 结束，并打印直接可用的形式。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `item-name` | The change or spec to show, by folder name (`add-rate-limit`, `api`). |
+| `item-name` | 要显示的 change 或 spec，按文件夹名（`add-rate-limit`、`api`）。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--json` | Print structured JSON instead of raw markdown. |
-| `--type <change\|spec>` | Pick the type when a change and a spec share a name. |
-| `--no-interactive` | Never prompt: a missing name becomes an error. |
-| `--deltas-only` | JSON, change: restrict output to deltas. Change JSON is already delta-only, so output matches plain `--json`. |
-| `--requirements-only` | Deprecated alias for `--deltas-only`. Warns on stderr. |
-| `--diff` | Change: append per-requirement delta diffs. Ignored with a warning for specs. |
-| `--requirements` | JSON, spec: keep requirement text, empty the `scenarios` arrays. |
-| `--no-scenarios` | JSON, spec: same output as `--requirements`. |
-| `-r, --requirement <id>` | JSON, spec: output one requirement by 1-based position. Can't combine with `--requirements`. |
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
+| `--json` | 打印结构化 JSON，而非原始 markdown。 |
+| `--type <change\|spec>` | change 与 spec 同名时指定类型。 |
+| `--no-interactive` | 永不提示：缺少名称即报错。 |
+| `--deltas-only` | JSON，change：把输出限制为增量。change 的 JSON 本就只含增量，所以输出与单纯 `--json` 相同。 |
+| `--requirements-only` | `--deltas-only` 的已弃用别名。会在 stderr 警告。 |
+| `--diff` | change：追加逐需求的增量差异。对 spec 会忽略并警告。 |
+| `--requirements` | JSON，spec：保留需求文本，清空 `scenarios` 数组。 |
+| `--no-scenarios` | JSON，spec：与 `--requirements` 输出相同。 |
+| `-r, --requirement <id>` | JSON，spec：按从 1 起的位置输出单个需求。不能与 `--requirements` 组合。 |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
 
-Flags that don't apply to the resolved type are ignored with a warning on stderr.
+不适用于所解析类型的参数会被忽略，并在 stderr 上警告。
 
-**Output**
+**输出**
 
-Text mode is a raw passthrough: a change prints its `proposal.md`, a spec prints its `spec.md`.
+文本模式是原始透传：change 打印它的 `proposal.md`，spec 打印它的 `spec.md`。
 
 ```
 # Add rate limiting
@@ -616,11 +618,11 @@ Unauthenticated clients can exhaust the API.
 - Add per-client rate limiting to the public API.
 ```
 
-For a change, `--diff` prints the proposal first, then a `Specifications Changed (diffs)` section. ADDED requirements include their full text. REMOVED requirements retain the authored Reason and Migration. RENAMED requirements show FROM and TO. MODIFIED requirements show a unified diff against the matching main requirement.
+对 change，`--diff` 先打印 proposal，然后是一个 `Specifications Changed (diffs)` 小节。ADDED 需求包含完整文本。REMOVED 需求保留作者写的 Reason 和 Migration。RENAMED 需求显示 FROM 和 TO。MODIFIED 需求显示与对应主需求的统一 diff。
 
-If a MODIFIED header matches only after folding case or whitespace, the output includes both the diff and a warning that archive matching is exact. If the main spec or requirement is missing, the output warns and prints the full delta block. A MODIFIED block with no textual difference prints `(no textual changes)`.
+如果 MODIFIED 的标题只有在忽略大小写或空白后才匹配，输出会同时给出 diff 和一条警告，说明归档匹配是精确匹配。如果主 spec 或需求缺失，输出会警告并打印完整的增量块。没有任何文本差异的 MODIFIED 块会打印 `(no textual changes)`。
 
-A change with `--json` is delta-shaped:
+change 加 `--json` 时是增量形态：
 
 ```json
 {
@@ -652,11 +654,11 @@ A change with `--json` is delta-shaped:
 }
 ```
 
-Each requirement carries its `name`, the header text after `Requirement:`. This is the name archive matches MODIFIED, REMOVED and RENAMED entries against. Each scenario carries its `name`, the header text after `Scenario:`. A closing `#` run on either header is not part of the name.
+每个需求都带 `name`，即 `Requirement:` 之后的标题文本。归档就是拿这个名字来匹配 MODIFIED、REMOVED 和 RENAMED 条目。每个场景也带 `name`，即 `Scenario:` 之后的标题文本。标题末尾的一串 `#` 不算名字的一部分。
 
-`--json --diff` keeps this top-level shape. A MODIFIED delta gains a `diff` string, a `warning` string, or both. Other operations are unchanged. An empty `diff` string means the main and delta blocks are textually identical.
+`--json --diff` 保持同样的顶层形态。MODIFIED 增量会多一个 `diff` 字符串、一个 `warning` 字符串，或两者都有。其他操作不变。空的 `diff` 字符串表示主块与增量块文本完全相同。
 
-A spec with `--json` lists its requirements with scenarios. Requirements and scenarios carry the same `name` fields as change JSON:
+spec 加 `--json` 时会列出它的需求和场景。需求与场景的 `name` 字段和 change 的 JSON 相同：
 
 ```json
 {
@@ -687,30 +689,30 @@ A spec with `--json` lists its requirements with scenarios. Requirements and sce
 }
 ```
 
-An unknown name suggests near matches: `Unknown item 'does-not-exist'. Did you mean: add-rate-limit, api?`. A name that matches both a change and a spec errors and asks for `--type`.
+未知名称会给出相近建议：`Unknown item 'does-not-exist'. Did you mean: add-rate-limit, api?`。同时匹配 change 和 spec 的名称会报错，并要求指定 `--type`。
 
-**Exit codes**
+**退出码**
 
-- `0`: item printed.
-- `1`: unknown or ambiguous name, no name outside a terminal, an out-of-range `-r` index, `--requirements` combined with `-r`, or a delta or main spec cannot be read for `--diff`.
+- `0`：已打印条目。
+- `1`：名称未知或有歧义；在终端之外没给名称；`-r` 索引越界；`--requirements` 与 `-r` 组合；或 `--diff` 时读不到增量或主 spec。
 
 ## openspec view
 
-Prints a one-screen dashboard of specs and changes.
+打印一屏的 specs 与 changes 仪表盘。
 
 ```bash
-openspec view   # project summary in one screen
+openspec view   # 一屏显示项目摘要
 ```
 
-view prints the dashboard once and exits. It reads no keystrokes. Changes group by task progress: Draft (no tasks yet), Active (tasks underway, with a progress bar and percent), Completed (every task checked). Specs list with requirement counts, largest first.
+view 打印一次仪表盘后退出，不读取任何按键。change 按任务进度分组：Draft（还没有任务）、Active（任务进行中，带进度条和百分比）、Completed（所有任务已勾选）。spec 按需求数量列出，最多的在前。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
 
-**Output**
+**输出**
 
 ```
 OpenSpec Dashboard
@@ -735,64 +737,65 @@ Specifications
 Use openspec list --changes or openspec list --specs for detailed views
 ```
 
-A `Task Progress` summary line appears when any change has tasks underway.
+只要有任何 change 的任务在进行中，就会出现一行 `Task Progress` 摘要。
 
-Each active change also shows its schema and artifact states below its task progress bar:
+每个进行中的 change 还会在任务进度条下方显示它的 schema 和产物状态：
 
 ```text
     └─ [spec-driven] proposal✓ specs→ design→ tasks✓
 ```
 
-| Marker | Artifact state |
+| 标记 | 产物状态 |
 |---|---|
-| `✓` | Its output exists. An existing tasks artifact is done even when its checklist is unfinished. |
-| `→` | It is ready to create. |
-| No marker | It is blocked by a missing dependency. |
-| `(skipped)` | The change skips it. |
+| `✓` | 它的输出已存在。tasks 产物只要存在就算完成，即使清单还没做完。 |
+| `→` | 它已就绪，可以创建。 |
+| 无标记 | 它因缺少依赖被阻塞。 |
+| `(skipped)` | 该 change 跳过了它。 |
 
-If a workflow cannot be loaded, view prints a warning and keeps that change's task progress visible. Run `openspec status --change <name>` to inspect the workflow separately. After `openspec view --store <id>`, pass the same `--store <id>` to status.
+如果某个工作流无法加载，view 会打印警告，并保留该 change 的任务进度可见。用 `openspec status --change <name>` 单独检查该工作流。执行过 `openspec view --store <id>` 后，给 status 传同样的 `--store <id>`。
 
-**Exit codes**
+**退出码**
 
-- `0`: dashboard printed.
-- `1`: no OpenSpec root found (outside a project, no `--store`).
+- `0`：已打印仪表盘。
+- `1`：找不到 OpenSpec 根（在项目之外，且没有 `--store`）。
+
 
 ## openspec validate
 
-Checks changes and specs for structural issues.
+检查 change 和 spec 的结构问题。
 
 ```bash
-openspec validate add-rate-limit   # one change or spec, by name
-openspec validate --all            # every change and spec
+openspec validate add-rate-limit   # 按名称校验一个 change 或 spec
+openspec validate --all            # 校验所有 change 和 spec
 ```
 
-With no name and no bulk flag, validate prompts you to pick items. Outside an interactive terminal it exits 1 and prints the bulk flags instead.
+不给名称也不加批量参数时，validate 会提示你选条目。在交互式终端之外，它以退出码 1 结束，并打印批量参数。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `item-name` | The change or spec to validate, by folder name (`add-rate-limit`, `api`). |
+| `item-name` | 要校验的 change 或 spec，按文件夹名（`add-rate-limit`、`api`）。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--all` | Validate every change and spec. |
-| `--changes` | Validate every change. |
-| `--specs` | Validate every spec. |
-| `--archived` | Check task completion in archived changes, without validating their applied spec deltas. |
-| `--strict` | Treat warnings as failures. |
-| `--type <change\|spec>` | Pick the type when a change and a spec share a name. |
-| `--json` | Print a structured report instead of text. |
-| `--report <mode>` | Bulk output: `full` (default) or `findings`. Requires an explicit bulk scope. |
-| `--concurrency <n>` | Max parallel validations in bulk runs. Default: `OPENSPEC_CONCURRENCY`, else 6. |
-| `--no-interactive` | Never prompt: a missing or ambiguous name becomes an error. |
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
+| `--all` | 校验所有 change 和 spec。 |
+| `--changes` | 校验所有 change。 |
+| `--specs` | 校验所有 spec。 |
+| `--archived` | 检查已归档 change 的任务完成情况，不校验已应用的规范增量。 |
+| `--strict` | 把警告当作失败。 |
+| `--type <change\|spec>` | change 与 spec 同名时指定类型。 |
+| `--json` | 打印结构化报告而非文本。 |
+| `--report <mode>` | 批量输出：`full`（默认）或 `findings`。需要显式的批量范围。 |
+| `--concurrency <n>` | 批量运行时的最大并行校验数。默认：`OPENSPEC_CONCURRENCY`，否则 6。 |
+| `--no-interactive` | 永不提示：缺失或有歧义的名称直接报错。 |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
 
-**Output**
+**输出**
 
-Bulk runs print one status line per item, followed by any findings, and end with totals:
+批量运行会为每个条目打印一行状态，随后是任何发现，最后是总计：
 
 ```
 ✓ change/add-rate-limit
@@ -800,33 +803,33 @@ Bulk runs print one status line per item, followed by any findings, and end with
 Totals: 2 passed, 0 failed (2 items)
 ```
 
-**Task checkbox findings**
+**任务复选框发现**
 
-Progress counts checkboxes and nothing else, so a task file written as plain bullets reads as zero tasks: `openspec list` and `openspec status` report no work, and `openspec archive` has nothing to flag as incomplete. Validate reports a `WARNING` on each tracked task file that lists work without a checkbox:
+进度只统计复选框，别的都不算，所以用纯项目符号写成的任务文件会被读成零任务：`openspec list` 和 `openspec status` 报告没有工作，`openspec archive` 也没有可标为未完成的东西。Validate 会对每个"列了工作却没有复选框"的被跟踪任务文件报一条 `WARNING`：
 
 ```text
 ⚠ [WARNING] tasks.md: This change counts as 0 tasks: no line in its tracked task files is a checkbox, so "openspec list" and "openspec status" report no work and "openspec archive" has nothing to flag as incomplete. Write each task as "- [ ] 1.1 Description".
 ```
 
-The warning fires only when the change's whole tracked set holds no checkbox at all. One file of prose beside a real checklist is not reported, and a change mid-authoring keeps its progress the moment a single checkbox exists. `--strict` turns the warning into a failure. The line number is in the `--json` report.
+只有当这个 change 被跟踪的整个集合里完全没有复选框时才会报警。一份纯文字文件旁边有真实的清单，不会被报告；写作中的 change 只要出现一个复选框，就会立刻保住它的进度。`--strict` 会把该警告变成失败。行号在 `--json` 报告里。
 
-Fenced blocks, HTML comments, YAML front matter and indented code are not scanned, so a pasted terminal sample is never mistaken for a task list.
+围栏代码块、HTML 注释、YAML front matter 和缩进代码不会被扫描，所以粘贴的终端示例永远不会被误当成任务清单。
 
-**Archive merge findings**
+**归档合并发现**
 
-For changes, validate runs archive's merge builder against the current main specs without writing files. It reports merge conflicts, such as a missing `MODIFIED` target or a conflicting `ADDED` requirement, as `INFO`:
+对 change，validate 会针对当前主 specs 运行归档的合并构建器，但不写文件。它会把合并冲突（例如缺失的 `MODIFIED` 目标或冲突的 `ADDED` 需求）报为 `INFO`：
 
 ```text
 ℹ [INFO] api/spec.md: Archive would refuse this delta: api MODIFIED failed for header "### Requirement: Rate limiting" - not found
 ```
 
-These findings appear even when validation passes, in both text and JSON output. `INFO` never changes the exit code, including under `--strict`: a missing target may belong to a sibling change that has not archived yet. Deltas already synced into the main specs follow archive's existing merge rules.
+这些发现即使校验通过也会出现，文本和 JSON 输出都有。`INFO` 永远不改变退出码，`--strict` 下也一样：缺失的目标可能属于某个尚未归档的同批 change。已经同步进主 specs 的增量遵循归档现有的合并规则。
 
-This check does not run archive's later merged-spec validation or retirement checks. A clean report does not guarantee that archive will succeed.
+该检查不运行归档后续的合并后规范校验或退役检查。报告干净并不保证归档一定成功。
 
-If the merge preflight cannot start, an `INFO` finding explains why. Existing validation findings and the exit code stay unchanged.
+如果合并预检无法启动，会有一条 `INFO` 发现解释原因。已有的校验发现和退出码保持不变。
 
-A failing item lists each issue and the fix:
+失败的条目会列出每个问题和修复：
 
 ```
 Change 'add-rate-limit' has issues
@@ -837,7 +840,7 @@ Next steps:
   - Debug parsed deltas: openspec show add-rate-limit --json --deltas-only
 ```
 
-`--json` prints one report for the run:
+`--json` 会为整次运行打印一份报告：
 
 ```json
 {
@@ -872,40 +875,40 @@ Next steps:
 }
 ```
 
-`issues` entries carry a `level` of `ERROR`, `WARNING`, or `INFO`.
+`issues` 条目带 `level`，取值为 `ERROR`、`WARNING` 或 `INFO`。
 
-**Exit codes**
+**退出码**
 
-- `0`: every validated item passed, including an empty bulk scope.
-- `1`: an item failed, the report request is invalid, `openspec/config.yaml` cannot be read or is not valid YAML, or the run failed (for example an unknown name or no OpenSpec root). A config that cannot be read or parsed stops the run before any item is checked; with `--json` it is reported as a single `status` entry with the code `unreadable_config` or `unparseable_config`.
+- `0`：所有被校验的条目都通过，包括空的批量范围。
+- `1`：有条目失败；报告请求非法；`openspec/config.yaml` 无法读取或不是合法 YAML；或运行失败（例如未知名称或没有 OpenSpec 根）。无法读取或解析的配置会在检查任何条目之前中止运行；加 `--json` 时，会作为单条 `status` 记录报告，代码为 `unreadable_config` 或 `unparseable_config`。
 
 ### --report full|findings
 
-Selects the output for an explicit bulk validation scope:
+为显式的批量校验范围选择输出方式：
 
-- **`full`**: every item. This is the default. Explicit `--report full` keeps the existing output shape without adding report metadata.
-- **`findings`**: only items with issues, including passing items with warnings or information. Every item is still validated. Totals, strict-mode behavior, and exit codes are unchanged.
+- **`full`**：每个条目。这是默认。显式写 `--report full` 会保持现有输出形态，不添加报告元数据。
+- **`findings`**：只输出有问题的条目，包括带警告或信息的通过条目。每个条目仍会被校验。总计、严格模式行为和退出码都不变。
 
 ```bash
 openspec validate --all --report findings
 openspec validate --archived --report findings --json
 ```
 
-**Scopes**
+**范围**
 
-| Flags | Findings `report.scope` |
+| 参数 | findings 的 `report.scope` |
 |---|---|
 | `--all` | `all` |
 | `--changes` | `changes` |
 | `--specs` | `specs` |
-| `--changes --specs`, or `--all` with either flag | `all` |
+| `--changes --specs`，或 `--all` 加任一参数 | `all` |
 | `--archived` | `archived` |
 
-Both explicit report modes reject a positional item name, a missing bulk scope, or archive and active scopes combined.
+两种显式报告模式都会拒绝位置参数形式的条目名、缺失批量范围，以及归档与进行中范围混用。
 
-#### Findings text output
+#### Findings 文本输出
 
-**Human output**: stdout prints `Scope: <scope> (<count> items)`, then totals. With no issue-bearing items:
+**人类可读输出**：stdout 打印 `Scope: <scope> (<count> items)`，然后是总计。没有任何带问题的条目时：
 
 ```text
 Scope: all (2 items)
@@ -913,11 +916,11 @@ No item findings.
 Totals: 2 passed, 0 failed (2 items)
 ```
 
-Issue-bearing item labels, severity labels, paths, and messages print to stderr. Active-scope failures keep the `Details:` rerun hint after totals. The existing root banner and progress output may precede the report.
+带问题的条目标签、严重级别标签、路径和信息会打印到 stderr。进行中范围的失败会在总计之后保留 `Details:` 重跑提示。根横幅和进度输出可能出现在报告之前。
 
-#### Findings JSON output
+#### Findings JSON 输出
 
-`--report findings --json` prints one document. This example has two clean items:
+`--report findings --json` 打印一个文档。下面这个例子有两项干净条目：
 
 ```json
 {
@@ -940,26 +943,26 @@ Issue-bearing item labels, severity labels, paths, and messages print to stderr.
 }
 ```
 
-- **`report.kind` and `report.version`**: identify the `validation-findings` shape, version `1.0`. There is no top-level `version` or `items`.
-- **`report.returnedItems` and `report.totalItems`**: count the returned records and all validated items, respectively.
-- **`itemFindings`**: complete item records whose `issues` array is nonempty. Includes `ERROR`, `WARNING`, and `INFO` issues. Each record retains `id`, `type`, `valid`, `issues`, and `durationMs`. Archived items use `type: "change"`.
-- **`summary`**: full-run totals and per-type counts, not counts of the returned subset. An empty scope has zero totals and exits 0.
-- **`root`**: the same selected-root metadata as the full report.
+- **`report.kind` 与 `report.version`**：标识 `validation-findings` 形态，版本 `1.0`。没有顶层 `version` 或 `items`。
+- **`report.returnedItems` 与 `report.totalItems`**：分别是返回的记录数和校验过的全部条目数。
+- **`itemFindings`**：`issues` 数组非空的完整条目记录，包含 `ERROR`、`WARNING` 和 `INFO` 问题。每条记录保留 `id`、`type`、`valid`、`issues` 和 `durationMs`。已归档条目使用 `type: "change"`。
+- **`summary`**：整次运行的总计和按类型计数，不是返回子集的计数。空范围的总计为零，并以退出码 0 结束。
+- **`root`**：与完整报告相同的选定根元数据。
 
-**Record preservation**: returned items keep their full-report order and any additive fields on items or issues. Filtering does not rewrite messages or locations, including optional `line` and `column` fields.
+**记录保真**：返回的条目保持完整报告里的顺序，以及条目或问题上的任何附加字段。过滤不会改写信息或位置，包括可选的 `line` 和 `column` 字段。
 
-**Command failures**: root-selection or item-discovery failures retain the existing `status` diagnostic and exit 1. They do not return a completed findings report or a successful empty report.
+**命令失败**：根选择或条目发现失败时，保留现有的 `status` 诊断并以退出码 1 结束。它们不会返回已完成的 findings 报告，也不会返回成功的空报告。
 
-#### Invalid report requests
+#### 非法的报告请求
 
-Both explicit report modes reject these requests before root selection or item discovery:
+两种显式报告模式都会在根选择或条目发现之前拒绝这些请求：
 
-- An unsupported report value, including an empty string.
-- A positional item name, even with a bulk flag.
-- No explicit bulk scope.
-- `--archived` combined with `--all`, `--changes`, or `--specs`.
+- 不支持的报告值，包括空字符串。
+- 位置参数形式的条目名，即使同时给了批量参数。
+- 没有显式批量范围。
+- `--archived` 与 `--all`、`--changes` 或 `--specs` 组合。
 
-In JSON mode, a rejected request exits 1 with only a single-element `status` array. It has no `root` or report payload:
+JSON 模式下，被拒绝的请求以退出码 1 结束，只带一个单元素 `status` 数组，没有 `root` 或报告负载：
 
 ```bash
 openspec validate --all --report bogus --json
@@ -978,13 +981,13 @@ openspec validate --all --report bogus --json
 }
 ```
 
-Human mode prints the error to stderr. A bare `--report` with no value is a Commander syntax error on stderr, including with `--json`; it does not use this diagnostic envelope.
+人类可读模式把错误打印到 stderr。不带值的裸 `--report` 是 Commander 的语法错误，会输出到 stderr，带 `--json` 时也一样；它不使用这套诊断信封。
 
-#### Filter a full report externally
+#### 在外部过滤完整报告
 
-For a custom JSON view, filter the full report with `jq` or PowerShell. These script examples preserve the validation exit code and leave command-error documents intact.
+想要自定义的 JSON 视图，可以用 `jq` 或 PowerShell 过滤完整报告。下面这些脚本示例会保留校验退出码，并让命令错误文档原样通过。
 
-In Bash with `jq`:
+Bash 配合 `jq`：
 
 ```bash
 if validation_json=$(openspec validate --all --json); then
@@ -997,7 +1000,7 @@ printf '%s\n' "$validation_json" |
 exit "$validation_exit"
 ```
 
-In PowerShell:
+PowerShell：
 
 ```powershell
 $validationJson = openspec validate --all --json
@@ -1010,38 +1013,39 @@ $validationReport | ConvertTo-Json -Depth 100
 exit $validationExit
 ```
 
-These custom views keep the full report's keys but omit clean items. They are neither complete full-v1 reports nor the versioned `--report findings` shape.
+这些自定义视图保留完整报告的键，但会略去干净条目。它们既不是完整的 full-v1 报告，也不是带版本的 `--report findings` 形态。
+
 
 ## openspec archive
 
-Moves a completed change to the archive and updates the main specs.
+把已完成的 change 移入归档，并更新主 specs。
 
 ```bash
-openspec archive add-rate-limit -y                # archive one change, merge its deltas
-openspec archive add-rate-limit -y --skip-specs   # archive without touching the specs
+openspec archive add-rate-limit -y                # 归档一个 change，合并它的增量
+openspec archive add-rate-limit -y --skip-specs   # 归档但不碰 specs
 ```
 
-With no name, archive prompts you to pick a change. Outside an interactive terminal it exits 1 and prints the rerun command instead.
+不给名称时，archive 会提示你选一个 change。在交互式终端之外，它以退出码 1 结束，并打印重跑命令。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `change-name` | The change to archive, by folder name (`add-rate-limit`). |
+| `change-name` | 要归档的 change，按文件夹名（`add-rate-limit`）。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `-y, --yes` | Answer yes to every confirmation: spec updates, incomplete tasks, skipped validation. |
-| `--skip-specs` | Archive without touching the main specs (infrastructure, tooling, or doc-only changes). |
-| `--no-validate` | Skip validation. Archive asks you to confirm first, and `-y` answers it. |
-| `--json` | Print a structured result instead of text. Needs `--yes` to confirm spec updates. |
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
+| `-y, --yes` | 对每个确认都答 yes：规范更新、未完成任务、跳过校验。 |
+| `--skip-specs` | 归档时不碰主 specs（基础设施、工具或纯文档类 change）。 |
+| `--no-validate` | 跳过校验。archive 会先要你确认，`-y` 即代为回答。 |
+| `--json` | 打印结构化结果而非文本。需要 `--yes` 来确认规范更新。 |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
 
-**Output**
+**输出**
 
-A successful run reports task status, previews the spec updates, applies them, and names the archive folder:
+成功运行会报告任务状态、预览规范更新、应用它们，并给出归档文件夹名：
 
 ```
 Task status: ✓ Complete
@@ -1055,9 +1059,9 @@ Specs updated successfully.
 Change 'add-rate-limit' archived as '2026-08-11-add-rate-limit'.
 ```
 
-The change folder moves whole to `openspec/changes/archive/2026-08-11-add-rate-limit/`, today's date prefixed to its name. Each delta merges into its main spec: the ADDED requirement above was appended to `openspec/specs/api/spec.md`. Without `-y`, archive shows the preview and asks before updating. Declining still archives the change and leaves the specs alone.
+change 文件夹整体移到 `openspec/changes/archive/2026-08-11-add-rate-limit/`，名称前加上今天的日期。每个增量合并进它的主 spec：上面的 ADDED 需求被追加到 `openspec/specs/api/spec.md`。不带 `-y` 时，archive 会先展示预览并在更新前询问。拒绝更新仍会归档该 change，只是不动 specs。
 
-With `--json --yes`:
+`--json --yes` 时：
 
 ```json
 {
@@ -1080,7 +1084,7 @@ With `--json --yes`:
 }
 ```
 
-Archive validates the change first and refuses one that fails:
+archive 会先校验 change，校验不通过就拒绝：
 
 ```
 Validation errors in change delta specs:
@@ -1090,53 +1094,53 @@ Validation failed. Please fix the errors before archiving.
 To skip validation (not recommended), use --no-validate flag.
 ```
 
-Incomplete tasks warn but don't block. Interactively archive asks whether to continue, and `-y` continues on its own:
+未完成任务会警告但不阻塞。交互式 archive 会问是否继续，`-y` 则自行继续：
 
 ```
 Task status: 1/2 tasks
 Warning: 1 incomplete task(s) found. Continuing due to --yes flag.
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: the change was archived, with or without spec updates.
-- `1`: validation failed, the change name is unknown, or a confirmation was needed and no answer could be read.
+- `0`：change 已归档，无论是否更新了 specs。
+- `1`：校验失败、change 名称未知，或需要确认却读不到回答。
 
 ## openspec new
 
-Creates a new change directory.
+创建一个新的 change 目录。
 
 ```bash
-openspec new change add-caching                                # metadata only
-openspec new change add-search --goal "Users can search docs"  # record a goal
+openspec new change add-caching                                # 仅元数据
+openspec new change add-search --goal "Users can search docs"  # 记录目标
 ```
 
-`new` has one subcommand, `new change <name>`. It creates `openspec/changes/<name>/` containing a single [`.openspec.yaml` metadata file](configuration/change-metadata.md):
+`new` 只有一个子命令 `new change <name>`。它创建 `openspec/changes/<name>/`，里面只有一个 [`.openspec.yaml` 元数据文件](configuration/change-metadata.md)：
 
 ```yaml
 schema: spec-driven
 created: 2026-08-11
 ```
 
-Artifacts (proposal, specs, design, tasks) aren't scaffolded here. You write them later, and `openspec status` tells you which one is next.
+产物（proposal、specs、design、tasks）不会在这里搭骨架。你稍后再写，`openspec status` 会告诉你下一个是哪个。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `name` | Folder name for the change (`add-caching`). |
+| `name` | change 的文件夹名（`add-caching`）。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--description <text>` | Also create a `README.md` in the change directory with this text. |
-| `--goal <text>` | Store a `goal:` line in `.openspec.yaml`. |
-| `--schema <name>` | Workflow schema for the change. Default: `spec-driven`, the only schema that ships. |
-| `--json` | Print the created change as JSON instead of text. |
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
+| `--description <text>` | 同时在 change 目录里用这段文字创建 `README.md`。 |
+| `--goal <text>` | 在 `.openspec.yaml` 里存一行 `goal:`。 |
+| `--schema <name>` | 该 change 的工作流 schema。默认：`spec-driven`，也是唯一随包发布的 schema。 |
+| `--json` | 以 JSON 打印创建的 change，而非文本。 |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
 
-**Output**
+**输出**
 
 ```
 Created change 'add-caching' at openspec/changes/add-caching/
@@ -1144,7 +1148,7 @@ Schema: spec-driven
 Next: openspec status --change add-caching
 ```
 
-When no `openspec/` directory was found, `new change` creates one where you are and says so:
+找不到 `openspec/` 目录时，`new change` 会在你所在位置创建一个并说明：
 
 ```
 Created change 'add-caching' at openspec/changes/add-caching/
@@ -1155,9 +1159,9 @@ Note: no OpenSpec root was found here, so one was created at openspec/.
 Run `openspec init` to finish setting this project up, or delete that directory if you meant a different project.
 ```
 
-The notice goes to stdout with the rest of the human output, and never appears with `--json`.
+这条提示和其他人类可读输出一起走 stdout，`--json` 时永不出现。
 
-With `--json`, in a project that already has `openspec/`:
+`--json` 时，在一个已有 `openspec/` 的项目里：
 
 ```json
 {
@@ -1174,7 +1178,7 @@ With `--json`, in a project that already has `openspec/`:
 }
 ```
 
-When no `openspec/` directory was found and `new change` created one, the JSON has the same shape. `root.path` is the directory you ran it from, and `root.source` reads `implicit`:
+找不到 `openspec/` 目录、由 `new change` 创建了一个时，JSON 形态相同。`root.path` 是你运行命令的目录，`root.source` 为 `implicit`：
 
 ```json
 "root": {
@@ -1183,44 +1187,44 @@ When no `openspec/` directory was found and `new change` created one, the JSON h
 }
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: change created.
-- `1`: the change already exists, or the schema is unknown.
+- `0`：change 已创建。
+- `1`：change 已存在，或 schema 未知。
 
 ## openspec status
 
-Reports artifact completion status for one change or every active change.
+报告一个 change 或所有进行中 change 的产物完成状态。
 
 ```bash
-openspec status --change add-rate-limit          # checklist view
-openspec status --change add-rate-limit --json   # structured report
-openspec status --all                            # every active change
-openspec status --all --json                     # one batch report
+openspec status --change add-rate-limit          # 清单视图
+openspec status --change add-rate-limit --json   # 结构化报告
+openspec status --all                            # 所有进行中的 change
+openspec status --all --json                     # 一份批量报告
 ```
 
-When active changes exist, use exactly one of `--change` or `--all`. Without either, status exits 1 and lists the available changes, even when only one exists:
+存在进行中的 change 时，`--change` 和 `--all` 必须恰好用其中一个。两个都不给时，status 以退出码 1 结束并列出可用 change，即使只有一个也一样：
 
 ```text
 ✖ Error: Missing required option --change (or --all for every active change). Available changes:
   add-rate-limit
 ```
 
-When the project has no active changes, status prints `No active changes. Create one with: openspec new change <name>` and exits 0 even without either flag. With `--all --json`, the same empty state is `{ "changes": [], "message": "No active changes.", "root": ... }`.
+项目没有进行中的 change 时，status 打印 `No active changes. Create one with: openspec new change <name>`，即使两个参数都没给也以退出码 0 结束。`--all --json` 时同样的空状态是 `{ "changes": [], "message": "No active changes.", "root": ... }`。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--change <id>` | The change to report on, by folder name. |
-| `--all` | Report every active change, sorted by name. Can't be combined with `--change`. |
-| `--schema <name>` | Override the schema auto-detected from `openspec/config.yaml`. An unknown name is an error. |
-| `--json` | Print a structured report instead of text. |
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
+| `--change <id>` | 要报告的 change，按文件夹名。 |
+| `--all` | 报告所有进行中的 change，按名称排序。不能与 `--change` 组合。 |
+| `--schema <name>` | 覆盖从 `openspec/config.yaml` 自动检测到的 schema。未知名称即报错。 |
+| `--json` | 打印结构化报告而非文本。 |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
 
-**Output**
+**输出**
 
-A checklist of the schema's artifacts: `[x]` done, `[ ]` ready to write, `[-]` blocked until the artifacts it depends on exist.
+schema 各产物的清单：`[x]` 已完成，`[ ]` 可以写，`[-]` 因依赖的产物还不存在而阻塞。
 
 ```
 Change: add-rate-limit
@@ -1236,7 +1240,7 @@ Progress: 2/4 artifacts complete
 Next: openspec instructions design --change "add-rate-limit" --json
 ```
 
-The `Next:` line names the one command that moves the change forward, so `openspec status` is enough to pick a change back up in a fresh session. It names the next ready artifact while planning is unfinished, and `openspec instructions apply` once every planning artifact exists:
+`Next:` 行给出推进该 change 的那一条命令，因此在新会话里靠 `openspec status` 就足以接着做。规划未完成时它指向下一个就绪产物，所有规划产物都存在后则指向 `openspec instructions apply`：
 
 ```
 [x] proposal
@@ -1248,9 +1252,9 @@ All planning artifacts complete!
 Next: openspec instructions apply --change "add-rate-limit" --json
 ```
 
-It carries `--store <id>` whenever the resolved root is a store, and names the same command as the JSON `nextSteps` sentence.
+只要解析出的根是 store，它就会带上 `--store <id>`，并给出与 JSON `nextSteps` 句子相同的命令。
 
-`--json` adds per-artifact dependencies, resolved file paths, and a suggested next step. Trimmed:
+`--json` 会加上逐产物依赖、解析后的文件路径和建议的下一步。已裁剪：
 
 ```json
 {
@@ -1291,7 +1295,7 @@ It carries `--store <id>` whenever the resolved root is a store, and names the s
 }
 ```
 
-With `--all --json`, `changes` contains the same status object for each change, without a per-change `root`. The selected root appears once on the envelope. This example trims the per-change status fields shown above:
+`--all --json` 时，`changes` 里是每个 change 相同的状态对象，但没有逐 change 的 `root`。选定的根在外层出现一次。下面示例裁剪了上面展示的逐 change 状态字段：
 
 ```json
 {
@@ -1309,41 +1313,42 @@ With `--all --json`, `changes` contains the same status object for each change, 
 }
 ```
 
-If one change can't load, the batch continues. Its entry contains `changeName` and a `status` diagnostic while the other entries remain available. The command exits 1, including in JSON mode, so CI doesn't accept an incomplete report as successful. JSON output remains one parseable document.
+如果某个 change 无法加载，批量继续。它的条目里含 `changeName` 和一个 `status` 诊断，其他条目照常可用。命令以退出码 1 结束，JSON 模式也一样，这样 CI 不会把不完整的报告当成成功。JSON 输出仍是一份可解析的文档。
 
-**Exit codes**
+**退出码**
 
-- `0`: every requested status printed; an empty `--all` report also exits 0.
-- `1`: a requested change failed to load, `--change` or `--all` is missing, the two flags were combined, the change doesn't exist, or the schema override is unknown.
+- `0`：所有请求的状态都已打印；空的 `--all` 报告也以 0 结束。
+- `1`：某个请求的 change 加载失败、缺少 `--change` 或 `--all`、两个参数被组合使用、change 不存在，或 schema 覆盖值未知。
+
 
 ## openspec instructions
 
-Prints instructions for creating an artifact, applying, or archiving. Your agent runs this during the workflow to fetch the instruction text for its next step.
+打印创建产物、apply 或 archive 的指令。你的 agent 在工作流中运行它，以获取下一步的指令文本。
 
 ```bash
-openspec instructions proposal --change add-rate-limit   # how to write one artifact
-openspec instructions apply --change add-rate-limit      # how to implement the change
-openspec instructions archive --change add-rate-limit    # inputs for archiving
+openspec instructions proposal --change add-rate-limit   # 如何写一个产物
+openspec instructions apply --change add-rate-limit      # 如何实施该 change
+openspec instructions archive --change add-rate-limit    # 归档的输入
 ```
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `artifact` | An artifact id from the schema (`proposal`, `specs`, `design`, `tasks` in `spec-driven`), or the reserved words `apply` and `archive`. |
+| `artifact` | schema 里的产物 id（`spec-driven` 中为 `proposal`、`specs`、`design`、`tasks`），或保留字 `apply` 与 `archive`。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--change <id>` | The change to generate instructions for. Required. |
-| `--schema <name>` | Override the schema. Auto-detected from `config.yaml` otherwise. |
-| `--json` | Print a structured object instead of text. |
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
+| `--change <id>` | 要为其生成指令的 change。必填。 |
+| `--schema <name>` | 覆盖 schema。否则从 `config.yaml` 自动检测。 |
+| `--json` | 打印结构化对象而非文本。 |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
 
-**Output**
+**输出**
 
-The artifact form prints one instruction block: the task, the file to write, how to write it, the artifact's template, and what completing it unlocks.
+产物形式打印一个指令块：任务、要写入的文件、怎么写、该产物的模板，以及完成它会解锁什么。
 
 ```
 <artifact id="proposal" change="add-rate-limit" schema="spec-driven">
@@ -1362,7 +1367,7 @@ Create the proposal document that establishes WHY this change is needed.
 ...
 ```
 
-`apply` prints context files, task progress, and the working instruction:
+`apply` 打印上下文文件、任务进度和工作指令：
 
 ```
 ## Apply: add-rate-limit
@@ -1388,9 +1393,9 @@ Pause if you hit blockers or need clarification.
 No project context or operation guidance configured.
 ```
 
-When required artifacts are missing, `apply` reports `### ⚠️ Blocked` and names them instead. `archive` prints the change name plus any project context and operation guidance from config. With none configured it says so and nothing more.
+缺少必需产物时，`apply` 改为报告 `### ⚠️ Blocked` 并列出它们。`archive` 打印 change 名称，以及配置里的项目上下文和操作指引；都没配置时只说明这一点。
 
-With `--json`, each form returns one object. The artifact form starts:
+`--json` 时每种形式返回一个对象。产物形式开头是：
 
 ```json
 {
@@ -1401,34 +1406,34 @@ With `--json`, each form returns one object. The artifact form starts:
   ...
 ```
 
-and continues with `outputPath`, `existingOutputPaths`, the full `instruction` and `template` strings, `dependencies`, `unlocks`, and `root`. The `apply` form carries `contextFiles`, `progress`, `tasks`, `taskTrackingConfigured`, `state` (`blocked`, `ready`, `all_done`), and `instruction`.
+随后是 `outputPath`、`existingOutputPaths`、完整的 `instruction` 与 `template` 字符串、`dependencies`、`unlocks` 和 `root`。`apply` 形式带 `contextFiles`、`progress`、`tasks`、`taskTrackingConfigured`、`state`（`blocked`、`ready`、`all_done`）和 `instruction`。
 
-Each `tasks` entry carries `id`, `description`, `done`, `sourcePath`, and `line`. `sourcePath` is the absolute path to the tracked file that supplied the task. `line` is the task checkbox's one-based line number in that file. `description` is the task's full text: a task wrapped onto several lines comes back as one line, with a trailing `\` line break removed.
+每个 `tasks` 条目带 `id`、`description`、`done`、`sourcePath` 和 `line`。`sourcePath` 是提供该任务的被跟踪文件的绝对路径。`line` 是该任务复选框在该文件中的行号（从 1 起）。`description` 是任务完整文本：折成多行的任务会以单行返回，并去掉末尾的 `\` 换行。
 
-`taskTrackingConfigured` is always a boolean: `true` when the schema sets a non-null [`apply.tracks`](schemas/schema-yaml.md#tracks), even if no file matches, and `false` otherwise. If a matched tracking file cannot be read, `unavailableTrackingFiles` contains its absolute `path` and error `reason`. This field is omitted when every matched file is readable. Readable files still contribute to `tasks` and `progress`, but `state` cannot be `all_done` until every matched file is read.
+`taskTrackingConfigured` 始终是布尔值：schema 设置了非空的 [`apply.tracks`](schemas/schema-yaml.md#tracks) 时为 `true`，即使没有文件匹配；否则为 `false`。若匹配到的跟踪文件读不出来，`unavailableTrackingFiles` 含其绝对 `path` 和错误 `reason`。所有匹配文件都可读时该字段省略。可读文件仍会计入 `tasks` 与 `progress`，但在每个匹配文件都被读取之前，`state` 不会成为 `all_done`。
 
-**Exit codes**
+**退出码**
 
-- `0`: instructions printed.
-- `1`: unknown artifact, unknown change, unknown schema, or missing `--change`. Each error lists the valid values.
+- `0`：已打印指令。
+- `1`：未知产物、未知 change、未知 schema，或缺少 `--change`。每种错误都会列出有效值。
 
 ## openspec templates
 
-Prints the resolved template paths for a schema's artifacts.
+打印某个 schema 各产物解析后的模板路径。
 
 ```bash
-openspec templates          # default schema: spec-driven
-openspec templates --json   # map of artifact ids to paths
+openspec templates          # 默认 schema：spec-driven
+openspec templates --json   # 产物 id 到路径的映射
 ```
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--schema <name>` | Schema to resolve. Default: `spec-driven`. |
-| `--json` | Print a JSON map of artifact ids to template paths. |
+| `--schema <name>` | 要解析的 schema。默认：`spec-driven`。 |
+| `--json` | 打印产物 id 到模板路径的 JSON 映射。 |
 
-**Output**
+**输出**
 
 ```
 Schema: spec-driven
@@ -1444,7 +1449,7 @@ tasks:
   /usr/local/lib/node_modules/@fission-ai/openspec/schemas/spec-driven/templates/tasks.md
 ```
 
-`Source` names where the schema resolved from: `project` (`openspec/schemas/` in your project), `user` (a global override), or `package` (built into the CLI). Project wins over user, user over package.
+`Source` 给出 schema 解析自何处：`project`（你项目里的 `openspec/schemas/`）、`user`（全局覆盖）或 `package`（CLI 内置）。项目优先于 user，user 优先于 package。
 
 ```json
 {
@@ -1467,27 +1472,27 @@ tasks:
 }
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: paths printed.
-- `1`: unknown schema. The error lists available schemas.
+- `0`：已打印路径。
+- `1`：未知 schema。错误会列出可用 schema。
 
 ## openspec schemas
 
-Lists available workflow schemas.
+列出可用的工作流 schema。
 
 ```bash
-openspec schemas          # names, descriptions, artifact order
-openspec schemas --json   # machine-readable, for agent use
+openspec schemas          # 名称、描述、产物顺序
+openspec schemas --json   # 机器可读，供 agent 使用
 ```
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--json` | Output as JSON (for agent use). |
+| `--json` | 以 JSON 输出（供 agent 使用）。 |
 
-**Output**
+**输出**
 
 ```
 Available schemas:
@@ -1497,7 +1502,7 @@ Available schemas:
     Artifacts: proposal → specs → design → tasks
 ```
 
-Schemas from your project are labeled `(project)`, and global overrides are labeled `(user override)`.
+来自你项目的 schema 标为 `(project)`，全局覆盖标为 `(user override)`。
 
 ```json
 [
@@ -1515,59 +1520,59 @@ Schemas from your project are labeled `(project)`, and global overrides are labe
 ]
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: schemas listed.
-- `1`: the schema list couldn't be read.
+- `0`：已列出 schema。
+- `1`：无法读取 schema 列表。
 
 ## openspec schema
 
-Inspects, forks, or creates a schema (experimental). Every subcommand first prints `Note: Schema commands are experimental and may change.` on stderr.
+查看、复刻或创建 schema（实验性）。每个子命令都会先在 stderr 打印 `Note: Schema commands are experimental and may change.`。
 
 ```bash
-openspec schema which spec-driven          # where a schema resolves from
-openspec schema fork spec-driven my-flow   # copy a schema into the project
-openspec schema init my-schema             # create a schema from scratch
+openspec schema which spec-driven          # 某个 schema 从哪里解析
+openspec schema fork spec-driven my-flow   # 把 schema 复制进项目
+openspec schema init my-schema             # 从零创建 schema
 ```
 
-| Subcommand | What it does |
+| 子命令 | 作用 |
 |---|---|
-| `which` | Show where a schema resolves from. |
-| `validate` | Check a schema's structure and templates. |
-| `fork` | Copy an existing schema into the project for customization. |
-| `init` | Create a new project-local schema. |
+| `which` | 显示某个 schema 的解析来源。 |
+| `validate` | 检查 schema 的结构与模板。 |
+| `fork` | 把现有 schema 复制进项目以便定制。 |
+| `init` | 创建项目本地的 schema。 |
 
-Schemas resolve from three locations. The first match wins:
+Schema 从三处解析，先匹配者胜：
 
-| Source | Location |
+| 来源 | 位置 |
 |---|---|
-| `project` | `openspec/schemas/` in the current project. |
-| `user` | `~/.local/share/openspec/schemas/` (`XDG_DATA_HOME` and Windows `%LOCALAPPDATA%` respected). |
-| `package` | The schemas shipped with the CLI. `spec-driven` lives here. |
+| `project` | 当前项目里的 `openspec/schemas/`。 |
+| `user` | `~/.local/share/openspec/schemas/`（遵循 `XDG_DATA_HOME` 与 Windows 的 `%LOCALAPPDATA%`）。 |
+| `package` | 随 CLI 发布的 schema。`spec-driven` 在这里。 |
 
 ### openspec schema which
 
-Shows which copy of a schema the CLI will use.
+显示 CLI 会使用该 schema 的哪一份副本。
 
 ```bash
 openspec schema which spec-driven
-openspec schema which --all        # every schema, grouped by source
+openspec schema which --all        # 所有 schema，按来源分组
 ```
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `name` | The schema to look up. Required unless `--all` is set. Without either, which exits 1. |
+| `name` | 要查找的 schema。除非设置了 `--all`，否则必填。两者都没有时 which 以退出码 1 结束。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--all` | List every schema with its resolution source. |
-| `--json` | Print the resolution as JSON. |
+| `--all` | 列出所有 schema 及其解析来源。 |
+| `--json` | 以 JSON 打印解析结果。 |
 
-**Output**
+**输出**
 
 ```
 Schema: spec-driven
@@ -1575,7 +1580,7 @@ Source: package
 Path: /usr/local/lib/node_modules/@fission-ai/openspec/schemas/spec-driven
 ```
 
-When a higher-priority copy hides another, a `Shadows:` section lists the hidden copies. With `--json`:
+高优先级副本遮蔽另一份时，`Shadows:` 段会列出被遮蔽的副本。`--json` 时：
 
 ```json
 {
@@ -1586,33 +1591,33 @@ When a higher-priority copy hides another, a `Shadows:` section lists the hidden
 }
 ```
 
-An unknown name exits 1 and lists the available schemas.
+未知名称以退出码 1 结束并列出可用 schema。
 
 ### openspec schema validate
 
-Checks a schema's structure and templates.
+检查 schema 的结构与模板。
 
 ```bash
-openspec schema validate spec-driven   # one schema, from any source
-openspec schema validate               # every project-local schema
+openspec schema validate spec-driven   # 单个 schema，任意来源
+openspec schema validate               # 所有项目本地 schema
 ```
 
-It verifies that `schema.yaml` exists and parses, that the structure matches the schema format, that every artifact's template file exists inside the schema's `templates/` directory, and that the dependency graph has no cycles or unknown references, including in `apply.requires`. An `apply.tracks` value that isn't exactly equal to some artifact's `generates` value prints a `warning:` line but does not fail validation, because OpenSpec then can't tell which artifact's progress that file belongs to.
+它验证 `schema.yaml` 存在且可解析、结构符合 schema 格式、每个产物的模板文件都位于该 schema 的 `templates/` 目录内，以及依赖图没有环或未知引用（包括 `apply.requires` 里的）。`apply.tracks` 值若与某个产物的 `generates` 值不完全相等，会打印一行 `warning:` 但不使校验失败，因为此时 OpenSpec 无法判断那个文件属于哪个产物的进度。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--json` | Print a structured report instead of text. |
-| `--verbose` | Print each validation step. |
+| `--json` | 打印结构化报告而非文本。 |
+| `--verbose` | 打印每个校验步骤。 |
 
-**Output**
+**输出**
 
 ```
 ✓ Schema 'spec-driven' is valid
 ```
 
-With no name, each project schema gets one line under a `Validation Results:` header. A failing schema lists its issues and the run exits 1:
+不给名称时，每个项目 schema 在 `Validation Results:` 标题下一行。失败的 schema 列出问题，运行以退出码 1 结束：
 
 ```
 ✗ Schema 'my-schema' has errors:
@@ -1621,27 +1626,27 @@ With no name, each project schema gets one line under a `Validation Results:` he
 
 ### openspec schema fork
 
-Copies an existing schema into the project so you can customize it.
+把现有 schema 复制进项目，以便定制。
 
 ```bash
 openspec schema fork spec-driven my-flow
 ```
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `source` | The schema to copy, from any source location. |
-| `name` | Name for the copy. Kebab-case (`my-workflow`). Default: `<source>-custom`. |
+| `source` | 要复制的 schema，可来自任意来源位置。 |
+| `name` | 副本名称。kebab-case（`my-workflow`）。默认：`<source>-custom`。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--force` | Overwrite an existing destination schema. |
-| `--json` | Print the result as JSON. |
+| `--force` | 覆盖已存在的目标 schema。 |
+| `--json` | 以 JSON 打印结果。 |
 
-**Output**
+**输出**
 
 ```
 ✔ Forked 'spec-driven' to 'my-flow'
@@ -1650,7 +1655,7 @@ Source: /usr/local/lib/node_modules/@fission-ai/openspec/schemas/spec-driven (pa
 Destination: /Users/you/projects/my-app/openspec/schemas/my-flow
 ```
 
-The fork lands in `openspec/schemas/`, and the `name:` field in its `schema.yaml` is rewritten to the new name:
+复刻结果落在 `openspec/schemas/`，其 `schema.yaml` 里的 `name:` 字段会被改写为新名称：
 
 ```
 openspec/schemas/my-flow/
@@ -1662,38 +1667,38 @@ openspec/schemas/my-flow/
     └── tasks.md
 ```
 
-An existing destination is an error unless you pass `--force`. A fork that keeps the source's name shadows the original.
+目标已存在即报错，除非传 `--force`。保留源名称的复刻会遮蔽原 schema。
 
 ### openspec schema init
 
-Creates a new project-local schema with starter templates.
+用起始模板创建项目本地的 schema。
 
 ```bash
 openspec schema init my-schema --description "Lightweight flow" --artifacts proposal,tasks
 ```
 
-With no `--description` and no `--artifacts` in an interactive terminal, init prompts for a description, an artifact checklist, and whether to make the schema the project default. Outside a terminal it uses the defaults below.
+在交互式终端里既没 `--description` 也没 `--artifacts` 时，init 会提示输入描述、勾选产物，以及是否把该 schema 设为项目默认。终端之外则使用下面的默认值。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `name` | Name for the new schema. Kebab-case (`my-workflow`). |
+| `name` | 新 schema 的名称。kebab-case（`my-workflow`）。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--description <text>` | Schema description. Default: `Custom workflow schema for <name>`. |
-| `--artifacts <list>` | Comma-separated artifact IDs from `proposal`, `specs`, `design`, `tasks`. Default: all four. |
-| `--default` | Writes `schema: <name>` to the existing `openspec/config.yaml` or `openspec/config.yml`. Creates `openspec/config.yaml` if neither exists. New changes use this schema. |
-| `--no-default` | Skip the prompt about the default. |
-| `--force` | Overwrite an existing schema with the same name. |
-| `--json` | Print the result as JSON. |
+| `--description <text>` | schema 描述。默认：`Custom workflow schema for <name>`。 |
+| `--artifacts <list>` | 逗号分隔的产物 id，取自 `proposal`、`specs`、`design`、`tasks`。默认：全部四个。 |
+| `--default` | 把 `schema: <name>` 写入已有的 `openspec/config.yaml` 或 `openspec/config.yml`。两者都不存在时创建 `openspec/config.yaml`。新 change 将使用该 schema。 |
+| `--no-default` | 跳过关于默认 schema 的提示。 |
+| `--force` | 覆盖同名已有 schema。 |
+| `--json` | 以 JSON 打印结果。 |
 
-Schema creation and the `--default` config update are one operation. If OpenSpec cannot validate or write the config, it leaves both the config and any existing schema unchanged.
+schema 创建与 `--default` 的配置更新是一次操作。若 OpenSpec 无法校验或写入配置，配置与任何已有 schema 都保持不变。
 
-**Output**
+**输出**
 
 ```
 ✔ Created schema 'my-schema'
@@ -1703,7 +1708,7 @@ Schema created at: /Users/you/projects/my-app/openspec/schemas/my-schema
 Artifacts: proposal, tasks
 ```
 
-The layout on disk:
+磁盘上的结构：
 
 ```
 openspec/schemas/my-schema/
@@ -1713,57 +1718,60 @@ openspec/schemas/my-schema/
     └── tasks.md
 ```
 
-`schema.yaml` wires the selected artifacts with their dependencies. When `tasks` is included it also gets an `apply` phase that tracks `tasks.md`. Use the schema with `openspec new --schema my-schema`.
+`schema.yaml` 把所选产物与其依赖连起来。包含 `tasks` 时还会得到一个跟踪 `tasks.md` 的 `apply` 阶段。用 `openspec new --schema my-schema` 使用该 schema。
 
 ## openspec store
 
-Creates and manages stores: standalone OpenSpec repos registered on your machine.
+
+## openspec store
+
+创建并管理 store：注册在你机器上的独立 OpenSpec 仓库。
 
 ```bash
-openspec store setup team-context --path ~/openspec/team-context   # create and register
-openspec store register ~/stores/design-system                     # register an existing checkout
-openspec store list                                                # see what's registered
+openspec store setup team-context --path ~/openspec/team-context   # 创建并注册
+openspec store register ~/stores/design-system                     # 注册已有检出
+openspec store list                                                # 查看已注册项
 ```
 
-Registrations live in a per-machine registry: `~/.local/share/openspec/stores/registry.yaml`, or `$XDG_DATA_HOME/openspec/stores/registry.yaml` when `XDG_DATA_HOME` is set. Every subcommand takes `--json` to print a structured report instead of text. Running `openspec store` with a missing or unknown subcommand exits 1 and lists the subcommands.
+注册信息存放在每台机器各自的注册表中：`~/.local/share/openspec/stores/registry.yaml`；设置了 `XDG_DATA_HOME` 时为 `$XDG_DATA_HOME/openspec/stores/registry.yaml`。每个子命令都接受 `--json`，以打印结构化报告而非文本。缺少子命令或未知子命令时运行 `openspec store` 会以退出码 1 结束并列出子命令。
 
-| Subcommand | What it does |
+| 子命令 | 作用 |
 |---|---|
-| `setup [id]` | Create a store folder and register it. |
-| `register [path]` | Register an existing store folder. |
-| `unregister <id>` | Forget the registration. The folder stays on disk. |
-| `remove <id>` | Forget the registration and delete the folder. |
-| `list` (alias `ls`) | List registered stores. |
-| `doctor [id]` | Check registration, metadata, and Git state for registered stores. |
+| `setup [id]` | 创建 store 文件夹并注册它。 |
+| `register [path]` | 注册已有的 store 文件夹。 |
+| `unregister <id>` | 忘记注册。文件夹留在磁盘上。 |
+| `remove <id>` | 忘记注册并删除文件夹。 |
+| `list`（别名 `ls`） | 列出已注册的 store。 |
+| `doctor [id]` | 检查已注册 store 的注册、元数据和 Git 状态。 |
 
 ### openspec store setup
 
-Creates a store folder and registers it.
+创建 store 文件夹并注册它。
 
 ```bash
 openspec store setup team-context --path ~/openspec/team-context
 ```
 
-In an interactive terminal, setup prompts for a missing name and location and confirms before creating anything. Outside one, a missing name or `--path` exits 1 with the flag to pass. Rerunning setup for a registered store reports `Registry: already registered`.
+交互式终端里，setup 会提示缺失的名称和位置，并在创建任何东西前确认。终端之外，缺少名称或 `--path` 会以退出码 1 结束并给出该传的参数。对已注册的 store 重跑 setup 会报告 `Registry: already registered`。
 
-Setup exits 1 with `store_setup_inside_git_repo` when `--path` is inside another Git repository, because initializing the store there would nest one repository in another. `--no-init-git` creates no repository, so it skips that check. Use it to keep a store at `~/openspec/<id>` when your home directory is itself a Git repository, such as a dotfiles repo.
+当 `--path` 位于另一个 Git 仓库内时，setup 以 `store_setup_inside_git_repo` 报退出码 1，因为在那里初始化 store 会把一个仓库嵌进另一个仓库。`--no-init-git` 不创建仓库，因此跳过该检查。当你的主目录本身就是 Git 仓库（例如 dotfiles 仓库）时，用它把 store 保持在 `~/openspec/<id>`。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `id` | The store name. It becomes the id you pass to `--store`. |
+| `id` | store 名称。它成为你传给 `--store` 的 id。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--path <path>` | Folder where the store should live (`~` expands). |
-| `--init-git` | Initialize a Git repository with an initial commit. Default. |
-| `--no-init-git` | Skip every Git action: no init, no initial commit. |
-| `--remote <url>` | Canonical clone source recorded in `store.yaml`. |
+| `--path <path>` | store 应存放的文件夹（`~` 会展开）。 |
+| `--init-git` | 初始化 Git 仓库并生成首次提交。默认。 |
+| `--no-init-git` | 跳过所有 Git 动作：不 init，不首次提交。 |
+| `--remote <url>` | 记录在 `store.yaml` 中的规范克隆源。 |
 
-**Output**
+**输出**
 
 ```
 Store ready: team-context
@@ -1776,7 +1784,7 @@ Next: run normal OpenSpec commands against this store, for example:
 Share this store by committing and pushing it like any Git repo.
 ```
 
-`--json` reports what was created and where it was registered:
+`--json` 报告创建了什么、注册在何处：
 
 ```json
 {
@@ -1811,28 +1819,28 @@ Share this store by committing and pushing it like any Git repo.
 
 ### openspec store register
 
-Registers an existing store folder, for example a teammate's store you cloned.
+注册已有的 store 文件夹，例如你克隆来的同事的 store。
 
 ```bash
 openspec store register ~/stores/design-system
 ```
 
-The folder must contain a healthy `openspec/` root. With `.openspec-store/store.yaml` present, register reuses the recorded id. Without it, register asks before creating that metadata. Outside an interactive terminal, pass `--yes` instead. A machine can register one checkout per store id. A second path under the same id, or the same path under a second id, exits 1.
+文件夹必须含有一个健康的 `openspec/` 根。存在 `.openspec-store/store.yaml` 时，register 复用记录的 id。没有它时，register 会在创建该元数据前询问。在交互式终端之外，改为传 `--yes`。一台机器每个 store id 只能注册一个检出。同一 id 下的第二个路径，或同一路径挂在第二个 id 下，都以退出码 1 结束。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `path` | The store folder to register (`~` expands). Required. |
+| `path` | 要注册的 store 文件夹（`~` 会展开）。必填。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--id <id>` | Store id. Defaults to metadata or folder name. |
-| `--yes` | Confirm creating store identity metadata for a healthy OpenSpec root. |
+| `--id <id>` | store id。默认取元数据或文件夹名。 |
+| `--yes` | 为健康的 OpenSpec 根确认创建 store 身份元数据。 |
 
-**Output**
+**输出**
 
 ```
 Store registered: design-system
@@ -1841,11 +1849,11 @@ OpenSpec root: ready
 Registry: registered
 ```
 
-`--json` prints the same document shape as `store setup --json`.
+`--json` 打印与 `store setup --json` 相同的文档形态。
 
 ### openspec store unregister
 
-Forgets the registration. The folder stays on disk.
+忘记注册。文件夹留在磁盘上。
 
 ```bash
 openspec store unregister design-system
@@ -1858,28 +1866,28 @@ Files kept at: /Users/you/stores/design-system
 
 ### openspec store remove
 
-Forgets the registration and deletes the folder.
+忘记注册并删除文件夹。
 
 ```bash
 openspec store remove design-system --yes
 ```
 
-Interactively, remove asks before deleting. With `--json` or outside an interactive terminal, deletion requires `--yes`:
+交互式时 remove 会在删除前询问。使用 `--json` 或在交互式终端之外，删除需要 `--yes`：
 
 ```
 Error: Pass --yes to delete store files non-interactively.
 Fix: openspec store remove design-system --yes
 ```
 
-Remove exits 1 and deletes nothing when the folder lacks matching store metadata, or when it contains another registered store (for example a store vendored as a Git submodule). In that case the error is `store_remove_contains_registered_store`: run `openspec store unregister <nested-id>` first, or `openspec store unregister <id>` to forget the store without deleting files.
+当文件夹缺少匹配的 store 元数据，或其中含有另一个已注册的 store（例如以 Git submodule 引入的 store）时，remove 以退出码 1 结束且不删除任何东西。此时错误为 `store_remove_contains_registered_store`：先运行 `openspec store unregister <nested-id>`，或用 `openspec store unregister <id>` 忘记该 store 但不删文件。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--yes` | Confirm local store folder deletion. |
+| `--yes` | 确认删除本地 store 文件夹。 |
 
-**Output**
+**输出**
 
 ```
 Removed store: design-system
@@ -1888,7 +1896,7 @@ Deleted: /Users/you/stores/design-system
 
 ### openspec store list
 
-Lists registered stores. `ls` is an alias.
+列出已注册的 store。`ls` 是别名。
 
 ```bash
 openspec store list
@@ -1902,18 +1910,18 @@ design-system   /Users/you/stores/design-system
 team-context    /Users/you/stores/team-context
 ```
 
-With nothing registered, list prints `No stores registered.` and the setup and register commands to run next.
+没有任何注册时，list 打印 `No stores registered.` 以及接下来要运行的 setup 和 register 命令。
 
 ### openspec store doctor
 
-Checks registration, metadata, and Git state for registered stores.
+检查已注册 store 的注册、元数据和 Git 状态。
 
 ```bash
-openspec store doctor                # every registered store
-openspec store doctor team-context  # one store
+openspec store doctor                # 所有已注册 store
+openspec store doctor team-context  # 单个 store
 ```
 
-**Output**
+**输出**
 
 ```
 Store doctor
@@ -1926,30 +1934,30 @@ team-context
   Issues: none
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: the report printed, even when a store reports issues.
-- `1`: the report couldn't run (for example an unknown store id).
+- `0`：报告已打印，即使某个 store 报告问题。
+- `1`：报告无法运行（例如未知 store id）。
 
 ## openspec doctor
 
-Reports relationship health for the resolved OpenSpec root.
+报告解析出的 OpenSpec 根的关系健康状况。
 
 ```bash
-openspec doctor                       # nearest openspec/ root above your cwd
-openspec doctor --store team-context  # a registered store as the root
+openspec doctor                       # 你 cwd 上方最近的 openspec/ 根
+openspec doctor --store team-context  # 已注册的 store 作为根
 ```
 
-Doctor is read-only: it never clones, syncs, or repairs. It reports whether the root is healthy and whether each reference declared in `openspec/config.yaml` resolves on this machine. With no root above your cwd and no `--store`, it exits 1 and names your registered stores.
+doctor 是只读的：它从不克隆、同步或修复。它报告根是否健康，以及 `openspec/config.yaml` 声明的每个引用是否在本机可解析。你 cwd 上方没有根且未给 `--store` 时，它以退出码 1 结束并列出你已注册的 store。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
-| `--json` | Print the health report as JSON. |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
+| `--json` | 以 JSON 打印健康报告。 |
 
-**Output**
+**输出**
 
 ```
 Doctor
@@ -1962,7 +1970,7 @@ References
   - team-context: ok (/Users/you/stores/team-context)
 ```
 
-With `--store`, the root is the store and the report adds a store line:
+用 `--store` 时，根就是该 store，报告会多一行 store：
 
 ```
 Using OpenSpec root: team-context (/Users/you/stores/team-context)
@@ -1997,33 +2005,35 @@ References
 }
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: the report printed, including when it lists issues.
-- `1`: no root resolved (no `openspec/` above your cwd and no `--store`), or an unknown `--store` id.
+- `0`：报告已打印，包括列出问题的情况。
+- `1`：没有解析出根（你 cwd 上方没有 `openspec/` 且未给 `--store`），或 `--store` id 未知。
 
 ## openspec context
 
-Prints the working context for the resolved OpenSpec root: the root plus every referenced store declared in `openspec/config.yaml`, each with a fetch command.
+打印解析出的 OpenSpec 根的工作上下文：该根，以及 `openspec/config.yaml` 声明的每个被引用 store，各自附带一条 fetch 命令。
 
 ```bash
-openspec context                       # nearest openspec/ root above your cwd
-openspec context --store team-context  # a registered store as the root
-openspec context --json                # agent brief
+openspec context                       # 你 cwd 上方最近的 openspec/ 根
+openspec context --store team-context  # 已注册的 store 作为根
+openspec context --json                # agent 简报
 ```
 
-References that don't resolve on this machine land in a `Not available on this machine` section, each with a fix.
+在本机无法解析的引用会归入 `Not available on this machine` 段，各自带一条修复办法。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+
+
+| 参数 | 作用 |
 |---|---|
-| `--store <id>` | Use a registered store as the OpenSpec root instead of the current project. |
-| `--json` | Print the agent brief as JSON. |
-| `--code-workspace <path>` | Also write a VS Code workspace file for the set. |
-| `--force` | Overwrite an existing `--code-workspace` file. |
+| `--store <id>` | 用已注册的 store 作为 OpenSpec 根，而不是当前项目。 |
+| `--json` | 以 JSON 打印 agent 简报。 |
+| `--code-workspace <path>` | 同时为该集合写一个 VS Code workspace 文件。 |
+| `--force` | 覆盖已存在的 `--code-workspace` 文件。 |
 
-**Output**
+**输出**
 
 ```
 Working context for my-app (/Users/you/projects/my-app)
@@ -2036,7 +2046,7 @@ Referenced stores
     Fetch: openspec show <spec-id> --type spec --store team-context
 ```
 
-With `--store`, the store is the whole set:
+用 `--store` 时，该 store 就是整个集合：
 
 ```
 Using OpenSpec root: team-context (/Users/you/stores/team-context)
@@ -2068,9 +2078,9 @@ No references declared; the working set is this root alone.
 }
 ```
 
-**Writing a workspace file**
+**写入 workspace 文件**
 
-`--code-workspace` writes a VS Code workspace file at the path you give: one folder for the root, one `ref:<id>` folder per available referenced store. Unavailable references are skipped and named in the summary line, `Wrote /Users/you/projects/my-app/openspec.code-workspace (2 folders)`. The summary prints on stderr, so `--json` stdout stays one JSON document. An existing file exits 1 unless you pass `--force`.
+`--code-workspace` 在你给的路径写一个 VS Code workspace 文件：根占一个文件夹，每个可用的被引用 store 占一个 `ref:<id>` 文件夹。不可用的引用被跳过，并在摘要行中点名，`Wrote /Users/you/projects/my-app/openspec.code-workspace (2 folders)`。摘要打印到 stderr，因此 `--json` 的 stdout 仍是一份 JSON 文档。文件已存在时以退出码 1 结束，除非传 `--force`。
 
 ```json
 {
@@ -2087,14 +2097,14 @@ No references declared; the working set is this root alone.
 }
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: the report printed.
-- `1`: no root resolved (no `openspec/` above your cwd and no `--store`), or the `--code-workspace` write was refused.
+- `0`：报告已打印。
+- `1`：没有解析出根（你 cwd 上方没有 `openspec/` 且未给 `--store`），或 `--code-workspace` 写入被拒绝。
 
 ## openspec workset
 
-Composes, keeps, and opens personal working views. A workset is a saved, named list of folders you work across together.
+组合、保存并打开个人工作视图。workset 是一份已保存、有名字的文件夹列表，供你一起跨着工作。
 
 ```bash
 openspec workset create checkout --member ~/projects/checkout-api --member web=~/projects/checkout-web
@@ -2102,22 +2112,22 @@ openspec workset list
 openspec workset remove checkout --yes
 ```
 
-| Subcommand | What it does |
+| 子命令 | 作用 |
 |---|---|
-| `create [name]` | Compose and save a named working view of folders you choose. |
-| `list`, `ls` | Show saved worksets with their members. |
-| `open <name>` | Open a saved workset in your tool (editor window or agent session). |
-| `remove <name>` | Delete a saved workset (member folders are never touched). |
+| `create [name]` | 组合并保存一份你选定的、有名字的文件夹工作视图。 |
+| `list`、`ls` | 显示已保存的 workset 及其成员。 |
+| `open <name>` | 在你的工具（编辑器窗口或 agent 会话）中打开已保存的 workset。 |
+| `remove <name>` | 删除已保存的 workset（成员文件夹从不被触碰）。 |
 
-A workset is purely local:
+workset 纯属本地：
 
-- Its state lives in one folder: `~/.local/share/openspec/worksets/` (`$XDG_DATA_HOME/openspec/worksets/` when set; `%LOCALAPPDATA%\openspec\worksets\` on Windows).
-- Nothing is written into the member folders, and nothing is committed or shared.
-- Deleting that one folder removes every trace.
+- 状态存在一个文件夹里：`~/.local/share/openspec/worksets/`（设置了 `XDG_DATA_HOME` 时为 `$XDG_DATA_HOME/openspec/worksets/`；Windows 上为 `%LOCALAPPDATA%\openspec\worksets\`）。
+- 不向成员文件夹写入任何东西，也不提交、不共享。
+- 删掉那一个文件夹就抹去所有痕迹。
 
 ### openspec workset create
 
-Saves a named working view of folders.
+保存一份有名字的文件夹工作视图。
 
 ```bash
 openspec workset create checkout \
@@ -2125,23 +2135,23 @@ openspec workset create checkout \
   --member web=~/projects/checkout-web
 ```
 
-In an interactive terminal, create prompts for whatever the flags didn't provide: the name, folders one at a time, a tool, then an offer to open the workset now. Outside one, a missing name or member is an error. A name that's already saved is always an error. Remove it first.
+交互式终端里，create 会提示补上参数没给的内容：名称、逐个文件夹、一个工具，然后问是否现在打开。终端之外，缺少名称或成员即报错。名称已保存永远是错误。先删除它。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `name` | The workset name. Kebab-case: lowercase letters, numbers, single hyphens. Required outside an interactive terminal. |
+| `name` | workset 名称。kebab-case：小写字母、数字、单个连字符。交互式终端之外必填。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--member <member>` | Member folder as `<path>` or `<name>=<path>`, repeatable. The first is the primary. The path must be an existing folder, and the label defaults to the folder's own name. |
-| `--tool <id>` | Preferred tool to open this workset with. Built-in ids: `code` (VS Code), `cursor` (Cursor). `claude` and `codex` are temporarily disabled. |
-| `--json` | Print the saved workset as JSON. |
+| `--member <member>` | 成员文件夹，写成 `<path>` 或 `<name>=<path>`，可重复。第一个是主成员。路径必须是已存在的文件夹，标签默认取文件夹自身名。 |
+| `--tool <id>` | 打开该 workset 时首选的工具。内置 id：`code`（VS Code）、`cursor`（Cursor）。`claude` 与 `codex` 暂时禁用。 |
+| `--json` | 以 JSON 打印保存的 workset。 |
 
-**Output**
+**输出**
 
 ```
 Saved workset 'checkout' (2 members) to your machine.
@@ -2150,21 +2160,21 @@ Open it any time with: openspec workset open checkout
 
 ### openspec workset list
 
-Shows saved worksets with their members, sorted by name.
+显示已保存的 workset 及其成员，按名称排序。
 
 ```bash
-openspec workset list   # alias: ls
+openspec workset list   # 别名：ls
 ```
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--json` | Print the worksets as JSON. |
+| `--json` | 以 JSON 打印 workset。 |
 
-**Output**
+**输出**
 
-One block per workset: the name, its tool when it has one, then one `name  path` row per member. With nothing saved, list prints `No worksets saved. Create one with: openspec workset create`.
+每个 workset 一块：名称、它有的工具（若有），然后每个成员一行 `name  path`。什么都没保存时，list 打印 `No worksets saved. Create one with: openspec workset create`。
 
 ```
 checkout
@@ -2174,7 +2184,7 @@ checkout-tool  (opens in VS Code)
   checkout-api  /Users/you/projects/checkout-api
 ```
 
-With `--json`:
+`--json` 时：
 
 ```json
 {
@@ -2199,54 +2209,54 @@ With `--json`:
 
 ### openspec workset open
 
-Opens a saved workset in your tool. Editor tools (`code`, `cursor`) get a generated `.code-workspace` file. A window opens and the command returns. CLI agent tools (`claude`, `codex`) would take over this terminal with every member attached. They are temporarily disabled while that flow is reworked, so worksets open in an IDE for now.
+在你的工具中打开已保存的 workset。编辑器类工具（`code`、`cursor`）会得到一个生成的 `.code-workspace` 文件，窗口打开后命令即返回。CLI agent 类工具（`claude`、`codex`）本会接管这个终端并挂上每个成员。该流程正在重做，它们暂时禁用，所以目前 workset 在 IDE 中打开。
 
 ```bash
-openspec workset open checkout                # saved tool, or a prompt
-openspec workset open checkout --tool cursor  # this tool just this once
+openspec workset open checkout                # 使用保存的工具，或弹提示
+openspec workset open checkout --tool cursor  # 这一次临时用该工具
 ```
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `name` | The workset to open. |
+| `name` | 要打开的 workset。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--tool <id>` | Open with this tool just this once. |
+| `--tool <id>` | 这一次临时用该工具打开。 |
 
-With no `--tool` and no saved tool, open prompts you to pick an installed tool. Outside an interactive terminal it exits 1 instead.
+既无 `--tool` 也无保存的工具时，open 会提示你选一个已安装的工具。在交互式终端之外则改为以退出码 1 结束。
 
-- A member folder that no longer exists is skipped with a warning. When the primary is missing, the next surviving member becomes the primary for this open. When no member folder exists, the open fails.
-- `--json` is rejected: open hands the terminal to the tool and has no JSON mode.
-- When the launch fails, the error ends with the manual route: the workspace file's path and the member list.
+- 已不存在的成员文件夹会被跳过并警告。主成员缺失时，下一个存活的成员成为本次打开的主成员。一个成员文件夹都不存在时，打开失败。
+- `--json` 被拒绝：open 把终端交给工具，没有 JSON 模式。
+- 启动失败时，错误末尾给出手动路径：workspace 文件的路径和成员列表。
 
-**Exit codes**
+**退出码**
 
-- Mirrors the tool: the command exits with the tool's own exit code, and a signal becomes `128+n` (`130` after Ctrl-C).
-- `1`: unknown workset, no member folder available, or no usable tool.
+- 与工具一致：命令以工具自身的退出码结束，信号则变成 `128+n`（Ctrl-C 后为 `130`）。
+- `1`：未知 workset、没有可用成员文件夹，或没有可用工具。
 
 ### openspec workset remove
 
-Deletes a saved workset and its generated `.code-workspace` file. Member folders are never touched.
+删除已保存的 workset 及其生成的 `.code-workspace` 文件。成员文件夹从不被触碰。
 
 ```bash
 openspec workset remove checkout --yes
 ```
 
-In an interactive terminal, remove shows the workset and asks you to confirm. With `--json`, or outside a terminal, it requires `--yes` and exits 1 without it.
+交互式终端里，remove 会展示该 workset 并请你确认。使用 `--json` 或在终端之外时需要 `--yes`，没有则以退出码 1 结束。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--yes` | Confirm removal non-interactively. |
-| `--json` | Print the removal as JSON. |
+| `--yes` | 非交互式确认删除。 |
+| `--json` | 以 JSON 打印删除结果。 |
 
-**Output**
+**输出**
 
 ```
 Removed workset 'checkout'. Member folders were not touched.
@@ -2254,35 +2264,35 @@ Removed workset 'checkout'. Member folders were not touched.
 
 ## openspec version
 
-Reports the running OpenSpec version and how this copy was installed.
+报告正在运行的 OpenSpec 版本，以及这份副本是如何安装的。
 
 ```bash
-openspec version                 # local version and install details
-openspec version --json          # structured local report
-openspec version --check         # also check for an update
-openspec version --check --json  # structured local and update report
+openspec version                 # 本地版本与安装详情
+openspec version --json          # 结构化本地报告
+openspec version --check         # 同时检查更新
+openspec version --check --json  # 结构化本地与更新报告
 ```
 
-Without `--check`, this command is local and makes no network request. It works outside an OpenSpec project. The existing `openspec --version` flag remains the shortest form and prints only the bare version number.
+不带 `--check` 时，该命令是本地操作，不发网络请求。它可在 OpenSpec 项目之外运行。已有的 `openspec --version` 参数仍是最短写法，只打印裸版本号。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--json` | Print one versioned JSON document instead of text. |
-| `--check` | Check for a newer release. npm, project and source installs ask the configured npm registry. The standalone install asks GitHub releases instead (see below). |
+| `--json` | 打印一份带版本的 JSON 文档而非文本。 |
+| `--check` | 检查是否有更新版本。npm、项目与源码安装会请求配置的 npm 源。独立安装改为请求 GitHub releases（见下文）。 |
 
-**Output**
+**输出**
 
-For a global npm install:
+全局 npm 安装时：
 
 ```text
 OpenSpec 1.13.2 (npm, global)
 ```
 
-The install scope is `global`, `project`, `temporary` for an ephemeral runner such as npx, `source` for a checkout, or `standalone` for the [standalone install](../start/installation.md#install). OpenSpec omits details it cannot identify instead of guessing.
+安装范围是 `global`、`project`、`temporary`（如 npx 这类临时运行器）、`source`（检出）或 `standalone`（[独立安装](../start/installation.md#install)）。无法识别的详情 OpenSpec 会省略，而不是猜测。
 
-`--json` keeps unknown details as explicit `null` values:
+`--json` 把未知详情保留为显式 `null`：
 
 ```json
 {
@@ -2296,7 +2306,9 @@ The install scope is `global`, `project`, `temporary` for an ephemeral runner su
 }
 ```
 
-With `--check`, an available update adds the latest version and a command when OpenSpec can identify a safe command for that install:
+
+
+带 `--check` 时，若有可用更新，会加上最新版本号，并在 OpenSpec 能为该安装确定安全命令时附上该命令：
 
 ```text
 OpenSpec 1.13.2 (npm, global)
@@ -2322,115 +2334,115 @@ Update available: 1.14.0
 }
 ```
 
-Update status values:
+更新状态取值：
 
-| Status | Meaning |
+| 状态 | 含义 |
 |---|---|
-| `available` | A safe version newer than the running version can be installed. |
-| `current` | The check completed and found no newer version. |
-| `disabled` | `OPENSPEC_NO_UPDATE_CHECK` is set, or (npm installs only) a registry override was rejected. `latest` is `null`. |
-| `offline` | The registry or GitHub was unavailable, refused the request (for example a rate limit), or returned an unusable response. `latest` is `null`. |
+| `available` | 可以安装一个比当前版本更新的安全版本。 |
+| `current` | 检查完成，未发现更新版本。 |
+| `disabled` | 设置了 `OPENSPEC_NO_UPDATE_CHECK`，或（仅 npm 安装）注册源覆盖被拒绝。`latest` 为 `null`。 |
+| `offline` | 注册源或 GitHub 不可用、拒绝请求（例如限流），或返回不可用的响应。`latest` 为 `null`。 |
 
-For the standalone install, the update command is `openspec install`, and the check matches what that command can get: the newest stable release on GitHub that has its `SHA256SUMS` attached. A release published minutes ago whose files are not attached yet is not offered. npm registry settings do not apply to this check.
+对独立安装，更新命令是 `openspec install`，检查范围与该命令能取到的一致：GitHub 上附带 `SHA256SUMS` 的最新稳定版本。几分钟前刚发布、文件还没挂上的版本不会被推荐。npm 注册源设置对此检查不适用。
 
-Because `--check` is an explicit request, it runs even when telemetry is off (`DO_NOT_TRACK`, `OPENSPEC_TELEMETRY=0`, `telemetry.enabled: false`) and in CI. It is turned off only by `OPENSPEC_NO_UPDATE_CHECK`, or, for npm installs, by a rejected non-HTTPS registry override. The background check in `openspec update` still stays off for all of these. Disabled and offline checks still exit 0 because update availability is advisory. This command never upgrades OpenSpec; `canSelfUpgrade` only reports whether the existing `openspec update` path could safely upgrade this copy.
+因为 `--check` 是显式请求，即使遥测关闭（`DO_NOT_TRACK`、`OPENSPEC_TELEMETRY=0`、`telemetry.enabled: false`）以及在 CI 中也会运行。只有 `OPENSPEC_NO_UPDATE_CHECK` 能关掉它，或对 npm 安装而言，被拒绝的非 HTTPS 注册源覆盖。`openspec update` 里的后台检查对这些情况仍保持关闭。禁用与离线检查仍以退出码 0 结束，因为更新可用性只是建议性的。该命令从不升级 OpenSpec；`canSelfUpgrade` 只报告现有的 `openspec update` 路径能否安全升级这份副本。
 
-**Exit codes**
+**退出码**
 
-- `0`: the local report printed, including disabled or offline update checks.
-- `1`: command syntax was invalid, such as the unsupported `--upgrade` option.
+- `0`：本地报告已打印，包括禁用或离线的更新检查。
+- `1`：命令语法无效，例如不支持的 `--upgrade` 参数。
 
 ## openspec install
 
-Installs the standalone `openspec`. Run it from an npm or Homebrew install to switch, or from the standalone install to upgrade it in place.
+安装独立版 `openspec`。从 npm 或 Homebrew 安装运行时用它切换，从独立安装运行时用它就地升级。
 
 ```bash
-openspec install          # newest release
-openspec install 1.15.0   # a specific release
+openspec install          # 最新版本
+openspec install 1.15.0   # 指定版本
 ```
 
-It runs the [install script](../start/installation.md#install), which picks the newest release whose files are all attached and the file for your machine, and checks it against that release's `SHA256SUMS`:
+它运行[安装脚本](../start/installation.md#install)，该脚本挑出文件已全部挂上的最新版本与适配你机器的文件，并用该版本的 `SHA256SUMS` 校验：
 
-- **From a package manager**: installs to `~/.local/bin` (Windows: `%LOCALAPPDATA%\Programs\openspec`) and prints the command that removes the old copy, such as `npm uninstall -g @fission-ai/openspec`. It never removes that copy itself.
-- **From the standalone install**: replaces the running file where it is, under its own name.
+- **从包管理器安装时**：安装到 `~/.local/bin`（Windows：`%LOCALAPPDATA%\Programs\openspec`），并打印移除旧副本的命令，例如 `npm uninstall -g @fission-ai/openspec`。它从不自行移除那份副本。
+- **从独立安装升级时**：在原位以其自身名称替换正在运行的文件。
 
-Afterwards it says which copy `openspec` now runs, since a package-manager copy earlier on your PATH keeps running until you remove it.
+之后它会说明 `openspec` 现在运行的是哪份副本，因为 PATH 上更靠前的包管理器副本在你移除它之前仍会继续运行。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `version` | Release to install, like `1.15.0`. Optional; defaults to the latest. |
+| `version` | 要安装的版本，如 `1.15.0`。可选，默认最新。 |
 
-`OPENSPEC_INSTALL_DIR` and `OPENSPEC_INSTALL_NAME` choose another folder or file name.
+`OPENSPEC_INSTALL_DIR` 与 `OPENSPEC_INSTALL_NAME` 可改选其他文件夹或文件名。
 
-**Exit codes**
+**退出码**
 
-- `0`: installed.
-- `1`: the version isn't a release version, or the download or install failed. Your current copy is left as it was.
+- `0`：已安装。
+- `1`：该版本不是发布版本，或下载、安装失败。你当前的副本保持原样。
 
 ## openspec feedback
 
-Submits feedback about OpenSpec.
+提交关于 OpenSpec 的反馈。
 
 ```bash
 openspec feedback "Validate output is hard to scan"
 openspec feedback "Archive fails on Windows" --body "Steps: init, propose, archive. Error: EPERM."
 ```
 
-The CLI files your message as a GitHub issue on the `Fission-AI/OpenSpec` repo through your `gh` CLI. The title becomes `Feedback: <message>`. The body uses the bug form's headings: your message under `What happened`, your `--body` text under `Details`, and a `Minimal steps to reproduce` section asking you to add the steps, since the CLI can't fill those in. A footer adds CLI version, platform, and timestamp. The issue gets the `feedback` label. If the repo doesn't define that label, the CLI retries without it and says so.
+CLI 通过你的 `gh` CLI 把你的消息作为 GitHub issue 提交到 `Fission-AI/OpenSpec` 仓库。标题成为 `Feedback: <message>`。正文使用 bug 表单的标题结构：你的消息放在 `What happened` 下，`--body` 文本放在 `Details` 下，另有一个 `Minimal steps to reproduce` 段请你补上复现步骤，因为 CLI 填不了。页脚加上 CLI 版本、平台和时间戳。issue 打上 `feedback` 标签。若仓库没定义该标签，CLI 会不带标签重试并说明。
 
-**Arguments**
+**参数**
 
-| Argument | What it is |
+| 参数 | 说明 |
 |---|---|
-| `message` | One-line summary. Becomes the issue title. Required. |
+| `message` | 一行摘要。成为 issue 标题。必填。 |
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--body <text>` | Longer description added to the issue body. |
+| `--body <text>` | 加到 issue 正文的详细描述。 |
 
-**Output**
+**输出**
 
-On success:
+成功时：
 
 ```
 ✓ Feedback submitted successfully!
 Issue URL: https://github.com/Fission-AI/OpenSpec/issues/1234
 ```
 
-Without `gh` installed, or with `gh` not logged in, nothing is submitted. The CLI prints your formatted feedback between `--- FORMATTED FEEDBACK ---` markers, then a link that opens the bug report form with the title, what happened (your message and `--body` text), CLI version, and environment (platform and Node version) filled in. You complete the rest of the form in the browser. The not-logged-in path adds `To auto-submit in the future: gh auth login`.
+未安装 `gh`，或 `gh` 未登录时，不提交任何东西。CLI 在 `--- FORMATTED FEEDBACK ---` 标记之间打印你格式化后的反馈，然后给出一个链接，打开 bug 报告表单并预填标题、发生了什么（你的消息与 `--body` 文本）、CLI 版本和环境（平台与 Node 版本）。其余表单你在浏览器里完成。未登录路径会加一句 `To auto-submit in the future: gh auth login`。
 
-**Exit codes**
+**退出码**
 
-- `0`: issue created, or the manual-submission fallback ran (no `gh`, or `gh` not logged in).
-- `1`: no message given.
-- `gh`'s own code: `gh` failed after authentication (network, rate limit, issues disabled). The CLI reprints your feedback and the manual-submission URL first.
+- `0`：issue 已创建，或走了手动提交兜底（没有 `gh`，或 `gh` 未登录）。
+- `1`：未给消息。
+- `gh` 自身的退出码：`gh` 在认证后失败（网络、限流、issue 功能被禁用）。CLI 会先重新打印你的反馈和手动提交 URL。
 
 ## openspec completion
 
-Installs or generates shell completions.
+安装或生成 shell 补全。
 
 ```bash
-openspec completion install        # detect your shell, install, wire up config
-openspec completion generate zsh   # print the script to stdout
+openspec completion install        # 检测你的 shell，安装，配置启动文件
+openspec completion generate zsh   # 把脚本打印到 stdout
 ```
 
-Supported shells: `zsh`, `bash`, `fish`, `powershell`. Every subcommand takes an optional shell argument. Omit it and the CLI detects your shell from the environment.
+支持的 shell：`zsh`、`bash`、`fish`、`powershell`。每个子命令都接受一个可选的 shell 参数。省略时 CLI 从环境检测你的 shell。
 
-| Subcommand | What it does |
+| 子命令 | 作用 |
 |---|---|
-| `generate [shell]` | Print the completion script to stdout. |
-| `install [shell]` | Write the script and configure your shell startup file. |
-| `uninstall [shell]` | Remove the script and the config block. |
+| `generate [shell]` | 把补全脚本打印到 stdout。 |
+| `install [shell]` | 写入脚本并配置你的 shell 启动文件。 |
+| `uninstall [shell]` | 移除脚本与配置块。 |
 
-Installed with Nix, completions are already in place: the flake package ships the Bash, Fish, and Zsh scripts at the standard locations, so `install` is not needed ([Installation](../start/installation.md#nix)).
+用 Nix 安装时补全已就绪：flake 包在标准位置带上了 Bash、Fish 和 Zsh 脚本，因此不需要 `install`（见[安装](../start/installation.md#nix)）。
 
 ### openspec completion generate
 
-Prints the script and writes nothing.
+打印脚本，不写任何文件。
 
 ```
 #compdef openspec
@@ -2446,26 +2458,26 @@ _openspec() {
 
 ### openspec completion install
 
-Writes the script and edits your shell config. Config edits sit between `# OPENSPEC:START` and `# OPENSPEC:END` markers. An existing script is backed up first (`.backup-<timestamp>` copy).
+写入脚本并编辑你的 shell 配置。配置编辑位于 `# OPENSPEC:START` 与 `# OPENSPEC:END` 标记之间。已有脚本会先备份（`.backup-<timestamp>` 副本）。
 
-| Shell | Script location | Config edited |
+| Shell | 脚本位置 | 编辑的配置 |
 |---|---|---|
-| zsh | `~/.zsh/completions/_openspec` | `$ZDOTDIR/.zshrc` when `ZDOTDIR` is an absolute path, otherwise `~/.zshrc` |
+| zsh | `~/.zsh/completions/_openspec` | `ZDOTDIR` 是绝对路径时为 `$ZDOTDIR/.zshrc`，否则 `~/.zshrc` |
 | bash | `~/.local/share/bash-completion/completions/openspec` | `~/.bashrc` |
-| fish | `~/.config/fish/completions/openspec.fish` | None: fish auto-loads it. |
-| powershell | `OpenSpecCompletion.ps1` beside your profile | `$PROFILE` |
+| fish | `~/.config/fish/completions/openspec.fish` | 无：fish 会自动加载。 |
+| powershell | 你的 profile 旁的 `OpenSpecCompletion.ps1` | `$PROFILE` |
 
-With Oh My Zsh installed, the script lands in `$ZSH_CUSTOM/completions/_openspec` instead (default `~/.oh-my-zsh/custom/completions/_openspec`).
+装了 Oh My Zsh 时，脚本改放到 `$ZSH_CUSTOM/completions/_openspec`（默认 `~/.oh-my-zsh/custom/completions/_openspec`）。
 
-A relative or `~`-prefixed `ZDOTDIR` is ignored, and `~/.zshrc` is edited instead. Running install again when the script is already current still adds the block to the `.zshrc` zsh reads.
+相对路径或以 `~` 开头的 `ZDOTDIR` 会被忽略，改为编辑 `~/.zshrc`。脚本已是最新时再次运行 install，仍会把配置块加到 zsh 实际读取的那个 `.zshrc`。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `--verbose` | Also print the installed path, any backup path, and which config file was edited. |
+| `--verbose` | 同时打印安装路径、备份路径，以及编辑了哪个配置文件。 |
 
-**Output**
+**输出**
 
 ```
 ✓ Completion script installed and .zshrc configured successfully
@@ -2475,30 +2487,30 @@ Restart your shell or run: exec zsh
 
 ### openspec completion uninstall
 
-Removes the script and the marked config block. It asks before touching your config (default: No).
+移除脚本和带标记的配置块。它在改动你的配置前会询问（默认：否）。
 
-For zsh, it cleans the `.zshrc` that install edits, and also `~/.zshrc` when an older install left a block there under `ZDOTDIR`. If a block can't be removed, uninstall names the file and exits 1.
+对 zsh，它会清理 install 编辑的那个 `.zshrc`；若旧版本在 `ZDOTDIR` 下往 `~/.zshrc` 留过块，也会一并清理。某个块无法移除时，uninstall 会点名该文件并以退出码 1 结束。
 
-**Options**
+**选项**
 
-| Flag | Effect |
+| 参数 | 作用 |
 |---|---|
-| `-y, --yes` | Skip confirmation prompts. |
+| `-y, --yes` | 跳过确认提示。 |
 
-**Output**
+**输出**
 
 ```
 ✓ Completion script removed from /Users/you/.zsh/completions/_openspec. Removed OpenSpec configuration from ~/.zshrc
 ```
 
-**Exit codes**
+**退出码**
 
-- `0`: script generated, installed, or removed. A cancelled uninstall also exits 0.
-- `1`: shell not supported or not detected, or an install or uninstall step failed.
+- `0`：脚本已生成、安装或移除。取消的卸载也以 0 结束。
+- `1`：shell 不受支持或未检测到，或安装、卸载某步失败。
 
 ## openspec change
 
-Deprecated noun form of `show`, `list`, and `validate`. Every run warns and points to the verb-first commands, then runs anyway:
+`show`、`list`、`validate` 的已弃用名词形式。每次运行都会警告并指向动词前置命令，然后照旧执行：
 
 ```
 Warning: The "openspec change ..." commands are deprecated. Prefer verb-first commands (e.g., "openspec list", "openspec validate --changes").
@@ -2506,27 +2518,27 @@ Warning: "openspec change list" is deprecated. Use "openspec list".
 add-rate-limit
 ```
 
-| Deprecated | Use instead |
+| 已弃用 | 改用 |
 |---|---|
 | `openspec change show <name>` | `openspec show <name>` |
 | `openspec change list` | `openspec list` |
-| `openspec change validate <name>` | `openspec validate <name>` (all changes: `openspec validate --changes`) |
+| `openspec change validate <name>` | `openspec validate <name>`（所有 change：`openspec validate --changes`） |
 
-The verb-first sections document the flags.
+各参数见动词前置章节。
 
 ## openspec spec
 
-Deprecated noun form of `show`, `list`, and `validate`. Every run warns and points to the verb-first commands, then runs anyway:
+`show`、`list`、`validate` 的已弃用名词形式。每次运行都会警告并指向动词前置命令，然后照旧执行：
 
 ```
 Warning: The "openspec spec ..." commands are deprecated. Prefer verb-first commands (e.g., "openspec show", "openspec validate --specs").
 api
 ```
 
-| Deprecated | Use instead |
+| 已弃用 | 改用 |
 |---|---|
 | `openspec spec show <id>` | `openspec show <id>` |
 | `openspec spec list` | `openspec list --specs` |
-| `openspec spec validate <id>` | `openspec validate <id>` (all specs: `openspec validate --specs`) |
+| `openspec spec validate <id>` | `openspec validate <id>`（所有 spec：`openspec validate --specs`） |
 
-The verb-first sections document the flags.
+各参数见动词前置章节。

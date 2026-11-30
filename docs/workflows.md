@@ -1,107 +1,105 @@
-# Workflows
+# 工作流
 
-This guide covers common workflow patterns for OpenSpec and when to use each one. For basic setup, see [Getting Started](getting-started.md). For command reference, see [Commands](commands.md).
+本指南覆盖 OpenSpec 的常见工作流模式，以及何时用哪一种。基础设置见[快速开始](getting-started.md)。命令参考见[命令](commands.md)。
 
-## Philosophy: Actions, Not Phases
+## 理念：动作，而非阶段
 
-Traditional workflows force you through phases: planning, then implementation, then done. But real work doesn't fit neatly into boxes.
+传统工作流把你逼过几个阶段：规划、然后实施、然后完成。但真实工作不会整齐地装进盒子。
 
-OPSX takes a different approach:
+OPSX 换了一种做法：
 
 ```text
-Traditional (phase-locked):
+传统（阶段锁定）：
 
-  PLANNING ────────► IMPLEMENTING ────────► DONE
+  规划 ────────► 实施 ────────► 完成
       │                    │
-      │   "Can't go back"  │
+      │   「回不去了」      │
       └────────────────────┘
 
-OPSX (fluid actions):
+OPSX（流动的动作）：
 
   proposal ──► specs ──► design ──► tasks ──► implement
 ```
 
-**Key principles:**
+**关键原则：**
 
-- **Actions, not phases** - Commands are things you can do, not stages you're stuck in
-- **Dependencies are enablers** - They show what's possible, not what's required next
+- **动作，而非阶段** —— 命令是你能做的事，不是你被困住的阶段
+- **依赖是助推器** —— 它们展示什么是可能的，而不是下一步什么是必需的
 
-> **Customization:** OPSX workflows are driven by schemas that define artifact sequences. See [Customization](customization.md) for details on creating custom schemas.
+> **定制：** OPSX 工作流由定义产物序列的 schema 驱动。创建自定义 schema 的细节见[定制](customization.md)。
 
-## Workflow at a Glance
+## 工作流一览
 
-The default workflow stays fluid: exploration and verification are optional, and
-you can update planning artifacts whenever implementation reveals something new.
+默认工作流保持流动：探索与校验是可选的，实施中若发现新东西，你随时可以更新规划产物。
 
 ```mermaid
 flowchart TD
-    Idea["Idea or problem"] --> Explore["/opsx:explore<br/>(optional)"]
+    Idea["想法或问题"] --> Explore["/opsx:explore<br/>（可选）"]
     Idea --> Propose["/opsx:propose"]
     Explore --> Propose
-    Propose --> Review{"Planning artifacts<br/>ready?"}
-    Review -->|"Refine"| Update["/opsx:update"]
+    Propose --> Review{"规划产物<br/>就绪？"}
+    Review -->|"精修"| Update["/opsx:update"]
     Update --> Review
-    Review -->|"Implement"| Apply["/opsx:apply"]
-    Apply -->|"Plan changed"| Update
+    Review -->|"实施"| Apply["/opsx:apply"]
+    Apply -->|"计划有变"| Update
     Apply --> Archive["/opsx:archive"]
-    Apply --> Verify["/opsx:verify<br/>(optional, custom selection)"]
-    Apply --> Sync["/opsx:sync<br/>(optional before archive)"]
-    Verify --> Verified{"Ready to archive?"}
-    Verified -->|"Fix implementation"| Apply
-    Verified -->|"Revise plan"| Update
-    Verified -->|"Ready"| Sync
-    Verified -->|"Ready"| Archive
+    Apply --> Verify["/opsx:verify<br/>（可选，自定义选择）"]
+    Apply --> Sync["/opsx:sync<br/>（归档前可选）"]
+    Verify --> Verified{"可以归档？"}
+    Verified -->|"修实现"| Apply
+    Verified -->|"改计划"| Update
+    Verified -->|"可以"| Sync
+    Verified -->|"可以"| Archive
     Sync --> Archive
 ```
 
-The AI assistant drives the workflow, while the CLI provides deterministic
-scaffolding, status, and artifact instructions:
+AI 助手驱动工作流，CLI 则提供确定性的脚手架、状态与产物指令：
 
 ```mermaid
 sequenceDiagram
-    actor Human
-    participant Assistant as AI assistant
+    actor Human as 人
+    participant Assistant as AI 助手
     participant CLI as OpenSpec CLI
-    participant Files as Planning and implementation files
+    participant Files as 规划与实现文件
 
     Human->>Assistant: /opsx:propose "change"
     Assistant->>CLI: openspec new change
-    CLI->>Files: Scaffold change metadata
-    Assistant->>CLI: Request status and artifact instructions
-    CLI-->>Assistant: Build order, paths, and templates
-    Assistant->>Files: Write schema-defined planning artifacts
-    Assistant-->>Human: Present artifacts for review
+    CLI->>Files: 搭出 change 元数据
+    Assistant->>CLI: 请求状态与产物指令
+    CLI-->>Assistant: 构建顺序、路径与模板
+    Assistant->>Files: 写出 schema 定义的规划产物
+    Assistant-->>Human: 展示产物供评审
 
     Human->>Assistant: /opsx:apply
-    Assistant->>CLI: Request apply instructions
-    CLI-->>Assistant: Context files and task state
-    Assistant->>Files: Implement tasks and update checkboxes
-    Assistant-->>Human: Report implementation status
+    Assistant->>CLI: 请求 apply 指令
+    CLI-->>Assistant: 上下文文件与任务状态
+    Assistant->>Files: 实施任务并更新复选框
+    Assistant-->>Human: 报告实施状态
 
     Human->>Assistant: /opsx:archive
-    Assistant->>CLI: Request archive inputs and artifact status
-    CLI-->>Assistant: Planning paths and artifact completion
-    Assistant->>Files: Read task state and compare delta specs
-    opt Delta specs exist
-        Assistant-->>Human: Offer to sync before archiving
-        alt Sync accepted
-            Human->>Assistant: Confirm sync
-            Assistant->>Files: Merge delta specs into main specs
-        else Sync skipped
-            Human->>Assistant: Archive without syncing
+    Assistant->>CLI: 请求归档输入与产物状态
+    CLI-->>Assistant: 规划路径与产物完成情况
+    Assistant->>Files: 读任务状态并比对增量 specs
+    opt 存在增量 specs
+        Assistant-->>Human: 提议归档前先同步
+        alt 接受同步
+            Human->>Assistant: 确认同步
+            Assistant->>Files: 把增量 specs 并入主 specs
+        else 跳过同步
+            Human->>Assistant: 不同步直接归档
         end
     end
-    Assistant->>Files: Move the change into the archive
-    Assistant-->>Human: Report archive location and sync result
+    Assistant->>Files: 把 change 移入归档
+    Assistant-->>Human: 报告归档位置与同步结果
 
-    Note over Human,CLI: CLI alternative: openspec archive change-name --yes skips confirmation prompts. It still validates, then applies any delta specs and archives
+    Note over Human,CLI: CLI 备选：openspec archive change-name --yes 跳过确认提示。它仍会校验，然后应用任何增量 specs 并归档
 ```
 
-## Two Modes
+## 两种模式
 
-### Default Quick Path (`core` profile)
+### 默认快路径（`core` profile）
 
-New installs default to `core`, which provides:
+新安装默认 `core`，它提供：
 - `/opsx:explore`
 - `/opsx:propose`
 - `/opsx:apply`
@@ -109,444 +107,443 @@ New installs default to `core`, which provides:
 - `/opsx:sync`
 - `/opsx:archive`
 
-Typical flow:
+典型流程：
 
 ```text
 /opsx:explore ──► /opsx:propose ──► /opsx:apply ──► /opsx:sync ──► /opsx:archive
-  (optional)
+  （可选）
 ```
 
-#### Start by exploring (the habit worth forming)
+#### 从探索开始（值得养成的习惯）
 
-`/opsx:explore` is part of the default profile, not an advanced add-on. It's the move to make whenever you have a problem but not yet a plan, which, with an AI assistant, is most of the time.
+`/opsx:explore` 是默认 profile 的一部分，不是进阶附加项。有题目但还没计划时，就该走这一步 —— 而与 AI 助手共事时，多数时候都是这种状态。
 
 ```text
-You: /opsx:explore
+你: /opsx:explore
 
-AI:  What would you like to explore?
+AI: 你想探索什么？
 
-You: Our search results feel stale. I'm not sure if it's caching,
-     indexing, or the query itself.
+你: 我们的搜索结果感觉陈旧。我不确定是缓存、
+    索引，还是查询本身。
 
-AI:  Let me look... [reads the search service and cache layer]
-     It's the index: it only rebuilds nightly, so edits don't show
-     up until the next day. Two options: rebuild on write (simple,
-     more load) or a short-TTL cache invalidation (more moving parts,
-     less load). Given your write volume is low, rebuild-on-write is
-     the cleaner fix. Want to scope it?
+AI: 让我看看……[读取搜索服务和缓存层]
+    是索引：它只在每晚重建，所以编辑要等到
+    第二天才出现。两个选项：写入即重建（简单，
+    负载更高）或短 TTL 缓存失效（部件更多，
+    负载更小）。鉴于你的写入量很低，写入即重建
+    是更干净的修法。要我来定范围吗？
 
-You: Yes.
+你: 好。
 
-You: /opsx:propose rebuild-search-index-on-write
+你: /opsx:propose rebuild-search-index-on-write
 ```
 
-Explore never writes code, and writes nothing else unless you ask, or say yes when it offers. It's a free, no-stakes conversation that turns a vague worry into a precise change, so the proposal that follows is sharp. Already know exactly what you want? Skip it and go straight to `/opsx:propose`. Full guide: [Explore First](explore.md).
+探索从不写代码，也不写其他东西，除非你要求，或它提议时你答应。它是一场免费、零风险的对话，把模糊的担忧变成精确的 change，于是随后的 proposal 很锐利。已经清楚知道自己要什么？跳过它直接 `/opsx:propose`。完整指南：[先探索](explore.md)。
 
-### Expanded/Full Workflow (custom selection)
+### Expanded/完整工作流（自定义选择）
 
-If you want explicit scaffold-and-build commands (`/opsx:new`, `/opsx:continue`, `/opsx:ff`, `/opsx:verify`, `/opsx:bulk-archive`, `/opsx:onboard`), enable them with:
+若你想要显式的「搭骨架再实施」命令（`/opsx:new`、`/opsx:continue`、`/opsx:ff`、`/opsx:verify`、`/opsx:bulk-archive`、`/opsx:onboard`），这样启用：
 
 ```bash
 openspec config profile
 openspec update
 ```
 
-## Workflow Patterns (Expanded Mode)
+## 工作流模式（expanded 模式）
 
-### Quick Feature
+### 快速特性
 
-When you know what you want to build and just need to execute:
+当你知道要建什么、只需要执行：
 
 ```text
 /opsx:new ──► /opsx:ff ──► /opsx:apply ──► /opsx:verify ──► /opsx:archive
 ```
 
-**Example conversation:**
+**示例对话：**
 
 ```text
-You: /opsx:new add-logout-button
+你: /opsx:new add-logout-button
 
-AI:  Created openspec/changes/add-logout-button/
-     Ready to create: proposal
+AI: 已创建 openspec/changes/add-logout-button/
+    可以创建：proposal
 
-You: /opsx:ff
+你: /opsx:ff
 
-AI:  Creating all planning artifacts...
-     ✓ proposal.md
-     ✓ specs/
-     ✓ design.md
-     ✓ tasks.md
-     Ready for implementation!
+AI: 正在创建全部规划产物……
+    ✓ proposal.md
+    ✓ specs/
+    ✓ design.md
+    ✓ tasks.md
+    可以实施了！
 
-You: /opsx:apply
+你: /opsx:apply
 
-AI:  Working through tasks...
-     ✓ Added logout button to header
-     ✓ Implemented session clearing
-     ✓ Added confirmation dialog
-     All tasks complete!
+AI: 正在逐项推进任务……
+    ✓ 已在页头加入登出按钮
+    ✓ 已实现会话清理
+    ✓ 已加入确认对话框
+    全部任务完成！
 
-You: /opsx:archive
+你: /opsx:archive
 
-AI:  ✓ Merged specs
-     ✓ Archived change
+AI: ✓ 已合并 specs
+    ✓ 已归档 change
 ```
 
-**Best for:** Small to medium features, bug fixes, straightforward changes.
+**最适合：** 中小型特性、bug 修复、直截了当的 change。
 
-### Exploratory
+### 探索式
 
-When requirements are unclear or you need to investigate first:
+当需求不清，或你需要先调查：
 
 ```text
 /opsx:explore ──► /opsx:new ──► /opsx:continue ──► ... ──► /opsx:apply
 ```
 
-**Example conversation:**
+**示例对话：**
 
 ```text
-You: /opsx:explore
+你: /opsx:explore
 
-AI:  What would you like to explore?
+AI: 你想探索什么？
 
-You: I want to improve page load performance but I'm not sure
-     where the bottlenecks are.
+你: 我想改善页面加载性能，但不确定
+    瓶颈在哪。
 
-AI:  Let me help investigate...
-     [Analyzes bundle sizes, identifies slow queries, reviews
-     component render patterns]
+AI: 让我帮你调查……
+    [分析打包体积、找出慢查询、审视
+    组件渲染模式]
 
-     I found three main bottlenecks:
-     1. Large unoptimized images
-     2. Synchronous data fetching in ProductList
-     3. Re-renders from context changes
+    我找到三个主要瓶颈：
+    1. 未优化的大图
+    2. ProductList 里的同步数据获取
+    3. context 变化引起的重渲染
 
-     Which would you like to address first?
+    你想先处理哪个？
 
-You: Let's tackle the data fetching issue.
+你: 先攻数据获取。
 
-You: /opsx:new optimize-product-list-fetching
+你: /opsx:new optimize-product-list-fetching
 
-AI:  Created change. Ready to create: proposal
+AI: 已创建 change。可以创建：proposal
 
-You: /opsx:continue
+你: /opsx:continue
 
-AI:  Creating proposal based on our exploration...
-     [Writes proposal incorporating investigation insights]
+AI: 正在基于我们的探索创建 proposal……
+    [写出融入调查洞察的 proposal]
 
-     Ready to create: specs, design
-     Which would you like next?
+    可以创建：specs、design
+    下一个要哪个？
 
-You: /opsx:continue
+你: /opsx:continue
 
-AI:  Creating specs...
+AI: 正在创建 specs……
 ```
 
-**Best for:** Performance optimization, debugging, architectural decisions, unclear requirements.
+**最适合：** 性能优化、调试、架构决策、需求不清。
 
-### Parallel Changes
+### 并行 change
 
-Work on multiple changes at once:
+同时做多个 change：
 
 ```text
-Change A: /opsx:new ──► /opsx:ff ──► /opsx:apply (in progress)
+Change A: /opsx:new ──► /opsx:ff ──► /opsx:apply（进行中）
                                          │
-                                    context switch
+                                    切换上下文
                                          │
 Change B: /opsx:new ──► /opsx:ff ──────► /opsx:apply
 ```
 
-**Example conversation:**
+**示例对话：**
 
 ```text
-You: I'm working on add-dark-mode but got pulled into a bug fix
+你: 我在做 add-dark-mode，但被拉去修一个 bug
 
-You: /opsx:new fix-login-redirect
+你: /opsx:new fix-login-redirect
 
-AI:  Created openspec/changes/fix-login-redirect/
+AI: 已创建 openspec/changes/fix-login-redirect/
 
-You: /opsx:ff
+你: /opsx:ff
 
-AI:  ✓ Created planning artifacts
+AI: ✓ 已创建规划产物
 
-You: /opsx:apply
+你: /opsx:apply
 
-AI:  Working on fix-login-redirect...
-     [Implements the fix]
-     All tasks complete!
+AI: 正在处理 fix-login-redirect……
+    [实施修复]
+    全部任务完成！
 
-You: /opsx:archive
+你: /opsx:archive
 
-AI:  ✓ Archived fix-login-redirect
+AI: ✓ 已归档 fix-login-redirect
 
-You: Let's get back to dark mode
+你: 回到深色模式
 
-You: /opsx:apply add-dark-mode
+你: /opsx:apply add-dark-mode
 
-AI:  Resuming add-dark-mode...
-     Picking up at task 2.3: Update Header...
+AI: 恢复 add-dark-mode……
+    从任务 2.3 接着做：更新 Header……
 ```
 
-**Best for:** Parallel work streams, urgent interrupts, team collaboration.
+**最适合：** 并行工作流、紧急插队、团队协作。
 
-When you have multiple completed changes, use `/opsx:bulk-archive`:
+当你有多份已完成的 change 时，用 `/opsx:bulk-archive`：
 
 ```text
-You: /opsx:bulk-archive
+你: /opsx:bulk-archive
 
-AI:  Found 3 completed changes:
-     - add-dark-mode (all tasks done)
-     - fix-login-redirect (all tasks done)
-     - update-footer (all tasks done)
+AI: 找到 3 个已完成的 change：
+    - add-dark-mode（全部任务完成）
+    - fix-login-redirect（全部任务完成）
+    - update-footer（全部任务完成）
 
-     Checking for spec conflicts...
-     ⚠ add-dark-mode and update-footer both touch specs/ui/
+    正在检查 spec 冲突……
+    ⚠ add-dark-mode 与 update-footer 都碰 specs/ui/
 
-     Inspecting codebase to resolve...
-     Both changes are implemented. Will apply in chronological order.
+    正在检视代码库以解决……
+    两个 change 都已实施。将按时间顺序应用。
 
-     Archive all 3 changes?
+    归档全部 3 个 change？
 
-You: Yes
+你: 是
 
-AI:  ✓ Archived add-dark-mode
-     ✓ Archived fix-login-redirect
-     ✓ Archived update-footer
-     Specs merged in order: add-dark-mode → update-footer
+AI: ✓ 已归档 add-dark-mode
+    ✓ 已归档 fix-login-redirect
+    ✓ 已归档 update-footer
+    specs 按顺序合并：add-dark-mode → update-footer
 ```
 
-Bulk archive detects when multiple changes touch the same specs and resolves conflicts by checking what's actually implemented.
+批量归档能察觉多个 change 碰同一批 specs，并通过核对实际实现了什么来解决冲突。
 
-### Completing a Change
+### 完成一个 change
 
-The recommended completion flow:
+推荐的完成流程：
 
 ```text
 /opsx:apply ──► /opsx:verify ──► /opsx:archive
                     │                 │
-              validates          prompts to sync
-              implementation     if needed
+              校验实现          需要时提示同步
 ```
 
-#### Verify: Check Your Work
+#### Verify：检查你的工作
 
-`/opsx:verify` validates implementation against your artifacts across three dimensions:
+`/opsx:verify` 跨三个维度校验实现是否与产物相符：
 
 ```text
-You: /opsx:verify
+你: /opsx:verify
 
-AI:  Verifying add-auth...
+AI: 正在校验 add-auth……
 
-     COMPLETENESS
-     ✓ All 12 tasks in tasks.md are checked
-     ✓ All requirements in specs have corresponding code
-     ⚠ Scenario "Session timeout after inactivity" not tested
+    完整性
+    ✓ tasks.md 里全部 12 个任务都已勾选
+    ✓ specs 里的全部需求都有对应代码
+    ⚠ 场景「Session timeout after inactivity」未被测试
 
-     CORRECTNESS
-     ✓ Implementation matches spec intent
-     ✓ Edge cases from scenarios are handled
-     ✓ Error states match spec definitions
+    正确性
+    ✓ 实现符合 spec 意图
+    ✓ 场景中的边界情形已处理
+    ✓ 错误状态符合 spec 定义
 
-     COHERENCE
-     ✓ Design decisions reflected in code structure
-     ✓ Naming conventions consistent with design.md
-     ⚠ Design mentions "event-driven" but implementation uses polling
+    一致
+    ✓ 设计决策体现在代码结构中
+    ✓ 命名约定与 design.md 一致
+    ⚠ design 提到「事件驱动」但实现用的是轮询
 
-     SUMMARY
-     ─────────────────────────────
-     Critical issues: 0
-     Warnings: 2
-     Ready to archive: Yes (with warnings)
+    摘要
+    ─────────────────────────────
+    严重问题：0
+    警告：2
+    可以归档：是（带警告）
 
-     Recommendations:
-     1. Add test for session timeout scenario
-     2. Consider refactoring to event-driven as designed, or update design.md
+    建议：
+    1. 为会话超时场景补测试
+    2. 考虑按设计重构为事件驱动，或更新 design.md
 ```
 
-**What verify checks:**
+**verify 检查什么：**
 
-| Dimension | What it validates |
+| 维度 | 校验什么 |
 |-----------|------------------|
-| Completeness | All tasks done, all requirements implemented, scenarios covered |
-| Correctness | Implementation matches spec intent, edge cases handled |
-| Coherence | Design decisions reflected in code, patterns consistent |
+| 完整性 | 全部任务完成、全部需求实现、场景被覆盖 |
+| 正确性 | 实现符合 spec 意图，边界情形已处理 |
+| 一致 | 设计决策体现在代码中，模式一致 |
 
-Verify won't block archive, but it surfaces issues you might want to address first.
+verify 不阻塞归档，但它暴露你可能想先处理的问题。
 
-#### Archive: Finalize the Change
+#### Archive：收尾该 change
 
-`/opsx:archive` completes the change and moves it to the archive:
+`/opsx:archive` 完成该 change 并把它移入归档：
 
 ```text
-You: /opsx:archive
+你: /opsx:archive
 
-AI:  Archiving add-auth...
+AI: 正在归档 add-auth……
 
-     Artifact status:
-     ✓ proposal.md exists
-     ✓ specs/ exists
-     ✓ design.md exists
-     ✓ tasks.md exists (12/12 tasks complete)
+    产物状态：
+    ✓ proposal.md 存在
+    ✓ specs/ 存在
+    ✓ design.md 存在
+    ✓ tasks.md 存在（12/12 任务完成）
 
-     Delta specs: Not yet synced to main
-     → Would you like to sync now?
+    增量 specs：尚未同步到主 specs
+    → 要现在同步吗？
 
-You: Yes
+你: 是
 
-AI:  ✓ Synced specs to openspec/specs/auth/spec.md
-     ✓ Moved to openspec/changes/archive/2025-01-24-add-auth/
+AI: ✓ 已把 specs 同步到 openspec/specs/auth/spec.md
+    ✓ 已移到 openspec/changes/archive/2025-01-24-add-auth/
 
-     Change archived successfully.
+    change 归档成功。
 ```
 
-Archive will prompt if specs aren't synced. It won't block on incomplete tasks, but it will warn you.
+specs 未同步时 archive 会提示。它不会因任务未完成而阻塞，但会警告你。
 
-## When to Use What
+## 何时用哪个
 
-### `/opsx:ff` vs `/opsx:continue`
+### `/opsx:ff` 与 `/opsx:continue`
 
-| Situation | Use |
+| 情形 | 用 |
 |-----------|-----|
-| Clear requirements, ready to build | `/opsx:ff` |
-| Exploring, want to review each step | `/opsx:continue` |
-| Want to iterate on proposal before specs | `/opsx:continue` |
-| Time pressure, need to move fast | `/opsx:ff` |
-| Complex change, want control | `/opsx:continue` |
+| 需求清晰，可以动手 | `/opsx:ff` |
+| 在探索，想逐步评审 | `/opsx:continue` |
+| 想在 specs 之前先迭代 proposal | `/opsx:continue` |
+| 时间紧，要快 | `/opsx:ff` |
+| 复杂 change，想控制 | `/opsx:continue` |
 
-**Rule of thumb:** If you can describe the full scope upfront, use `/opsx:ff`. If you're figuring it out as you go, use `/opsx:continue`.
+**经验法则：** 能预先说清完整范围就用 `/opsx:ff`。边做边摸清就用 `/opsx:continue`。
 
-### When to Update vs Start Fresh
+### 何时更新 vs 重新开始
 
-A common question: when is updating an existing change okay, and when should you start a new one?
+常见问题：什么时候更新既有 change 可以，什么时候该开新的？
 
-**Update the existing change when:**
+**更新既有 change 当：**
 
-- Same intent, refined execution
-- Scope narrows (MVP first, rest later)
-- Learning-driven corrections (codebase isn't what you expected)
-- Design tweaks based on implementation discoveries
+- 同一意图，执行精修
+- 范围收窄（先 MVP，其余以后）
+- 学习驱动的修正（代码库不是你想的那样）
+- 基于实施发现的调整设计
 
-**Start a new change when:**
+**开新 change 当：**
 
-- Intent fundamentally changed
-- Scope exploded to different work entirely
-- Original change can be marked "done" standalone
-- Patches would confuse more than clarify
+- 意图根本改变
+- 范围炸成了完全另一件工作
+- 原 change 可以独立标记为「完成」
+- 打补丁会比说清更让人困惑
 
 ```text
                      ┌─────────────────────────────────────┐
-                     │     Is this the same work?          │
+                     │     这是同一件工作吗？              │
                      └──────────────┬──────────────────────┘
                                     │
                  ┌──────────────────┼──────────────────┐
                  │                  │                  │
                  ▼                  ▼                  ▼
-          Same intent?      >50% overlap?      Can original
-          Same problem?     Same scope?        be "done" without
-                 │                  │          these changes?
+          同一意图？      重叠 >50%？      原 change 能否
+          同一问题？      同一范围？      不含这些改动
+                 │                  │          就算「完成」？
                  │                  │                  │
        ┌────────┴────────┐  ┌──────┴──────┐   ┌───────┴───────┐
        │                 │  │             │   │               │
-      YES               NO YES           NO  NO              YES
+      是               否 是           否  否              是
        │                 │  │             │   │               │
        ▼                 ▼  ▼             ▼   ▼               ▼
-    UPDATE            NEW  UPDATE       NEW  UPDATE          NEW
+    更新              新建 更新         新建 更新            新建
 ```
 
-**Example: "Add dark mode"**
+**例子：「加深色模式」**
 
-- "Need to also support custom themes" → New change (scope exploded)
-- "System preference detection is harder than expected" → Update (same intent)
-- "Let's ship toggle first, add preferences later" → Update then archive, then new change
+- 「还得支持自定义主题」→ 新 change（范围炸了）
+- 「系统偏好检测比预想的难」→ 更新（同一意图）
+- 「先上线开关，偏好以后加」→ 更新然后归档，再开新 change
 
-## Best Practices
+## 最佳实践
 
-### Keep Changes Focused
+### 让 change 保持聚焦
 
-One logical unit of work per change. If you're doing "add feature X and also refactor Y", consider two separate changes.
+一个 change 一个逻辑工作单元。若你在做「加特性 X 顺带重构 Y」，考虑拆成两个 change。
 
-**Why it matters:**
-- Easier to review and understand
-- Cleaner archive history
-- Can ship independently
-- Simpler rollback if needed
+**为什么重要：**
+- 更容易评审与理解
+- 归档历史更干净
+- 可以独立上线
+- 需要时回滚更简单
 
-### Use `/opsx:explore` for Unclear Requirements
+### 需求不清时用 `/opsx:explore`
 
-Before committing to a change, explore the problem space:
+在承诺一个 change 之前，探索问题空间：
 
 ```text
-You: /opsx:explore
+你: /opsx:explore
 
-AI:  What would you like to explore?
+AI: 你想探索什么？
 
-You: How should we handle rate limiting for our API?
+你: 我们的 API 该怎么处理限流？
 
-AI:  Let me investigate your current setup and options...
-     [Researches codebase, considers patterns]
+AI: 让我研究你当前的设置与选项……
+    [调研代码库、考虑各种模式]
 
-     I see three approaches we could take:
-     1. Middleware-based (simple, per-endpoint)
-     2. Redis-backed (scalable, shared state)
-     3. Token bucket per user (fair, complex)
+    我看到三条可行路子：
+    1. 中间件式（简单，按端点）
+    2. Redis 支撑（可扩展，共享状态）
+    3. 每用户令牌桶（公平，复杂）
 
-     Your current stack suggests #1 or #2. What's your scale?
+    你现在的技术栈指向 #1 或 #2。你的规模多大？
 ```
 
-Exploration clarifies thinking before any code gets written.
+探索在任何代码写出之前就理清思路。
 
-### Verify Before Archiving
+### 归档前先校验
 
-Use `/opsx:verify` to check implementation matches artifacts:
+用 `/opsx:verify` 检查实现与产物相符：
 
 ```text
-You: /opsx:verify
+你: /opsx:verify
 
-AI:  Verifying add-dark-mode...
+AI: 正在校验 add-dark-mode……
 
-     ✓ All tasks in tasks.md are checked
-     ✓ Requirements in specs have corresponding code
-     ✓ Design decisions are reflected in implementation
+    ✓ tasks.md 里全部任务都已勾选
+    ✓ specs 里的需求都有对应代码
+    ✓ 设计决策体现在实现中
 
-     Ready to archive!
+    可以归档！
 ```
 
-Catches mismatches before you close out the change.
+在收尾该 change 之前抓住不一致。
 
-### Name Changes Clearly
+### 把 change 命名清楚
 
-Good names make `openspec list` useful:
+好名字让 `openspec list` 有用：
 
 ```text
-Good:                          Avoid:
+好：                           避免：
 add-dark-mode                  feature-1
 fix-login-redirect             update
 optimize-product-query         changes
 implement-2fa                  wip
 ```
 
-## Command Quick Reference
+## 命令快速参考
 
-For full command details and options, see [Commands](commands.md).
+完整命令细节与选项见[命令](commands.md)。
 
-| Command | Purpose | When to Use |
+| 命令 | 用途 | 何时用 |
 |---------|---------|-------------|
-| `/opsx:propose` | Create change + planning artifacts | Fast default path (`core` profile) |
-| `/opsx:explore` | Think through ideas with the AI | Start here when unsure: unclear requirements, investigation, comparing options |
-| `/opsx:new` | Start a change scaffold | Expanded mode, explicit artifact control |
-| `/opsx:continue` | Create next artifact | Expanded mode, step-by-step artifact creation |
-| `/opsx:ff` | Create all planning artifacts | Expanded mode, clear scope |
-| `/opsx:apply` | Implement tasks | Ready to write code |
-| `/opsx:verify` | Validate implementation | Expanded mode, before archiving |
-| `/opsx:sync` | Merge delta specs | Expanded mode, optional |
-| `/opsx:archive` | Complete the change | All work finished |
-| `/opsx:bulk-archive` | Archive multiple changes | Expanded mode, parallel work |
+| `/opsx:propose` | 创建 change + 规划产物 | 快速默认路径（`core` profile） |
+| `/opsx:explore` | 与 AI 把想法想透 | 拿不准时从这里开始：需求不清、调查、比较选项 |
+| `/opsx:new` | 开启一个 change 骨架 | expanded 模式，显式控制产物 |
+| `/opsx:continue` | 创建下一个产物 | expanded 模式，逐步创建产物 |
+| `/opsx:ff` | 创建全部规划产物 | expanded 模式，范围清晰 |
+| `/opsx:apply` | 实施任务 | 准备写代码 |
+| `/opsx:verify` | 校验实现 | expanded 模式，归档之前 |
+| `/opsx:sync` | 合并增量 specs | expanded 模式，可选 |
+| `/opsx:archive` | 完成该 change | 全部工作结束 |
+| `/opsx:bulk-archive` | 归档多个 change | expanded 模式，并行工作 |
 
-## Next Steps
+## 接下来的步骤
 
-- [Writing Good Specs](writing-specs.md) - What a strong requirement and scenario look like, and how to right-size a change
-- [Reviewing a Change](reviewing-changes.md) - The two-minute pass on a drafted plan before any code
-- [OpenSpec on a Team](team-workflow.md) - How changes fit branches and pull requests
-- [Commands](commands.md) - Full command reference with options
-- [Concepts](concepts.md) - Deep dive into specs, artifacts, and schemas
-- [Customization](customization.md) - Create custom workflows
+- [写好 specs](writing-specs.md) —— 强需求与场景长什么样，以及如何把 change 的规模定对
+- [评审一个 change](reviewing-changes.md) —— 任何代码之前对草拟计划的两分钟过一遍
+- [团队中的 OpenSpec](team-workflow.md) —— change 如何嵌进分支与 pull request
+- [命令](commands.md) —— 带选项的完整命令参考
+- [概念](concepts.md) —— 深入 specs、产物与 schema
+- [定制](customization.md) —— 创建自定义工作流

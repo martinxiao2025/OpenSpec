@@ -1,36 +1,34 @@
-# Review the plan
+# 评审计划
 
-> The two-minute pass that catches wrong turns before they're code.
+> 用两分钟的检查，在错误变成代码之前抓住它。
 
-<!-- Partial draft: the plan-review sections are still headings only. -->
+<!-- 部分草稿：计划评审各节仍只有标题。 -->
 
-## The two-minute pass
+## 两分钟检查
 
-## What good requirements look like
+## 好的需求长什么样
 
-## What good scenarios look like
+## 好的场景长什么样
 
-## Pushing back
+## 提出异议
 
-## Advanced: verify after apply
+## 进阶：实施后验证
 
-Before archiving, check that the code does what the scenarios describe. The optional
-[verify skill](../reference/skills.md#openspec-verify-change) can help find gaps.
+归档之前，确认代码确实做到了场景所描述的行为。可选的[验证 skill](../reference/skills.md#openspec-verify-change)可以帮你找出差距。
 
-### Keep a record when checks are hard to track
+### 检查难以追踪时，留下记录
 
-Use the change's `tasks.md` or an existing test report. For each check, record:
+用这个 change 的 `tasks.md` 或已有的测试报告。每项检查记录：
 
-- **Scenario**: the requirement and scenario it checks, with a link to that version of the spec.
-- **Check**: the test or manual check and what should happen.
-- **Result**: pass, fail, not run, or unknown. Link to the original run or dated observation.
-- **Tested version**: the code revision or build tested, and where it ran.
+- **场景**：它检查的需求与场景，并附上该版本规范的链接。
+- **检查**：所用的测试或人工检查，以及预期结果。
+- **结果**：通过、失败、未运行或未知。链接到原始运行记录或带日期的观察。
+- **测试版本**：被测的代码修订或构建，以及运行位置。
 
-### Review the results
+### 复核结果
 
-- **Open the source.** Confirm the result in the linked run or report. A checked task or an agent's summary alone does not prove the test passed.
-- **Look for gaps.** Check that every scenario has a result. A passing test on one device or environment does not cover another. Keep missing and failed checks visible.
-- **Check for changes.** Rerun checks affected by changes to the requirements, code, or environment. Unrelated documentation edits may leave earlier results valid.
+- **打开来源。** 在链接的运行记录或报告里确认结果。仅凭勾选的复选框或智能体的总结，不能证明测试通过了。
+- **找缺口。** 确认每个场景都有结果。一台设备或一个环境上的通过，并不覆盖另一个。缺失和失败的检查要保持可见。
+- **检查是否发生变化。** 需求、代码或环境变更后，重跑受影响的检查。无关的文档编辑可能让先前的结果仍然有效。
 
-**Archiving does not enforce these checks.** If passing results are required for
-release, enforce that in your CI or release process.
+**归档不会强制执行这些检查。** 如果发版要求通过结果，请在你的 CI 或发布流程里强制。

@@ -1,58 +1,44 @@
-# Stores: Plan in Its Own Repo
+# Stores：让规划住在自己的 repo
 
-> **Beta.** Stores, references, working context, and worksets are
-> new. Command names, flags, file formats, and JSON output may still change
-> shape between releases. Every walkthrough below was run against the
-> current build, but re-read this guide after upgrading.
+> **Beta。** Stores、references、工作上下文和 worksets 都是新的。命令名、参数、文件格式和 JSON 输出在版本之间仍可能变形。下面的每次走查都对当前构建跑过，但升级后请重读本指南。
 
-## The problem this solves
+## 它解决什么问题
 
-OpenSpec normally lives inside one code repo: an `openspec/` folder next to
-your code, holding specs and changes for that repo.
+OpenSpec 平常住在一个代码 repo 里：你代码旁边的 `openspec/` 文件夹，装着该 repo 的 specs 与 changes。
 
-That stops fitting the moment your planning is bigger than one repo:
+当你的规划比一个 repo 更大时，这就不再合适：
 
-- Your work spans several repos — one feature touches the API server, the
-  web app, and a shared library. Whose `openspec/` folder does the plan
-  live in?
-- Your team plans before code exists, or plans things that never become
-  code in *this* repo.
-- Requirements are owned by one team and consumed by others. The wiki
-  version drifts, and your coding agent can't read it anyway.
+- 你的工作横跨多个 repo —— 一个特性碰到 API 服务、Web 应用和一个共享库。计划该住在谁的 `openspec/` 文件夹里？
+- 你的团队在代码存在之前就规划，或规划那些在*这个* repo 里永远不会变成代码的东西。
+- 需求由一个团队拥有、被其他团队消费。wiki 版本会漂移，而你的编码 agent 根本读不了它。
 
-A **store** is the answer: a standalone repo whose whole job is planning.
-It has the same `openspec/` shape you already know — specs and changes —
-plus a small identity file. You register it on your machine once, by name,
-and then every normal OpenSpec command can work in it from anywhere.
+**store** 就是答案：一个独立 repo，其全部职责就是规划。它有你已经熟悉的 `openspec/` 形态 —— specs 与 changes —— 外加一个小身份文件。你在自己机器上按名称注册一次，此后每条常规 OpenSpec 命令都能从任何地方在其中工作。
 
-## The shape
+## 形态
 
 ```
-            team-plans  (a store: planning in its own repo)
-            ├── .openspec-store/store.yaml     identity: "I am team-plans"
+            team-plans  （一个 store：规划住在自己的 repo）
+            ├── .openspec-store/store.yaml     身份：「我是 team-plans」
             └── openspec/
-                ├── specs/      what is true
-                └── changes/    what is in motion
+                ├── specs/     已成事实的东西
+                └── changes/   正在动的东西
                       ▲
-                      │ registered on each machine by name;
-                      │ shared by pushing/cloning like any repo
+                      │ 每台机器按名称注册；
+                      │ 像任何 repo 一样通过 push/clone 共享
         ┌─────────────┼─────────────┐
         │             │             │
     web-app       api-server     mobile-app
-   (code repo)   (code repo)    (code repo)
+   （代码 repo）  （代码 repo）   （代码 repo）
 ```
 
-Two rules keep this simple:
+两条规则让这件事保持简单：
 
-1. **A store is just a git repo.** You commit, push, pull, and review it
-   yourself. OpenSpec never clones, syncs, or pushes anything on its own.
-2. **Declarations, not machinery.** Repos can *declare* how they relate to
-   stores (shown below). Declarations change what OpenSpec can tell you —
-   never where your commands act.
+1. **store 就是一个 git repo。** commit、push、pull、评审都由你自己来。OpenSpec 从不自行克隆、同步或 push 任何东西。
+2. **声明，而非机械。** 各 repo 可以*声明*它们与 store 的关系（见下）。声明改变的是 OpenSpec 能告诉你什么 —— 绝不是你的命令在哪里起作用。
 
-## Five minutes to your first store
+## 五分钟建好第一个 store
 
-Two commands take you from nothing to a working, store-scoped change:
+两条命令带你从零到一个可用的、store 范围内的 change：
 
 ```bash
 openspec store setup team-plans --path ~/openspec/team-plans
@@ -80,17 +66,13 @@ Schema: spec-driven
 Next: openspec status --change add-login --store team-plans
 ```
 
-That's the whole model. From here the lifecycle is exactly what you know —
-`status`, `instructions`, `validate`, `archive` — with `--store team-plans`
-on each command, and every printed hint carries the flag for you. The
-`Using OpenSpec root:` line always tells you where a command is acting.
+模型就这些。此后生命周期完全是你熟知的那套 —— `status`、`instructions`、`validate`、`archive` —— 每条命令带 `--store team-plans`，而每条打印的提示都替你带着这个参数。`Using OpenSpec root:` 行永远告诉你在哪起作用。
 
-## Story: one team, one planning repo
+## 场景：一个团队，一个规划 repo
 
-A team keeps its specs and changes in `team-plans` instead of scattering
-them across code repos.
+一个团队把 specs 与 changes 放在 `team-plans` 里，而不是散落在各代码 repo。
 
-**Day one (whoever sets it up):**
+**第一天（负责设置的人）：**
 
 ```bash
 openspec store setup team-plans --path ~/openspec/team-plans \
@@ -98,41 +80,32 @@ openspec store setup team-plans --path ~/openspec/team-plans \
 git -C ~/openspec/team-plans push -u origin main
 ```
 
-Passing `--remote` records the clone URL inside the store's own identity
-file (`.openspec-store/store.yaml`), in the initial commit. Every future
-clone is born knowing where it came from, so health checks and error
-messages can print a complete, pasteable fix for teammates who don't have
-it yet.
+传 `--remote` 会把克隆 URL 记录进 store 自己的身份文件（`.openspec-store/store.yaml`），写进首次提交。此后每个克隆一出生就知道自己来自哪里，于是健康检查与错误消息能替尚无该 store 的队友打印出完整、可粘贴的修法。
 
-**Every teammate (once per machine):**
+**每个队友（每台机器一次）：**
 
 ```bash
 git clone git@github.com:acme/team-plans.git ~/openspec/team-plans
 openspec store register ~/openspec/team-plans
 ```
 
-From then on, everyone works in the same planning repo by name:
+此后每个人按名称在同一个规划 repo 里工作：
 
 ```bash
 openspec status --store team-plans --change add-login
 openspec show add-login --store team-plans
 ```
 
-**Sharing work is git, on purpose.** A change you create exists only in
-your checkout until you commit and push it — same as code. Plans get
-branches, pull requests, and review for free, because a store is an
-ordinary repo.
+**共享工作就是 git，这是有意的。** 你创建的 change 在你 commit 并 push 之前只存在于你的检出里 —— 与代码一样。计划免费获得分支、pull request 与评审，因为 store 就是个普通 repo。
 
-**Connecting the team's code repos.** A code repo whose planning is fully
-externalized needs exactly one line, in `openspec/config.yaml`:
+**连接团队的代码 repo。** 规划完全外部化的代码 repo，只需在 `openspec/config.yaml` 里加一行：
 
 ```yaml
 # web-app/openspec/config.yaml
 store: team-plans
 ```
 
-Now every OpenSpec command run inside `web-app` acts on `team-plans` with
-no flags at all:
+现在在 `web-app` 里运行的每条 OpenSpec 命令都作用于 `team-plans`，完全不用参数：
 
 ```bash
 cd ~/src/web-app
@@ -144,60 +117,39 @@ Using OpenSpec root: team-plans (/Users/you/openspec/team-plans)
 ...
 ```
 
-The pointer is a fallback, never an override: an explicit `--store` always
-wins, and if the repo grows real planning folders of its own, those win
-(with a warning to remove the stale pointer).
+这个指针是兜底，绝不是覆盖：显式的 `--store` 永远胜出；若该 repo 长出了自己的真实规划文件夹，那些也会胜出（并警告你移除陈旧指针）。
 
-**One default for every repo on your machine.** If you work across many
-code repos that all plan into the same store, set it once, globally,
-instead of adding the `store:` line to each repo:
+**给机器上每个 repo 一个默认。** 若你横跨许多代码 repo，而它们都规划进同一个 store，就全局设一次，而不是给每个 repo 加 `store:` 行：
 
 ```bash
 openspec config set defaultStore team-plans
 ```
 
-Now any command run outside a planning root — and with no `--store` and no
-project pointer — resolves to `team-plans`. It sits at the bottom of the
-precedence list, so `--store`, a local root, and a project `store:` pointer
-all still win. The root banner and JSON `root` block report
-`source: "global_default"` with the store id, so you can always tell a
-machine-wide default from a repo's own pointer. Clear it with
-`openspec config unset defaultStore`. If the id is not registered, commands
-error and tell you to register it or clear the stale default.
+此后在任何规划根之外运行、且没有 `--store` 与项目指针的命令都解析到 `team-plans`。它在优先级列表底部，所以 `--store`、本地根与项目 `store:` 指针仍都胜出。根横幅与 JSON `root` 块会报告 `source: "global_default"` 及 store id，因此你总能分辨机器级默认与 repo 自己的指针。用 `openspec config unset defaultStore` 清除。若该 id 未注册，命令报错并提示你注册它或清除陈旧默认。
 
-## Example: one feature, two component repos
+## 例子：一个特性，两个组件 repo
 
-Suppose `add-checkout-promo` changes both `checkout-api` and
-`checkout-web`. The team wants one shared product contract, while each code
-repo still needs its own implementation tasks, branch, and review.
+假设 `add-checkout-promo` 同时改动 `checkout-api` 与 `checkout-web`。团队想要一份共享的产品契约，而每个代码 repo 仍需要自己的实施任务、分支与评审。
 
-Use two layers:
+用两层：
 
-1. Keep the shared behavior in `team-plans`.
-2. Keep implementation plans in each component repo and reference the store
-   as read-only upstream context.
+1. 把共享行为留在 `team-plans`。
+2. 把实施计划留在各组件 repo，并把该 store 作为只读上游上下文引用。
 
-First, plan the shared contract in the store:
+先在该 store 里规划共享契约：
 
 ```bash
 openspec new change add-checkout-promo --store team-plans
 openspec status --change add-checkout-promo --store team-plans
 ```
 
-The proposal and specs should describe the behavior at the boundary between
-the components — for example, the promotion fields returned by the service
-and how the frontend handles an ineligible checkout. Review this change in
-the store repo like any other branch and pull request.
+proposal 与 specs 应描述组件边界处的行为 —— 例如服务返回的促销字段，以及前端如何处理不符合条件的结账。像任何分支与 pull request 一样，在 store repo 里评审这个 change。
 
-### What context does planning see?
+### 规划能看到什么上下文？
 
-Selecting a store changes the OpenSpec root; it does not discover or read
-every code repo that uses that store. Store instructions see the artifacts
-and configured context in the store. They see component code only when those
-folders are also available to the agent or editor and the agent reads them.
+选中一个 store 改变 OpenSpec 根；它不会发现或读取所有使用该 store 的代码 repo。store 的指令只看得到该 store 里的产物与配置的上下文。只有当那些组件文件夹也对 agent 或编辑器可用、且 agent 去读它们时，才看得到组件代码。
 
-A workset is a convenient way to open the planning store and both code repos
-together:
+workset 是把规划 store 与两个代码 repo 一起打开的便捷方式：
 
 ```bash
 openspec workset create checkout-promo \
@@ -208,31 +160,22 @@ openspec workset create checkout-promo \
 openspec workset open checkout-promo
 ```
 
-This makes the folders visible in one IDE workspace. It does not copy source
-context into the store, select affected repos, or grant an agent permission
-to edit them. Put durable cross-component facts in the shared specs; do not
-rely on a planner remembering source it happened to inspect.
+这让那些文件夹在一个 IDE 工作区里可见。它不会把源码上下文复制进 store、不会选定受影响的 repo、也不会授予 agent 编辑它们的权限。把持久的跨组件事实放进共享 specs；不要指望规划者记住它恰好读过哪些源码。
 
-### How does implementation start in each repo?
+### 各 repo 里的实施怎么开始？
 
-When no explicit `--store` or nearer `openspec/` root applies, a
-`store: team-plans` pointer routes commands to that store. It does not split
-one store task list by the directory from which `apply` was invoked. OpenSpec
-currently does not route tasks to repos.
+当没有显式的 `--store` 或更近的 `openspec/` 根时，`store: team-plans` 指针把命令路由到该 store。它不会按 `apply` 被调用的目录把一份 store 任务清单切开。OpenSpec 目前不把任务路由到 repo。
 
-When each component needs an independently scoped apply/review cycle, give it
-a local OpenSpec root and reference the central store instead of pointing at
-it:
+当每个组件需要独立范围的 apply/评审循环时，给它一个本地 OpenSpec 根，并引用中心 store，而不是指向它：
 
 ```yaml
-# checkout-api/openspec/config.yaml (and likewise in checkout-web)
+# checkout-api/openspec/config.yaml（checkout-web 同理）
 schema: spec-driven
 references:
   - team-plans
 ```
 
-After the shared contract is approved and available in the store's main
-specs, create a small local change for the component's part:
+共享契约获批并出现在 store 的主 specs 之后，为组件的部分创建一个小的本地 change：
 
 ```bash
 cd ~/src/checkout-api
@@ -242,70 +185,46 @@ cd ~/src/checkout-web
 openspec new change implement-checkout-promo-ui
 ```
 
-The reference index in each repo's instructions supplies the store spec's
-summary and exact `openspec show ... --store team-plans` fetch command. Each
-local proposal cites that shared contract, and its tasks describe only work
-in that component. Then run `/opsx:apply` in each repo separately; root
-resolution keeps the artifacts and implementation edits scoped to that repo.
-The service and frontend changes can now be tested, reviewed, merged, and
-archived independently.
+各 repo 指令里的引用索引会提供该 store spec 的摘要，以及确切取用命令 `openspec show ... --store team-plans`。每份本地 proposal 引用那份共享契约，其 tasks 只描述该组件的活儿。然后在每个 repo 里分别运行 `/opsx:apply`；根解析让产物与实施编辑都限定在该 repo。服务与前端的改动此时可以独立测试、评审、合并与归档。
 
-If implementation must begin while the shared store change is still active,
-fetch it explicitly with
-`openspec show add-checkout-promo --store team-plans`; reference indexes list
-canonical store specs, not active store changes. Keep the store branch and
-component branches linked in their pull-request descriptions so reviewers
-can see which version of the contract each implementation follows.
+若实施必须在共享 store change 仍进行中就开始，用 `openspec show add-checkout-promo --store team-plans` 显式取用它；引用索引列的是 store 的规范 specs，不是进行中的 store change。把 store 分支与组件分支在各自的 pull-request 描述里关联，让评审者看到每份实现遵循的是哪个版本的契约。
 
-## Story: requirements that cross team lines
+## 场景：跨团队线的需求
 
-A platform team owns the requirements. Product teams build against them,
-in their own repos, with their own designs. A reference describes that
-relationship without moving anyone's work.
+一个平台团队拥有需求。产品团队在自己的 repo 里、按自己的设计，基于它们构建。一个 reference 描述这种关系，而不搬动任何人的工作。
 
 ```
-   platform-reqs (store)                 api-server (code repo)
-   owned by the platform team            owned by a product team
+   platform-reqs（store）                 api-server（代码 repo）
+   由平台团队拥有                          由产品团队拥有
    ┌──────────────────────────┐          ┌──────────────────────────┐
    │ openspec/specs/          │ ◀────────│ openspec/config.yaml     │
-   │   payments/spec.md       │ reads    │   references:            │
+   │   payments/spec.md       │ 读取      │   references:            │
    │   auth/spec.md           │          │     - platform-reqs      │
    │                          │          │ openspec/specs/          │
-   │ openspec/changes/        │          │   (their own designs)    │
-   │   platform work          │          │ openspec/changes/        │
-   │                          │          │   (their own work)       │
+   │ openspec/changes/        │          │   （他们自己的设计）      │
+   │   平台的工作              │          │ openspec/changes/        │
+   │                          │          │   （他们自己的工作）      │
    │                          │          └──────────────────────────┘
    └──────────────────────────┘
 ```
 
-**The product team declares what it draws on** in its repo's
-`openspec/config.yaml`:
+**产品团队在其 repo 的 `openspec/config.yaml` 里声明它借用什么：**
 
 ```yaml
 references:
   - platform-reqs
 ```
 
-References are read-only context. The repo keeps its own `openspec/` root;
-work stays there. What changes: `openspec instructions` in that repo now
-includes an index of the referenced store's specs — each with a one-line
-summary and the exact fetch command (`openspec show <spec-id> --type spec
---store platform-reqs`). An agent working in `api-server` can find the
-upstream payment requirements, cite them, and write its low-level design in
-the repo's own root — without anyone pasting context around.
+references 是只读上下文。该 repo 保留自己的 `openspec/` 根；工作留在那里。变的是：该 repo 里的 `openspec instructions` 现在多出被引用 store 的 specs 索引 —— 每条带一行摘要和确切取用命令（`openspec show <spec-id> --type spec --store platform-reqs`）。在 `api-server` 里工作的 agent 能找到上游支付需求、引用它们，并在 repo 自己的根里写低层设计 —— 无人在四处粘贴上下文。
 
-A reference can carry its clone source, so teammates who don't have the
-store yet get a complete fix instead of a dead end:
+reference 可以携带其克隆源，于是还没有该 store 的队友会得到完整修法而非死路：
 
 ```yaml
 references:
   - { id: platform-reqs, remote: "git@github.com:acme/platform-reqs.git" }
 ```
 
-**When you want the plan and code open together, make a workset.** This is
-personal and explicit: each person chooses the folders they actually work
-with on their machine. Nothing about those local checkout paths is
-committed to the shared planning repo.
+**想计划和代码一起开着，就做一个 workset。** 这是个人化且显式的：每个人选自己机器上实际在用的文件夹。那些本地检出路径不会被提交进共享规划 repo。
 
 ```bash
 openspec workset create platform \
@@ -314,10 +233,9 @@ openspec workset create platform \
   --member ~/src/web-app
 ```
 
-## Two questions you can always ask
+## 两个你随时能问的问题
 
-**"Is my setup healthy?"** — `openspec doctor` checks the current root and
-its referenced stores, read-only, with a pasteable fix per finding:
+**「我的设置健康吗？」** —— `openspec doctor` 以只读方式检查当前根及其被引用 store，每个发现都带可粘贴的修法：
 
 ```
 Doctor
@@ -333,8 +251,7 @@ References
 
 ```
 
-**"What am I working with?"** — `openspec context` assembles the working
-set from OpenSpec declarations: the root and the stores it references.
+**「我在和什么一起工作？」** —— `openspec context` 从 OpenSpec 声明汇总工作集：根及它引用的 store。
 
 ```
 Working context for api-server (/Users/you/src/api-server)
@@ -347,22 +264,17 @@ Referenced stores
     Fetch: openspec show <spec-id> --type spec --store platform-reqs
 ```
 
-Both support `--json` for agents. `openspec context --code-workspace
-<path>` additionally writes a VS Code workspace file containing the whole
-set — the only write this command performs.
+两者都支持 `--json` 供 agent 使用。`openspec context --code-workspace <path>` 还会写出一个包含整套的 VS Code workspace 文件 —— 这是该命令唯一的写入。
 
-## Worksets: reopen the folders you work on together
+## Worksets：重新打开你一起用的那些文件夹
 
-Separate from all of the above: most people open the same few folders
-together every session — the planning repo plus two or three code repos.
-A **workset** is a personal, named view of exactly that, reopened with one
-command in your tool of choice.
+与上面一切分开的另一件事：大多数人每次会话都一起打开同样那几个文件夹 —— 规划 repo 加两三个代码 repo。**workset** 就是这种组合的个人化、具名视图，用一条命令在你选的工具里重新打开。
 
 ```
-  workset "platform"                 openspec workset open platform
+  workset「platform」                 openspec workset open platform
   ├── team-plans   ~/openspec/team-plans         │
   ├── api-server   ~/src/api-server              ▼
-  └── web-app      ~/src/web-app       all three open in your tool
+  └── web-app      ~/src/web-app       三者在你的工具里一起打开
 ```
 
 ```bash
@@ -378,85 +290,51 @@ platform  (opens in VS Code)
   api-server  /Users/you/src/api-server
 ```
 
-`openspec workset open platform` then launches the saved tool: editors
-(VS Code, Cursor) open one window with every member and return. The first
-member is the primary. Override the tool any time with `--tool <id>`.
+`openspec workset open platform` 随后启动保存的工具：编辑器（VS Code、Cursor）打开一个含全部成员的窗口并返回。第一个成员是主成员。随时用 `--tool <id>` 覆盖工具。
 
-Worksets are deliberately *not* shared state. They live on your machine,
-are never committed, and make no claims about the work — they only record
-what you like open together. Removing one never touches the member
-folders. New tools are configuration, not code: anything launched via a
-workspace file or per-folder attach flags can be added under the `openers`
-key in the global config (`openspec config edit`).
+worksets 刻意*不是*共享状态。它们住在你的机器上、从不提交、对工作不作任何声明 —— 只记录你喜欢一起开着什么。移除一个从不触碰成员文件夹。新工具是配置而非代码：任何通过 workspace 文件或按文件夹附加参数启动的东西，都能加进全局配置的 `openers` 键下（`openspec config edit`）。
 
-## How commands decide where to act
+## 命令如何决定在哪起作用
 
-Every normal command resolves its root the same way, in this order:
+每条常规命令都按同一个顺序解析它的根：
 
 ```
-1. --store <id>          you said so explicitly        → that store
-2. nearest openspec/     a real planning root here     → this repo
-   (walking up from cwd)
-3. store: pointer        config.yaml declares a store  → that store
-4. defaultStore          global config sets a machine  → that store
-                         default
-5. none of the above     stores registered on this     → error with a
-                         machine?                        selection hint
-                         no stores registered?         → the current
-                                                          directory
-                                                          (classic behavior)
+1. --store <id>          你显式指定了              → 那个 store
+2. 最近的 openspec/      此处有真实规划根           → 这个 repo
+   （从 cwd 向上走）
+3. store: 指针           config.yaml 声明了 store  → 那个 store
+4. defaultStore          全局配置设了机器默认       → 那个 store
+5. 以上都没有            本机注册了 store？        → 报错并给出
+                                                  选择提示
+                         没有注册 store？           → 当前目录
+                                                  （经典行为）
 ```
 
-The `Using OpenSpec root:` line (and the `root` block in `--json` output)
-tells you which case you're in.
+`Using OpenSpec root:` 行（以及 `--json` 输出里的 `root` 块）告诉你处在哪种情形。
 
-## Known limitations
+## 已知的限制
 
-- **Beta shape.** Everything on this page may change between releases —
-  names, flags, file formats, JSON keys.
-- **One checkout per store id per machine.** Registering a second checkout
-  under the same id fails with a hint to `store unregister` first.
-- **No sync, ever — by design.** OpenSpec never clones, pulls, or pushes.
-  A stale checkout shows stale specs until *you* pull; references are
-  indexed live from whatever is on disk.
-- **Empty planning folders can be absent.** A new store may not have
-  `openspec/changes/`, `openspec/specs/`, or `openspec/changes/archive/` in Git
-  yet. That is accepted during the beta; those folders appear once normal
-  commands create files for them.
-- **Pointer repos stay pointers.** A config-only repo whose
-  `openspec/config.yaml` declares `store: <id>` is treated as externalized
-  planning, not as a store checkout to register. Remove the `store:` line first
-  if you intentionally want to convert that repo into a local store root.
-- **Some commands stay where they are.** `templates` and the
-  deprecated noun forms (`openspec change show`, ...) act on the current
-  directory only — no `--store`. `schemas` follows the canonical root-selection
-  precedence and accepts `--store <id>` while keeping its successful JSON array
-  shape unchanged.
-- **Per-machine state is per-machine.** The store registry and worksets
-  are local settings. Nothing about your machine's layout is
-  ever committed to shared planning.
-- **Two launch styles for worksets.** A tool that can't be launched with a
-  workspace file or per-folder attach flags can't be added as an opener.
-- **Agent JSON has a known casing split** (store-family keys are
-  snake_case, workflow-family camelCase). Documented in the
-  [agent contract](../agent-contract.md); unifying it is deferred to a
-  versioned release.
+- **Beta 形态。** 本页一切内容都可能在版本之间变化 —— 名称、参数、文件格式、JSON 键。
+- **每机器每个 store id 一个检出。** 在同一 id 下注册第二个检出会失败，并提示先 `store unregister`。
+- **从不同步 —— 这是设计。** OpenSpec 从不克隆、拉取或推送。陈旧的检出会显示陈旧的 specs，直到*你*拉取；references 从磁盘上现有内容实时索引。
+- **空的规划文件夹可以缺席。** 新 store 的 Git 里可能还没有 `openspec/changes/`、`openspec/specs/` 或 `openspec/changes/archive/`。beta 期间这被接受；等常规命令为它们创建文件时，这些文件夹就会出现。
+- **指针 repo 始终是指针。** 一个只有配置、且 `openspec/config.yaml` 声明了 `store: <id>` 的 repo，被视为外部化规划，而不是要注册的 store 检出。若你有意想把该 repo 转成本地 store 根，先移除 `store:` 行。
+- **有些命令原地不动。** `templates` 与已弃用的名词形式（`openspec change show` 等）只作用于当前目录 —— 没有 `--store`。`schemas` 遵循规范根选择优先级并接受 `--store <id>`，同时保持其成功的 JSON 数组形态不变。
+- **每机器状态只在每机器。** store 注册表与 worksets 是本地设置。你机器的布局从不被提交进共享规划。
+- **worksets 的两种启动方式。** 一个不能用 workspace 文件或按文件夹附加参数启动的工具，不能加为 opener。
+- **Agent JSON 有一处已知的大小写分裂**（store 系键是 snake_case，工作流系是 camelCase）。记录在 [agent 契约](../agent-contract.md)；统一它被推迟到某个带版本的发布。
 
-## Where things live
+## 东西住在哪
 
-| What | Where | Shared? |
+| 什么 | 哪里 | 共享？ |
 |---|---|---|
-| A store's planning | `<store>/openspec/` (specs, changes) | Yes — commit and push it |
-| A store's identity | `<store>/.openspec-store/store.yaml` | Yes — committed with the store |
-| The store registry | `<data dir>/openspec/stores/registry.yaml` | No — this machine only |
-| Worksets | `<data dir>/openspec/worksets/` | No — this machine only |
+| store 的规划 | `<store>/openspec/`（specs、changes） | 是 —— commit 并 push 它 |
+| store 的身份 | `<store>/.openspec-store/store.yaml` | 是 —— 随 store 提交 |
+| store 注册表 | `<data dir>/openspec/stores/registry.yaml` | 否 —— 仅本机 |
+| Worksets | `<data dir>/openspec/worksets/` | 否 —— 仅本机 |
 
-`<data dir>` is `~/.local/share/openspec` on macOS and Linux (or
-`$XDG_DATA_HOME/openspec` when set), and `%LOCALAPPDATA%\openspec` on
-Windows.
+`<data dir>` 在 macOS 与 Linux 上是 `~/.local/share/openspec`（设置了 `XDG_DATA_HOME` 时为 `$XDG_DATA_HOME/openspec`），Windows 上是 `%LOCALAPPDATA%\openspec`。
 
-## Reference
+## 参考
 
-Exact flags and JSON shapes for every command on this page:
-[CLI reference](../cli.md) (Stores, Doctor, Working context, Personal
-worksets) and the [agent contract](../agent-contract.md).
+本页每条命令的确切参数与 JSON 形态：[CLI 参考](../cli.md)（Stores、Doctor、工作上下文、个人 worksets）与 [agent 契约](../agent-contract.md)。

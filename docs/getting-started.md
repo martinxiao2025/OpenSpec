@@ -1,109 +1,109 @@
-# Getting Started
+# 快速开始
 
-This guide explains how OpenSpec works after you've installed and initialized it. For installation instructions, see the [main README](../README.md#quick-start) or the [Installation guide](installation.md). New to the whole docs set? The [documentation home](README.md) maps everything.
+本指南讲你安装并初始化 OpenSpec 之后它如何工作。安装说明见[主 README](../README.md#quick-start)或[安装指南](installation.md)。刚接触整套文档？[文档首页](README.md)给出了全图。
 
-> **Where do I type these commands?** Two places, and mixing them up is the most common early stumble.
+> **这些命令我在哪输入？** 两个地方，把它们搞混是最常见的早期绊脚。
 >
-> - `openspec ...` commands (like `openspec init`) run in your **terminal**.
-> - `/opsx:...` commands (like `/opsx:propose`) run in your **AI assistant's chat**, the same box where you'd ask it to write code.
+> - `openspec ...` 命令（如 `openspec init`）在你的**终端**运行。
+> - `/opsx:...` 命令（如 `/opsx:propose`）在你的 **AI 助手对话**里运行，就是你让它写代码的那个框。
 >
-> There's no separate "interactive mode" to start. You just type the slash command in chat and your assistant takes it from there. Full explanation: [How Commands Work](how-commands-work.md).
+> 没有单独的「交互模式」需要启动。你只要在对话里输入斜杠命令，助手就接手。完整解释见[命令如何工作](how-commands-work.md)。
 
-## Your First Five Minutes
+## 你的头五分钟
 
-The whole loop, with each step labeled by where it happens:
+整个循环，每步都标注发生在哪里：
 
 ```text
-TERMINAL   $ curl -fsSL https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/scripts/binary/install.sh | sh
-TERMINAL   $ cd your-project && openspec init
-AI CHAT      /opsx:explore                    (optional: think it through first)
-AI CHAT      /opsx:propose add-dark-mode      (AI drafts the plan; you review it)
-AI CHAT      /opsx:apply                      (AI builds it)
-AI CHAT      /opsx:archive                    (specs updated, change filed away)
+终端       $ curl -fsSL https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/scripts/binary/install.sh | sh
+终端       $ cd your-project && openspec init
+AI 对话      /opsx:explore                    （可选：先把它想透）
+AI 对话      /opsx:propose add-dark-mode      （AI 草拟计划；你评审）
+AI 对话      /opsx:apply                      （AI 实施）
+AI 对话      /opsx:archive                    （specs 已更新，change 归入档案）
 ```
 
-Two terminal steps to set up, then you live in chat. (Windows, npm, and other ways to install are in [Installation](installation.md).) The rest of this guide unpacks what each step does and what you'll see.
+两个终端步骤做设置，之后你就活在对话里。（Windows、npm 及其他安装方式见[安装](installation.md)。）本指南余下部分逐一拆解每步做了什么、你会看到什么。
 
-**Don't want to do the terminal part yourself?** Paste the [setup prompt](installation.md#install-with-your-ai-assistant) into your assistant and it handles both lines, then reports what it created.
+**不想自己跑终端那部分？** 把[设置提示词](installation.md#install-with-your-ai-assistant)贴给你的助手，它会把两行都办掉，并报告创建了什么。
 
-> **Not sure what to build yet? Start with `/opsx:explore`.** It's a no-stakes thinking partner that reads your codebase, weighs options, and sharpens a fuzzy idea into a concrete plan, all before any code gets written. When the picture is clear, it hands off to `/opsx:propose`. This is the single best habit for working with an AI that will otherwise confidently build the wrong thing. See the [Explore guide](explore.md).
+> **还不确定要建什么？从 `/opsx:explore` 开始。** 它是零风险的思考伙伴，读你的代码库、权衡选项、把模糊想法磨成具体计划，全在任何代码写出之前。图景清楚后，它交给 `/opsx:propose`。与一个否则会自信地建错东西的 AI 共事，这是唯一最好的习惯。见[探索指南](explore.md)。
 
-## How It Works
+## 它如何工作
 
-OpenSpec helps you and your AI coding assistant agree on what to build before any code is written.
+OpenSpec 帮你和你的 AI 编码助手在任何代码写出之前先对齐要建什么。
 
-**Default quick path (core profile):**
+**默认快路径（core profile）：**
 
 ```text
 /opsx:explore ──► /opsx:propose ──► /opsx:apply ──► /opsx:sync ──► /opsx:archive
-   (optional)
+   （可选）
 ```
 
-Start with `/opsx:explore` when you're figuring out what to do, or jump straight to `/opsx:propose` when you already know. Explore is in the default profile, so it's always there when you want it.
+在想清楚要做什么时从 `/opsx:explore` 开始；已经清楚就直接跳到 `/opsx:propose`。探索在默认 profile 里，所以你想要时它总在。
 
-**Expanded path (custom workflow selection):**
+**Expanded 路径（自定义工作流选择）：**
 
 ```text
-/opsx:new ──► /opsx:ff or /opsx:continue ──► /opsx:apply ──► /opsx:verify ──► /opsx:archive
+/opsx:new ──► /opsx:ff 或 /opsx:continue ──► /opsx:apply ──► /opsx:verify ──► /opsx:archive
 ```
 
-The default global profile is `core`, which includes `propose`, `explore`, `apply`, `update`, `sync`, and `archive`. You can enable the expanded workflow commands with `openspec config profile` and then `openspec update`.
+默认全局 profile 是 `core`，含 `propose`、`explore`、`apply`、`update`、`sync`、`archive`。你可以用 `openspec config profile` 然后 `openspec update` 启用 expanded 工作流命令。
 
-## What OpenSpec Creates
+## OpenSpec 创建什么
 
-After running `openspec init`, your project has this structure:
+运行 `openspec init` 之后，你的项目有这个结构：
 
 ```
 openspec/
-├── specs/              # Source of truth (your system's behavior)
+├── specs/              # 真相源（你系统的行为）
 │   └── <domain>/
 │       └── spec.md
-├── changes/            # Proposed updates (one folder per change)
+├── changes/            # 提议的更新（每个 change 一个文件夹）
 │   └── <change-name>/
 │       ├── proposal.md
 │       ├── design.md
 │       ├── tasks.md
-│       └── specs/      # Delta specs (what's changing)
+│       └── specs/      # 增量 specs（正在变的东西）
 │           └── <domain>/
 │               └── spec.md
-└── config.yaml         # Project configuration (optional)
+└── config.yaml         # 项目配置（可选）
 ```
 
-**Two key directories:**
+**两个关键目录：**
 
-- **`specs/`** - The source of truth. These specs describe how your system currently behaves. Organized by domain (e.g., `specs/auth/`, `specs/payments/`).
+- **`specs/`** —— 真相源。这些 specs 描述你的系统当前如何行为。按领域组织（如 `specs/auth/`、`specs/payments/`）。
 
-- **`changes/`** - Proposed modifications. Each change gets its own folder with all related artifacts. When a change is complete, its specs merge into the main `specs/` directory.
+- **`changes/`** —— 提议的修改。每个 change 有自己的文件夹，装着所有相关产物。change 完成时，它的 specs 并入主 `specs/` 目录。
 
-## Understanding Artifacts
+## 理解产物
 
-Each change folder contains artifacts that guide the work:
+每个 change 文件夹装着引导工作的产物：
 
-| Artifact | Purpose |
+| 产物 | 用途 |
 |----------|---------|
-| `proposal.md` | The "why" and "what" - captures intent, scope, and approach |
-| `specs/` | Delta specs showing ADDED/MODIFIED/REMOVED requirements |
-| `design.md` | The "how" - technical approach and architecture decisions |
-| `tasks.md` | Implementation checklist with checkboxes |
+| `proposal.md` | 「为什么」与「做什么」—— 捕捉意图、范围与做法 |
+| `specs/` | 增量 specs，展示 ADDED/MODIFIED/REMOVED 需求 |
+| `design.md` | 「怎么做」—— 技术做法与架构决策 |
+| `tasks.md` | 带复选框的实施清单 |
 
-**Artifacts build on each other:**
+**产物彼此喂养：**
 
 ```
 proposal ──► specs ──► design ──► tasks ──► implement
    ▲           ▲          ▲                    │
    └───────────┴──────────┴────────────────────┘
-            update as you learn
+            随你的认识更新
 ```
 
-You can always go back and refine earlier artifacts as you learn more during implementation.
+实施中你学到更多时，随时可以回头精修更早的产物。
 
-## How Delta Specs Work
+## 增量 specs 如何工作
 
-Delta specs are the key concept in OpenSpec. They show what's changing relative to your current specs.
+增量 specs 是 OpenSpec 的核心概念。它们展示相对你当前 specs 变的是什么。
 
-### The Format
+### 格式
 
-Delta specs use sections to indicate the type of change:
+增量 specs 用章节标明变更类型：
 
 ```markdown
 # Delta for Auth
@@ -135,38 +135,38 @@ The system SHALL expire sessions after 30 minutes of inactivity.
 (Deprecated in favor of 2FA)
 ```
 
-### What Happens on Archive
+### 归档时会发生什么
 
-When you archive a change:
+归档一个 change 时：
 
-1. **ADDED** requirements are appended to the main spec
-2. **MODIFIED** requirements replace the existing version
-3. **REMOVED** requirements are deleted from the main spec
+1. **ADDED** 需求追加到主 spec
+2. **MODIFIED** 需求替换已有版本
+3. **REMOVED** 需求从主 spec 中删除
 
-The change folder moves to `openspec/changes/archive/` for audit history.
+change 文件夹移到 `openspec/changes/archive/` 作为审计历史。
 
-## Example: Your First Change
+## 例子：你的第一个 change
 
-Let's walk through adding dark mode to an application.
+我们走一遍给应用加深色模式。
 
-### 1. Start the Change (Default)
+### 1. 开启 change（默认）
 
 ```text
-You: /opsx:propose add-dark-mode
+你: /opsx:propose add-dark-mode
 
-AI:  Created openspec/changes/add-dark-mode/
-     ✓ proposal.md — why we're doing this, what's changing
-     ✓ specs/       — requirements and scenarios
-     ✓ design.md    — technical approach
-     ✓ tasks.md     — implementation checklist
-     Ready for implementation!
+AI: 已创建 openspec/changes/add-dark-mode/
+    ✓ proposal.md —— 我们为什么做、变的是什么
+    ✓ specs/       —— 需求与场景
+    ✓ design.md    —— 技术做法
+    ✓ tasks.md     —— 实施清单
+    可以实施了！
 ```
 
-If you've enabled the expanded workflow profile, you can also do this as two steps: `/opsx:new` then `/opsx:ff` (or `/opsx:continue` incrementally).
+若你启用了 expanded 工作流 profile，也可以分两步做：`/opsx:new` 然后 `/opsx:ff`（或逐步 `/opsx:continue`）。
 
-### 2. What Gets Created
+### 2. 创建了什么
 
-**proposal.md** - Captures the intent:
+**proposal.md** —— 捕捉意图：
 
 ```markdown
 # Proposal: Add Dark Mode
@@ -185,7 +185,7 @@ Use CSS custom properties for theming with a React context
 for state management.
 ```
 
-**specs/ui/spec.md** - Delta showing new requirements:
+**specs/ui/spec.md** —— 展示新需求的增量：
 
 ```markdown
 # Delta for UI
@@ -207,7 +207,7 @@ The system SHALL allow users to choose between light and dark themes.
 - THEN the system's preferred color scheme is used
 ```
 
-**tasks.md** - Implementation checklist:
+**tasks.md** —— 实施清单：
 
 ```markdown
 # Tasks
@@ -227,65 +227,65 @@ The system SHALL allow users to choose between light and dark themes.
 - [ ] 3.2 Update components to use CSS variables
 ```
 
-### 3. Implement
+### 3. 实施
 
 ```
-You: /opsx:apply
+你: /opsx:apply
 
-AI:  Working through tasks...
-     ✓ 1.1 Created ThemeContext with light/dark state
-     ✓ 1.2 Added CSS custom properties to globals.css
-     ✓ 1.3 Implemented localStorage persistence
-     ✓ 2.1 Created ThemeToggle component
-     ...
-     All tasks complete!
+AI: 正在逐项推进任务……
+    ✓ 1.1 已创建带亮/暗状态的 ThemeContext
+    ✓ 1.2 已把 CSS 自定义属性加到 globals.css
+    ✓ 1.3 已实现 localStorage 持久化
+    ✓ 2.1 已创建 ThemeToggle 组件
+    ...
+    全部任务完成！
 ```
 
-During implementation, if you discover the design needs adjustment, just update the artifact and continue.
+实施中你发现设计需要调整，就更新产物然后继续。
 
-### 4. Archive
+### 4. 归档
 
 ```
-You: /opsx:archive
+你: /opsx:archive
 
-AI:  Archiving add-dark-mode...
-     ✓ Merged specs into openspec/specs/ui/spec.md
-     ✓ Moved to openspec/changes/archive/2025-01-24-add-dark-mode/
-     Done! Ready for the next feature.
+AI: 正在归档 add-dark-mode……
+    ✓ 已把 specs 并入 openspec/specs/ui/spec.md
+    ✓ 已移到 openspec/changes/archive/2025-01-24-add-dark-mode/
+    完成！准备迎接下一个特性。
 ```
 
-Your delta specs are now part of the main specs, documenting how your system works.
+你的增量 specs 现在是主 specs 的一部分，记录着你的系统如何工作。
 
-## Verifying and Reviewing
+## 校验与评审
 
-Use the CLI to check on your changes:
+用 CLI 查看你的 change：
 
 ```bash
-# List active changes
+# 列出进行中的 change
 openspec list
 
-# View change details
+# 查看 change 详情
 openspec show add-dark-mode
 
-# Validate spec formatting
+# 校验 spec 格式
 openspec validate add-dark-mode
 
-# Interactive dashboard
+# 交互式 dashboard
 openspec view
 ```
 
-## Next Steps
+## 接下来的步骤
 
-- [Explore First](explore.md) - Use `/opsx:explore` to think through an idea before you commit
-- [Reviewing a Change](reviewing-changes.md) - What to check in the plan the AI drafts, before any code
-- [Writing Good Specs](writing-specs.md) - What a strong requirement and scenario look like
-- [Using OpenSpec in an Existing Project](existing-projects.md) - Start on a large brownfield codebase
-- [Editing & Iterating on a Change](editing-changes.md) - Update artifacts, go back, reconcile manual edits
-- [Core Concepts at a Glance](overview.md) - The whole mental model on one page
-- [Examples & Recipes](examples.md) - Real changes, start to finish
-- [Workflows](workflows.md) - Common patterns and when to use each command
-- [Commands](commands.md) - Full reference for all slash commands
-- [Concepts](concepts.md) - Deeper understanding of specs, changes, and schemas
-- [Customization](customization.md) - Make OpenSpec work your way
-- [Stores](stores-beta/user-guide.md) - Planning that spans repos or teams? Keep it in its own repo (beta)
-- [FAQ](faq.md) and [Troubleshooting](troubleshooting.md) - When you get stuck
+- [先探索](explore.md) —— 用 `/opsx:explore` 在承诺之前把想法想透
+- [评审一个 change](reviewing-changes.md) —— AI 草拟的计划里，代码之前该检查什么
+- [写好 specs](writing-specs.md) —— 强需求与场景长什么样
+- [在既有项目中使用 OpenSpec](existing-projects.md) —— 在大型棕地代码库上起步
+- [编辑与迭代一个 change](editing-changes.md) —— 更新产物、回头修改、对齐手工编辑
+- [核心概念速览](overview.md) —— 整幅心智模型一页讲完
+- [示例与配方](examples.md) —— 真实的 change 从开始到结束
+- [工作流](workflows.md) —— 常见模式与何时用哪条命令
+- [命令](commands.md) —— 所有斜杠命令的完整参考
+- [概念](concepts.md) —— 更深入理解 specs、changes 与 schema
+- [定制](customization.md) —— 让 OpenSpec 按你的方式工作
+- [Stores](stores-beta/user-guide.md) —— 规划横跨 repo 或团队？让它住在自己的 repo（beta）
+- [FAQ](faq.md) 与[故障排查](troubleshooting.md) —— 卡住的时候

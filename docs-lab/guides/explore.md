@@ -1,17 +1,17 @@
-# Explore an idea
+# 探索一个想法
 
-> Think it through with the agent before you commit to a proposal.
+> 在决定提出提案之前，先和智能体把想法想透。
 
-<!-- Skeleton: headings only. -->
+<!-- 骨架：仅有标题。 -->
 
-## When to explore first
+## 什么时候该先探索
 
-## A real explore session
+## 一次真实的探索会话
 
-## From exploration to proposal
+## 从探索到提案
 
-## Advanced
+## 进阶
 
-### Exploring mid-change
+### 在 change 中途探索
 
-### Challenging a draft plan
+### 挑战一份草稿计划

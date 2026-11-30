@@ -1,94 +1,78 @@
-Ok these are my notes when reviewing the different sections/file in docs-lab.
-I've written down my thoughts when looking at these sections so we can think about how to update these
-docs with the feedback in mind.
+这些是我在评审 docs-lab 各章节、各文件时记的笔记。
+我把自己看这些章节时的想法记下来，以便我们带着这些反馈去思考如何更新这些文档。
 
 
 ## Start > Overview
 
-Ok the following subtitle here is horrible:
+好吧，下面这句副标题很糟：
 
 > OpenSpec gives you and your coding agent a shared, reviewable plan before code is written.
 
-This is not a strong value prop in the day and age of plan mode, but other than that i don't think it sells openspec hard enough
+在 plan mode 当道的今天，这算不上强价值主张；除此之外，我觉得它也没把 openspec 卖得足够狠。
 
-OpenSpec is not really about a shared plan for a single session it's about a keeping things on track and aligned for larger features.
+OpenSpec 其实并不着眼于单次会话的共享计划，它着眼于让更大的特性保持在轨道上、保持对齐。
 
-what we focus on:
-- making it work for teams
-- git native / things checked into vcs
-- intented behaviour matches the implemented behaviour
-- we help you capture intendede behaviour and match it to the implemented behaviour.
-- it's about correctness, coherence,
+我们聚焦于：
+- 让它对团队有用
+- git 原生 / 内容纳入版本控制
+- 意图行为与实际行为一致
+- 我们帮你捕获意图行为，并把它与实现行为对齐。
+- 它关乎正确性、一致性
 
-Control theory inspiration:
+控制论启发：
 
-Instructors break down how a system measures its current state, compares it to a desired goal, and adjusts its actions to reduce the difference. 
-
-
-
-## Guides > Explore and idea
-
-I think in this section we should mention:
-
-This is about exploring the problem space, figuring out what problems you care about and diving deeper into them.
-
-It was designed with a very different philiosphy in mind of giving you the freedom to explore the problem space and jump around to different ideas and sections.
-
-It serves a similar purpose to other newer entrees in the fields like superpowers or matt pocock's skills.
-
-We often do see people combining explore with 
-
-Often this is a matter of UX and personal preference. There is no single best skill or method to getting to
-aligment with your agent.
-
-Some people prefer a conversing with a thoughtful design partner, others might prefer being asked questions till they have a good understanding of a problem.
-
-Feel free to customize the explore skills to your needs.
-
-Unrelated to docs:
-
-How do we solve the problem for PM's?
-How do we give them a good home? - what is their job to be done?
-How we efficiently help them achieve that?
-
-- they're basically turning it into tickets?
+教学者会拆解一个系统如何度量当前状态、与期望目标比较，并调整动作以缩小差距。
 
 
-What do we want to get across the line this week?
 
-- The spec drift agent?
-- The dashboard?
+## Guides > Explore an idea
 
-- figure out how we use agent session and traces better
+我觉得这一节应提到：
+
+这部分是探索问题空间：弄清你在意哪些问题，并深入进去。
+
+它的设计初衷是一种很不同的理念：给你自由去探索问题空间，在不同想法和章节间跳来跳去。
+
+它与其他较新的同类产品（如 superpowers 或 matt pocock 的 skills）用途相似。
+
+我们确实常看到有人把 explore 与……
+
+这往往关乎 UX 和个人偏好。没有唯一最佳的 skill 或方法能让你与 agent 达成对齐。
+
+有人喜欢与一个有想法的设计伙伴对话，有人则喜欢被不断提问，直到对某个问题有了充分理解。
+
+请随意把 explore 相关 skill 定制成你需要的。
+
+与文档无关：
+
+我们如何为 PM 解决这个问题？
+如何给他们一个好归宿？—— 他们要完成的工作是什么？
+我们如何高效地帮他们达成？
+
+- 他们基本是在把它变成工单？
 
 
-## From docs-lab drafting (2026-08-19, project-config page)
+本周我们想推动哪些事落地？
 
-Product issue, not docs: the installed skills in this repo are stale against the current
-templates. `.claude/skills/openspec-archive-change/SKILL.md` has no `openspec instructions`
-call at all, while `src/core/templates/workflows/archive-change.ts:40` instructs one; the
-installed apply skill also doesn't mention the `context`/`operationGuidance` fields in the
-JSON it reads. So config injection reaches the CLI output, but a stale skill never tells
-the agent to consume it. Running `openspec update` should refresh them.
+- 那个 spec 漂移 agent？
+- 那个 dashboard？
+
+- 想清楚我们如何更好地使用 agent 会话与轨迹
 
 
-## From docs-lab drafting (2026-08-19, schemas page)
+## 来自 docs-lab 草拟（2026-08-19，project-config 页面）
 
-Product issues found while verifying the schema system (all file refs current as of today):
+产品问题，非文档：本仓库里已安装的 skills 相对当前模板已经陈旧。`.claude/skills/openspec-archive-change/SKILL.md` 里完全没有 `openspec instructions` 调用，而 `src/core/templates/workflows/archive-change.ts:40` 要求调用一次；已安装的 apply skill 也没提它读取的 JSON 里的 `context`/`operationGuidance` 字段。于是配置注入到达了 CLI 输出，陈旧的 skill 却从不告诉 agent 去消费它。运行 `openspec update` 应当刷新它们。
 
-- `schema init` next-steps output prints a command that doesn't exist in that form:
-  "Use with: openspec new --schema <name>" (schema.ts:999); real syntax is
-  `openspec new change <name> --schema <name>`.
-- `openspec new change` spinner prints the hardcoded default schema, not the resolved one
-  (new-change.ts:118): "Creating change 'x' with schema 'spec-driven'..." then "Schema: lite".
-- `schema fork` re-serializes schema.yaml (literal `instruction: |` becomes folded `>`,
-  comments dropped), so diffing a fork against upstream is noisy (schema.ts:706-712).
-- All `openspec schema` subcommands plus `openspec schemas`/`templates` use process.cwd()
-  and take no --store; they silently see nothing when run from a subdirectory, unlike
-  root-resolved commands (schema.ts:383/485/634/768).
-- `suggestSchemas` fuzzy "did you mean" helper exists but is wired to nothing
-  (project-config.ts:420).
 
-Docs follow-up: the community schema catalog lives only in legacy docs/customization.md
-(#community-schemas); customize/schemas.md links to it on GitHub. When the old docs tree
-retires, the catalog needs a docs-lab home.
+## 来自 docs-lab 草拟（2026-08-19，schemas 页面）
+
+在校验 schema 系统时发现的产品问题（所有文件引用以今日为准）：
+
+- `schema init` 的下一步输出打印了一条该形式并不存在的命令：「Use with: openspec new --schema <name>」（schema.ts:999）；真实语法是 `openspec new change <name> --schema <name>`。
+- `openspec new change` 的加载提示打印的是硬编码的默认 schema，而不是解析出的那个（new-change.ts:118）：先说「Creating change 'x' with schema 'spec-driven'...」，再说「Schema: lite」。
+- `schema fork` 会重新序列化 schema.yaml（字面量 `instruction: |` 变成折叠式 `>`，注释被丢弃），于是把复刻结果与上游做 diff 时噪声很大（schema.ts:706-712）。
+- 所有 `openspec schema` 子命令加上 `openspec schemas`/`templates` 都使用 process.cwd() 且不接受 --store；在子目录运行时它们静默地什么都看不到，与按根解析的命令不同（schema.ts:383/485/634/768）。
+- `suggestSchemas` 模糊「did you mean」辅助函数存在，却没接到任何地方（project-config.ts:420）。
+
+文档跟进：社区 schema 目录只存在于旧文档 docs/customization.md（#community-schemas）；customize/schemas.md 在 GitHub 上链接它。等旧文档树退役时，该目录需要在 docs-lab 有个归宿。

@@ -1,32 +1,32 @@
-# Overview
+# 总览
 
-> Your options for customizing OpenSpec.
+> 自定义 OpenSpec 的各种选项。
 
-OpenSpec supports multiple customization options. This page shows what each one changes and when to use it.
+OpenSpec 支持多种自定义方式。本页说明每种方式改变什么，以及什么时候该用它。
 
-## What you can customize
+## 你可以自定义什么
 
-| Option | What it changes | Use it when |
+| 选项 | 它改变什么 | 什么时候用 |
 |---|---|---|
-| [Profiles](profiles.md) | Which workflows are installed | You want additional workflows and working patterns, or to remove workflows you don't need |
-| [Project configuration](project-config.md) | The instructions injected into every workflow run: context, rules, and operation guidance (`config.yaml`) | You want changes planned your way, like tasks always including Playwright tests |
-| [Schemas](schemas.md) | What OpenSpec produces: the artifacts, their order, and their templates | Changes should produce different planning files, sections, or formats |
+| [Profiles](profiles.md) | 安装哪些工作流 | 你想要更多工作流和协作方式，或者想删掉用不到的工作流 |
+| [项目配置](project-config.md) | 注入每次工作流运行的指令：context、rules 和操作指引（`config.yaml`） | 你希望 change 按你的方式来规划，比如任务里必须包含 Playwright 测试 |
+| [Schemas](schemas.md) | OpenSpec 产出什么：产物、它们的顺序以及模板 | 你希望 change 产出不同的规划文件、章节或格式 |
 
-## Not sure which to use?
+## 不确定该用哪个？
 
-Config and schemas are two levels of customization. Pick by how hands-on you want to get:
+配置和 schema 是两个层次的自定义。按你想要的动手程度来选：
 
-- **Start with [project configuration](project-config.md)**: it's lighter, and for most projects it's enough. You keep the standard artifacts and add your own context and rules on top.
-- **Fork a [schema](schemas.md) when adding isn't enough**: config only adds on top of the core workflow. It can add a rule like "tasks always include tests," but it can't drop the design doc or rename a file. That's schema territory. Forking gives you your own copy to edit.
+- **从[项目配置](project-config.md)开始**：它更轻，对大多数项目来说已经够用。你保留标准产物，在其之上补充自己的 context 和 rules。
+- **当"往上加"还不够时，fork 一个 [schema](schemas.md)**：配置只能在核心工作流之上做加法。它可以加一条"任务必须包含测试"这样的规则，但没法删掉 design 文档或给文件改名。那属于 schema 的地盘。Fork 之后你会得到一份可以随意编辑的自己的副本。
 
-*"Fork" here means the `openspec schema fork` command, not forking a git repo. [Schemas](schemas.md) has the details.*
+*这里的"fork"指 `openspec schema fork` 命令，不是 fork 一个 git 仓库。详见 [Schemas](schemas.md)。*
 
 ```mermaid
 flowchart LR
-    a["The workflows should know my stack and conventions"] --> config
-    b["One artifact needs an extra rule, like tasks always including tests"] --> config
-    c["Different artifacts, file names, or document structure"] --> schema
-    d["The built-in instructions say things my team does differently"] --> schema
-    config["Project configuration<br/>(config.yaml)"]
-    schema["Fork a schema<br/>(openspec schema fork)"]
+    a["工作流应该了解我的技术栈和约定"] --> config
+    b["某个产物需要额外一条规则，比如任务必须包含测试"] --> config
+    c["不同的产物、文件名或文档结构"] --> schema
+    d["内置指令写的内容和我们团队的做法不一样"] --> schema
+    config["项目配置<br/>(config.yaml)"]
+    schema["Fork 一个 schema<br/>(openspec schema fork)"]
 ```

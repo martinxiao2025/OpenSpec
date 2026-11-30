@@ -1,11 +1,11 @@
-# Apply a change
+# 实施一个 change
 
-> Run the plan: pacing, context windows, and picking up where you left off.
+> 跑完计划：节奏把握、上下文窗口，以及从中断处接着做。
 
-<!-- Skeleton: headings only. Promoted out of examples.md in review round 2. -->
+<!-- 骨架：仅有标题。评审第二轮时从 examples.md 提升出来。 -->
 
-## Task by task or all at once
+## 逐项实施还是整体实施
 
-## Managing the context window
+## 管理上下文窗口
 
-## Continue and fast-forward
+## 继续与快进

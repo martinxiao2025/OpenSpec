@@ -1,22 +1,20 @@
-# Multi-Language Guide
+# 多语言指南
 
-Configure OpenSpec to generate artifacts in languages other than English.
+配置 OpenSpec，让产物用英语之外的语言生成。
 
-## Quick Setup
+## 快速设置
 
-For a new project, set the language during initialization:
+新项目在初始化时设定语言：
 
 ```bash
 openspec init --language "Portuguese (pt-BR)"
 ```
 
-This writes the language instruction to `openspec/config.yaml`. If the project
-already has a config, edit its `context` field directly so existing project
-guidance is preserved.
+这会把语言指令写进 `openspec/config.yaml`。若项目已有配置，直接编辑它的 `context` 字段，以保留现有项目指引。
 
-You can also configure the same behavior manually:
+你也可以手动配置同样的行为：
 
-Add a language instruction to your `openspec/config.yaml`:
+在你的 `openspec/config.yaml` 里加一段语言指令：
 
 ```yaml
 schema: spec-driven
@@ -30,15 +28,13 @@ context: |
   Tech stack: TypeScript, React, Node.js
 ```
 
-That's it. All generated artifacts will now be in Portuguese.
+就这些。此后所有生成的产物都会用该语言。
 
-OpenSpec's document structure and normative `SHALL`/`MUST` keywords remain in
-English because validation relies on them. The surrounding requirement and
-scenario prose can use your selected language.
+OpenSpec 的文档结构和规范性的 `SHALL`/`MUST` 关键词仍保留英文，因为校验依赖它们。需求与场景的叙述文字则可以用你选的语言。
 
-## Language Examples
+## 语言示例
 
-### Portuguese (Brazil)
+### 葡萄牙语（巴西）
 
 ```yaml
 context: |
@@ -46,7 +42,7 @@ context: |
   All artifacts must be written in Brazilian Portuguese.
 ```
 
-### Spanish
+### 西班牙语
 
 ```yaml
 context: |
@@ -54,7 +50,7 @@ context: |
   Todos los artefactos deben escribirse en español.
 ```
 
-### Chinese (Simplified)
+### 中文（简体）
 
 ```yaml
 context: |
@@ -62,7 +58,7 @@ context: |
   所有产出物必须用简体中文撰写。
 ```
 
-### Japanese
+### 日语
 
 ```yaml
 context: |
@@ -70,7 +66,7 @@ context: |
   すべての成果物は日本語で作成してください。
 ```
 
-### French
+### 法语
 
 ```yaml
 context: |
@@ -78,7 +74,7 @@ context: |
   Tous les artefacts doivent être rédigés en français.
 ```
 
-### German
+### 德语
 
 ```yaml
 context: |
@@ -86,11 +82,11 @@ context: |
   Alle Artefakte müssen auf Deutsch verfasst werden.
 ```
 
-## Tips
+## 提示
 
-### Handle Technical Terms
+### 处理技术术语
 
-Decide how to handle technical terminology:
+决定如何处理技术术语：
 
 ```yaml
 context: |
@@ -100,9 +96,9 @@ context: |
   - Code examples and file paths remain in English
 ```
 
-### Combine with Other Context
+### 与其他上下文组合
 
-Language settings work alongside your other project context:
+语言设置与其他项目上下文并行生效：
 
 ```yaml
 schema: spec-driven
@@ -115,18 +111,18 @@ context: |
   Database: PostgreSQL with Prisma ORM
 ```
 
-## Verification
+## 验证
 
-To verify your language config is working:
+验证你的语言配置是否生效：
 
 ```bash
-# Check the instructions - should show your language context
+# 查看指令 —— 应显示你的语言上下文
 openspec instructions proposal --change my-change
 
-# Output will include your language context
+# 输出中会包含你的语言上下文
 ```
 
-## Related Documentation
+## 相关文档
 
-- [Customization Guide](./customization.md) - Project configuration options
-- [Workflows Guide](./workflows.md) - Full workflow documentation
+- [定制指南](./customization.md) —— 项目配置选项
+- [工作流指南](./workflows.md) —— 完整工作流文档

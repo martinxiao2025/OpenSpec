@@ -1,9 +1,9 @@
-# Concepts
+# 概念
 
-> What the two artifacts are, and how a change describes a diff against current specs.
+> 两个产物分别是什么，以及一个 change 如何描述相对于当前 specs 的差异。
 
-<!-- Skeleton: headings only. Narrowed in review round 3 (dedup pass). The quickstart's archive file-steps absorbed the loop mechanics this page once planned to own, so the loop section is gone: the quickstart is the loop's only teacher, and core-vs-optional moved to customize/profiles.md. The fixed-vs-shapeable section was cut entirely (customize/overview.md dropped that framing in review, 2026-08-14: it opens straight on the options and never says what can't be changed). What remains is the one explanation this page owns: the artifacts. Specs absorbs "What a spec is"; Changes owns the delta concept: one worked delta block (ADDED/MODIFIED/REMOVED, from docs/concepts.md's core) showing a change as a diff against current specs; the file-format rules live in reference/schemas/spec-driven/index.md (Delta specs section). Disk paths appear inline with the concept that owns them (specs/ under Specs, changes/ under Changes), never as a layout section. Close with link lines: quickstart for the loop, customize/overview for the customization options. When to archive relative to a branch or PR stays in guides/teams.md. -->
+<!-- 骨架：仅有标题。第三轮评审（去重）时收窄。快速上手的归档 file-steps 吸收了本页原本负责的循环机制，所以循环那一节已删除：快速上手是循环的唯一讲授处，core 与可选项的内容移到了 customize/profiles.md。固定与可塑那部分整体删掉了（customize/overview.md 在评审时放弃了这个框架，2026-08-14：它直接从选项讲起，从不说哪些不能改）。剩下的就是这一页独有的解释：两个产物。Specs 涵盖"什么是 spec"；Changes 负责增量概念：一个可用的增量块（ADDED/MODIFIED/REMOVED，取自 docs/concepts.md 的核心），展示一个 change 如何作为相对当前 specs 的差异；文件格式规则见 reference/schemas/spec-driven/index.md（Delta specs 一节）。磁盘路径与所属概念一起就地出现（Specs 条目下的 specs/，Changes 条目下的 changes/），绝不单独作为目录布局一节。结尾放链接行：循环指向快速上手，自定义选项指向 customize/overview。归档相对分支或 PR 的时机留在 guides/teams.md。 -->
 
-## Specs: the system as built
+## Specs：系统实际构建的样子
 
-## Changes: a folder of deltas
+## Changes：一堆增量组成的文件夹

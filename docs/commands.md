@@ -1,64 +1,61 @@
-# Commands
+# 命令
 
-This is the reference for OpenSpec's slash commands. These commands are invoked in your AI coding assistant's chat interface (e.g., Claude Code, Cursor, Devin Desktop).
+这是 OpenSpec 斜杠命令的参考。这些命令在你的 AI 编码助手聊天界面里调用（例如 Claude Code、Cursor、Devin Desktop）。
 
-For workflow patterns and when to use each command, see [Workflows](workflows.md). For CLI commands, see [CLI](cli.md).
+工作流模式与各命令的适用时机，见[工作流](workflows.md)。CLI 命令见 [CLI](cli.md)。
 
-These pages use `/opsx:<command>` as the canonical name. Some tools spell it
-differently — Cursor and GitHub Copilot register `/opsx-propose`, Codex uses
-`$openspec-propose` — so check [How To Invoke](supported-tools.md#how-to-invoke)
-for your tool. The files OpenSpec generates already use the right form.
+本系列页面用 `/opsx:<command>` 作为规范名。有些工具写法不同 —— Cursor 与 GitHub Copilot 注册为 `/opsx-propose`，Codex 用 `$openspec-propose` —— 所以请到[如何调用](supported-tools.md#how-to-invoke)查看你的工具。OpenSpec 生成的文件本身已经用对了形式。
 
-## Quick Reference
+## 快速参考
 
-### Default Quick Path (`core` profile)
+### 默认快捷路径（`core` 配置档）
 
-| Command | Purpose |
+| 命令 | 用途 |
 |---------|---------|
-| `/opsx:propose` | Create a change and generate planning artifacts in one step |
-| `/opsx:explore` | Think through ideas before committing to a change |
-| `/opsx:apply` | Implement tasks from the change |
-| `/opsx:update` | Revise a change's planning artifacts and keep them coherent |
-| `/opsx:sync` | Merge delta specs into main specs |
-| `/opsx:archive` | Archive a completed change |
+| `/opsx:propose` | 一步创建 change 并生成规划产物 |
+| `/opsx:explore` | 在下定一个 change 之前推敲想法 |
+| `/opsx:apply` | 实施 change 中的任务 |
+| `/opsx:update` | 修订 change 的规划产物并保持其自洽 |
+| `/opsx:sync` | 把 delta specs 合并进主 specs |
+| `/opsx:archive` | 归档一个已完成的 change |
 
-### Expanded Workflow Commands (custom workflow selection)
+### 扩展工作流命令（自定义工作流选择）
 
-| Command | Purpose |
+| 命令 | 用途 |
 |---------|---------|
-| `/opsx:new` | Start a new change scaffold |
-| `/opsx:continue` | Create the next artifact based on dependencies |
-| `/opsx:ff` | Fast-forward: create all planning artifacts at once |
-| `/opsx:verify` | Validate implementation matches artifacts |
-| `/opsx:bulk-archive` | Archive multiple changes at once |
-| `/opsx:onboard` | Guided tutorial through the complete workflow |
+| `/opsx:new` | 起一个新的 change 骨架 |
+| `/opsx:continue` | 按依赖创建下一个产物 |
+| `/opsx:ff` | 快进：一次创建全部规划产物 |
+| `/opsx:verify` | 校验实现与产物一致 |
+| `/opsx:bulk-archive` | 一次归档多个 change |
+| `/opsx:onboard` | 走完整工作流的引导式教程 |
 
-The default global profile is `core`. To enable expanded workflow commands, run `openspec config profile`, select workflows, then run `openspec update` in your project.
+默认全局配置档是 `core`。要启用扩展工作流命令，运行 `openspec config profile`，选择工作流，然后在项目里运行 `openspec update`。
 
 ---
 
-## Command Reference
+## 命令参考
 
 ### `/opsx:propose`
 
-Create a new change and generate planning artifacts in one step. This is the default start command in the `core` profile.
+一步创建新 change 并生成规划产物。这是 `core` 配置档里的默认起步命令。
 
-**Syntax:**
+**语法：**
 ```text
 /opsx:propose [change-name-or-description]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name-or-description` | No | Kebab-case name or plain-language change description |
+| `change-name-or-description` | 否 | kebab-case 名称，或自然语言的 change 描述 |
 
-**What it does:**
-- Creates `openspec/changes/<change-name>/`
-- Generates artifacts needed before implementation (for `spec-driven`: proposal, specs, design, tasks)
-- Stops when the change is ready for `/opsx:apply`
+**它做什么：**
+- 创建 `openspec/changes/<change-name>/`
+- 生成实施前所需的产物（对 `spec-driven`：proposal、specs、design、tasks）
+- 当 change 已可供 `/opsx:apply` 使用时停下
 
-**Example:**
+**示例：**
 ```text
 You: /opsx:propose add-dark-mode
 
@@ -70,37 +67,37 @@ AI:  Created openspec/changes/add-dark-mode/
      Ready for implementation. Run /opsx:apply.
 ```
 
-**Tips:**
-- Use this for the fastest end-to-end path
-- If you want step-by-step artifact control, enable expanded workflows and use `/opsx:new` + `/opsx:continue`
+**提示：**
+- 需要最快的端到端路径时用它
+- 若想要逐产物的精细控制，启用扩展工作流并用 `/opsx:new` + `/opsx:continue`
 
 ---
 
 ### `/opsx:explore`
 
-> **Start here when you're unsure.** Explore is a no-stakes thinking partner: it reads your codebase, compares options, and sharpens a fuzzy idea into a concrete plan before any code gets written. It ships in the default profile. For the full case and more examples, see the [Explore First](explore.md) guide.
+> **不确定时就从这里开始。** Explore 是一个零风险的思考伙伴：它读你的代码库、比较选项，在任何代码写出之前把一个模糊想法磨成具体计划。它随默认配置档提供。完整来由与更多例子见[先探索](explore.md)指南。
 
-Think through ideas, investigate problems, and clarify requirements before committing to a change.
+在下定一个 change 之前，推敲想法、调查问题、澄清需求。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:explore [topic]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `topic` | No | What you want to explore or investigate |
+| `topic` | 否 | 你想探索或调查的内容 |
 
-**What it does:**
-- Opens an exploratory conversation with no structure required
-- Investigates the codebase to answer questions
-- Compares options and approaches
-- Creates visual diagrams to clarify thinking
-- Captures the exploration when you ask, or when you say yes to its offer: scaffolds a change with `openspec new change` and writes the planning artifacts you name, or updates an existing change's artifacts
-- Can transition to `/opsx:propose` (default) or `/opsx:new` (expanded workflow) when insights crystallize
+**它做什么：**
+- 打开一场不需要结构的探索式对话
+- 调查代码库以回答问题
+- 比较选项与路径
+- 画可视化图以澄清思路
+- 在你要求、或你对它的提议说 yes 时，把探索收口：用 `openspec new change` 搭一个 change，并写出你点名的规划产物，或更新已有 change 的产物
+- 当洞察成形时可以转入 `/opsx:propose`（默认）或 `/opsx:new`（扩展工作流）
 
-**Example:**
+**示例：**
 ```text
 You: /opsx:explore
 
@@ -131,44 +128,44 @@ AI:  Started openspec/changes/add-jwt-auth/. Say the word and I'll
      write the proposal, specs, and tasks from what we just worked out.
 ```
 
-**Tips:**
-- Use when requirements are unclear or you need to investigate
-- It never writes code, and writes nothing else unless you ask, or say yes when it offers
-- Good for comparing multiple approaches before deciding
-- Can read files and search the codebase
+**提示：**
+- 需求不清或需要调查时用它
+- 它从不写代码，也不会写别的东西 —— 除非你要求，或它在提议时你说了 yes
+- 适合在决定前比较多种路径
+- 可以读文件、搜代码库
 
 ---
 
 ### `/opsx:new`
 
-Start a new change scaffold. Creates the change folder and waits for you to generate artifacts with `/opsx:continue` or `/opsx:ff`.
+起一个新的 change 骨架。创建 change 文件夹，然后等你用 `/opsx:continue` 或 `/opsx:ff` 生成产物。
 
-This command is part of the expanded workflow set (not included in the default `core` profile).
+此命令属于扩展工作流命令集（不在默认 `core` 配置档内）。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:new [change-name] [--schema <schema-name>]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name` | No | Name for the change folder (prompted if not provided) |
-| `--schema` | No | Workflow schema to use (default: from config or `spec-driven`) |
+| `change-name` | 否 | change 文件夹的名字（未提供则提示输入） |
+| `--schema` | 否 | 要用的工作流 schema（默认：取自配置或 `spec-driven`） |
 
-**What it does:**
-- Creates `openspec/changes/<change-name>/` directory
-- Creates `.openspec.yaml` metadata file in the change folder
-- Shows the first artifact template ready for creation
-- Prompts for change name and schema if not provided
+**它做什么：**
+- 创建 `openspec/changes/<change-name>/` 目录
+- 在 change 文件夹里创建 `.openspec.yaml` 元数据文件
+- 显示第一个待创建的产物模板
+- 未提供时提示输入 change 名与 schema
 
-**What it creates:**
+**它创建什么：**
 ```
 openspec/changes/<change-name>/
-└── .openspec.yaml    # Change metadata (schema, created date)
+└── .openspec.yaml    # change 元数据（schema、创建日期）
 ```
 
-**Example:**
+**示例：**
 ```
 You: /opsx:new add-dark-mode
 
@@ -179,35 +176,35 @@ AI:  Created openspec/changes/add-dark-mode/
      Use /opsx:continue to create it, or /opsx:ff to create all artifacts.
 ```
 
-**Tips:**
-- Use descriptive names: `add-feature`, `fix-bug`, `refactor-module`
-- Avoid generic names like `update`, `changes`, `wip`
-- Schema can also be set in project config (`openspec/config.yaml`)
+**提示：**
+- 用有描述性的名字：`add-feature`、`fix-bug`、`refactor-module`
+- 避免 `update`、`changes`、`wip` 这类泛名
+- schema 也可在项目配置里设定（`openspec/config.yaml`）
 
 ---
 
 ### `/opsx:continue`
 
-Create the next artifact in the dependency chain. Creates one artifact at a time for incremental progress.
+在依赖链中创建下一个产物。一次一个，用于增量推进。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:continue [change-name]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name` | No | Which change to continue (inferred from context if not provided) |
+| `change-name` | 否 | 继续哪个 change（未提供则从上下文推断） |
 
-**What it does:**
-- Queries the artifact dependency graph
-- Shows which artifacts are ready vs blocked
-- Creates the first ready artifact
-- Reads dependency files for context
-- Shows what becomes available after creation
+**它做什么：**
+- 查询产物依赖图
+- 显示哪些产物就绪、哪些被挡
+- 创建第一个就绪的产物
+- 读取依赖文件以取得上下文
+- 显示创建之后什么变为可用
 
-**Example:**
+**示例：**
 ```
 You: /opsx:continue
 
@@ -229,35 +226,35 @@ AI:  Change: add-dark-mode
      Run /opsx:continue to create the next artifact.
 ```
 
-**Tips:**
-- Use when you want to review each artifact before proceeding
-- Good for complex changes where you want control
-- Multiple artifacts may become ready simultaneously
-- You can edit created artifacts before continuing
+**提示：**
+- 想在推进前逐个评审产物时用它
+- 适合你想要掌控的复杂 change
+- 可能同时有多个产物变为就绪
+- 继续之前可以先编辑已创建的产物
 
 ---
 
 ### `/opsx:ff`
 
-Fast-forward through artifact creation. Creates all planning artifacts at once.
+快进产物创建。一次创建全部规划产物。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:ff [change-name]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name` | No | Which change to fast-forward (inferred from context if not provided) |
+| `change-name` | 否 | 快进哪个 change（未提供则从上下文推断） |
 
-**What it does:**
-- Creates all artifacts in dependency order
-- Tracks progress via todo list
-- Stops when all `apply-required` artifacts are complete
-- Reads each dependency before creating the next artifact
+**它做什么：**
+- 按依赖顺序创建全部产物
+- 通过 todo 列表跟踪进度
+- 当所有 `apply-required` 产物完成时停下
+- 创建下一个之前先读各自的依赖
 
-**Example:**
+**示例：**
 ```
 You: /opsx:ff add-dark-mode
 
@@ -272,35 +269,35 @@ AI:  Fast-forwarding add-dark-mode...
      Ready for implementation. Run /opsx:apply to begin.
 ```
 
-**Tips:**
-- Use when you have a clear picture of what you're building
-- Faster than `/opsx:continue` for straightforward changes
-- You can still edit artifacts afterward
-- Good for small to medium features
+**提示：**
+- 当你要建什么已很清楚时用它
+- 对直白的 change 比 `/opsx:continue` 更快
+- 之后仍可编辑产物
+- 适合中小特性
 
 ---
 
 ### `/opsx:apply`
 
-Implement tasks from the change. Works through the task list, writing code and checking off items.
+实施 change 中的任务。挨个处理任务清单，写代码并勾选条目。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:apply [change-name]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name` | No | Which change to implement (inferred from context if not provided) |
+| `change-name` | 否 | 实施哪个 change（未提供则从上下文推断） |
 
-**What it does:**
-- Reads `tasks.md` and identifies incomplete tasks
-- Works through tasks one by one
-- Writes code, creates files, runs tests as needed
-- Marks tasks complete with checkboxes `[x]`
+**它做什么：**
+- 读 `tasks.md` 并识别未完成任务
+- 逐个处理任务
+- 按需写代码、创建文件、跑测试
+- 用复选框 `[x]` 标记任务完成
 
-**Example:**
+**示例：**
 ```
 You: /opsx:apply
 
@@ -323,44 +320,44 @@ AI:  Implementing add-dark-mode...
      ...
 ```
 
-**Tips:**
-- Can resume where you left off if interrupted
-- Use for parallel changes by specifying the change name
-- Completion state is tracked in `tasks.md` checkboxes
+**提示：**
+- 中断后可从中断处继续
+- 指定 change 名可并行处理多个 change
+- 完成状态记录在 `tasks.md` 的复选框里
 
 ---
 
 ### `/opsx:update`
 
-Revise a change's existing planning artifacts and keep them coherent with one another. Planning artifacts only - it never edits code.
+修订 change 已有的规划产物，并让它们彼此自洽。只管规划产物 —— 它从不编辑代码。
 
-**Syntax:**
+**语法：**
 
 ```text
 /opsx:update [change-name]
 ```
 
-**Arguments:**
+**参数：**
 
-| Argument | Required | Description |
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name` | No | Which change to update (inferred from context if not provided) |
+| `change-name` | 否 | 更新哪个 change（未提供则从上下文推断） |
 
-**What it does:**
+**它做什么：**
 
-- Reads the change's artifacts via `openspec status --change <name> --json`
-- Applies your requested revision, or reviews the artifacts for contradictions if you didn't name one
-- Reconciles the other existing artifacts in any direction (a design edit may ripple back to the proposal)
-- Confirms every edit with you before writing, one artifact at a time
-- Ends by recommending the next step: `/opsx:continue` (unstarted artifacts), `/opsx:apply` (carry a revised plan into code), or `/opsx:archive` (all done)
+- 通过 `openspec status --change <name> --json` 读取该 change 的产物
+- 应用你要求的修订；若你没点名，则审阅产物找矛盾
+- 向任意方向调和其他已有产物（一次 design 改动可能反向波及 proposal）
+- 写入前逐产物与你确认每一处编辑
+- 收尾时推荐下一步：`/opsx:continue`（有未开始的产物）、`/opsx:apply`（把修订后的计划带进代码）、`/opsx:archive`（全部完成）
 
-**Missing files:**
+**缺失文件：**
 
-- For a glob artifact such as `specs/**/*.md` with at least one existing file, update can propose a missing companion file. It uses the schema's instructions and asks you to confirm the concrete path before creating it.
-- Artifacts with no files yet remain with `/opsx:continue`. Intentionally skipped artifacts stay untouched.
-- New files must stay inside the change directory. If a file appears at the confirmed path before creation, update stops instead of overwriting it.
+- 对 `specs/**/*.md` 这类 glob 产物，若至少已有一个文件，update 可以提议补一个缺失的伴随文件。它用 schema 的指令，并在创建前请你确认具体路径。
+- 尚无文件的产物仍留给 `/opsx:continue`。刻意跳过的产物保持不动。
+- 新文件必须留在 change 目录内。若在创建之前该确认路径上冒出了文件，update 会停下而不是覆盖它。
 
-**Example:**
+**示例：**
 
 ```text
 You: /opsx:update add-dark-mode - we're storing the theme in a cookie now, not localStorage
@@ -377,43 +374,43 @@ AI:  Reading add-dark-mode artifacts...
      Apply revision 1? (design.md)
 ```
 
-**Tips:**
+**提示：**
 
-- It won't start an artifact with no existing files. Enable `/opsx:continue` for that, or use `openspec status` and `openspec instructions` if that optional workflow isn't installed.
-- If the change was already implemented, follow up with `/opsx:apply` so the code matches the revised plan
-- If your revision changes the *intent* of the change, start fresh with a new change instead (see [When to Update vs. Start Fresh](opsx.md#when-to-update-vs-start-fresh))
+- 它不会从零开始一个没有文件的产物。为此启用 `/opsx:continue`，或若那套可选工作流没装，就用 `openspec status` 与 `openspec instructions`。
+- 若该 change 已实施完，随后用 `/opsx:apply` 让代码与修订后的计划一致
+- 若你的修订改变了该 change 的*意图*，改为从头起一个新 change（见[何时更新 vs 从头开始](opsx.md#when-to-update-vs-start-fresh)）
 
 ---
 
 ### `/opsx:verify`
 
-Validate that implementation matches your change artifacts. Checks completeness, correctness, and coherence.
+校验实现与你的 change 产物一致。检查完整性、正确性与自洽性。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:verify [change-name]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name` | No | Which change to verify (inferred from context if not provided) |
+| `change-name` | 否 | 校验哪个 change（未提供则从上下文推断） |
 
-**What it does:**
-- Checks three dimensions of implementation quality
-- Searches codebase for implementation evidence
-- Reports issues categorized as CRITICAL, WARNING, or SUGGESTION
-- Does not block archive, but surfaces issues
+**它做什么：**
+- 检查实现质量的三个维度
+- 在代码库里搜实现证据
+- 把问题分为 CRITICAL、WARNING、SUGGESTION 报告
+- 不阻止归档，但会把问题摆出来
 
-**Verification dimensions:**
+**校验维度：**
 
-| Dimension | What it validates |
+| 维度 | 校验什么 |
 |-----------|-------------------|
-| **Completeness** | All tasks done, all requirements implemented, scenarios covered |
-| **Correctness** | Implementation matches spec intent, edge cases handled |
-| **Coherence** | Design decisions reflected in code, patterns consistent |
+| **完整性** | 所有任务已完成、所有需求已实现、场景已覆盖 |
+| **正确性** | 实现符合 spec 意图、边界情况已处理 |
+| **自洽性** | 设计决策体现于代码、模式一致 |
 
-**Example:**
+**示例：**
 ```
 You: /opsx:verify
 
@@ -445,36 +442,36 @@ AI:  Verifying add-dark-mode...
      2. Update design.md to reflect Tailwind usage, or refactor to use CSS variables
 ```
 
-**Tips:**
-- Run before archiving to catch mismatches early
-- Warnings don't block archive but indicate potential issues
-- Good for reviewing AI's work before committing
-- Can reveal drift between artifacts and implementation
+**提示：**
+- 归档前运行，尽早抓住不一致
+- 警告不阻止归档，但指示潜在问题
+- 适合提交前评审 AI 的工作
+- 能暴露产物与实现之间的漂移
 
 ---
 
 ### `/opsx:sync`
 
-**Optional command.** Merge delta specs from a change into main specs. Archive will prompt to sync if needed, so you typically don't need to run this manually.
+**可选命令。** 把 change 的 delta specs 合并进主 specs。需要时 archive 会提示同步，所以通常不必手动跑它。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:sync [change-name]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name` | No | Which change to sync (inferred from context if not provided) |
+| `change-name` | 否 | 同步哪个 change（未提供则从上下文推断） |
 
-**What it does:**
-- Reads delta specs from change folder
-- Parses ADDED/MODIFIED/REMOVED/RENAMED sections
-- Merges changes into main `openspec/specs/` directory
-- Preserves existing content not mentioned in delta
-- Does not archive the change (remains active)
+**它做什么：**
+- 从 change 文件夹读取 delta specs
+- 解析 ADDED/MODIFIED/REMOVED/RENAMED 段
+- 把改动合并进主 `openspec/specs/` 目录
+- 保留 delta 未提及的现有内容
+- 不归档该 change（它保持进行中）
 
-**Example:**
+**示例：**
 ```text
 You: /opsx:sync
 
@@ -493,45 +490,45 @@ AI:  Syncing add-dark-mode delta specs...
      Change remains active. Run /opsx:archive when ready to complete.
 ```
 
-**When to use manually:**
+**何时手动使用：**
 
-| Scenario | Use sync? |
+| 情形 | 用 sync？ |
 |----------|-----------|
-| Long-running change, want specs in main before archiving | Yes |
-| Multiple parallel changes need the updated base specs | Yes |
-| Want to preview/review the merge separately | Yes |
-| Quick change, going straight to archive | No (archive handles it) |
+| 长跑的 change，想在归档前让 specs 进主库 | 是 |
+| 多个并行 change 需要更新后的基础 specs | 是 |
+| 想单独预览/评审这次合并 | 是 |
+| 快速 change，直接归档 | 否（archive 会处理） |
 
-**Tips:**
-- Sync is intelligent, not copy-paste
-- Can add scenarios to existing requirements without duplicating
-- Change stays active after sync (not archived)
-- Most users will never need to call this directly—archive prompts if needed
+**提示：**
+- Sync 是智能的，不是复制粘贴
+- 能给已有需求追加场景而不重复
+- 同步后 change 仍进行中（未归档）
+- 多数用户永远不必直接调用 —— 需要时 archive 会提示
 
 ---
 
 ### `/opsx:archive`
 
-Archive a completed change. Finalizes the change and moves it to the archive folder.
+归档一个已完成的 change。收尾该 change 并移到归档文件夹。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:archive [change-name]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-name` | No | Which change to archive (inferred from context if not provided) |
+| `change-name` | 否 | 归档哪个 change（未提供则从上下文推断） |
 
-**What it does:**
-- Checks artifact completion status
-- Checks task completion (warns if incomplete)
-- Offers to sync delta specs if not already synced
-- Moves change folder to `openspec/changes/archive/YYYY-MM-DD-<name>/`
-- Preserves all artifacts for audit trail
+**它做什么：**
+- 检查产物完成状态
+- 检查任务完成（未完成则警告）
+- 若 delta specs 尚未同步，提议同步
+- 把 change 文件夹移到 `openspec/changes/archive/YYYY-MM-DD-<name>/`
+- 保留全部产物以供审计追溯
 
-**Example:**
+**示例：**
 ```text
 You: /opsx:archive
 
@@ -554,36 +551,36 @@ AI:  ✓ Synced specs to openspec/specs/ui/spec.md
      Change archived successfully.
 ```
 
-**Tips:**
-- Archive won't block on incomplete tasks, but will warn
-- Delta specs can be synced during archive or beforehand
-- Archived changes are preserved for history
-- Use `/opsx:verify` first to catch issues
+**提示：**
+- archive 不会因任务未完成而阻止，但会警告
+- delta specs 可在归档时同步，也可提前同步
+- 已归档的 change 为历史保留
+- 先用 `/opsx:verify` 抓问题
 
 ---
 
 ### `/opsx:bulk-archive`
 
-Archive multiple completed changes at once. Handles spec conflicts between changes.
+一次归档多个已完成的 change。处理 change 之间的 spec 冲突。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:bulk-archive [change-names...]
 ```
 
-**Arguments:**
-| Argument | Required | Description |
+**参数：**
+| 参数 | 必填 | 说明 |
 |----------|----------|-------------|
-| `change-names` | No | Specific changes to archive (prompts to select if not provided) |
+| `change-names` | 否 | 要归档的具体 change（未提供则提示选择） |
 
-**What it does:**
-- Lists all completed changes
-- Validates each change before archiving
-- Detects spec conflicts across changes
-- Resolves conflicts by checking what's actually implemented
-- Archives in chronological order
+**它做什么：**
+- 列出所有已完成的 change
+- 归档前逐个校验
+- 检测跨 change 的 spec 冲突
+- 通过检查实际实现了什么来解决冲突
+- 按时间顺序归档
 
-**Example:**
+**示例：**
 ```
 You: /opsx:bulk-archive
 
@@ -610,45 +607,45 @@ AI:  ✓ Archived add-dark-mode
      Specs merged: add-dark-mode → update-footer
 ```
 
-**Tips:**
-- Good for parallel work streams
-- Conflict resolution is agentic (checks codebase)
-- Changes are archived in order of creation
-- Prompts before overwriting spec content
+**提示：**
+- 适合并行的工作流
+- 冲突解决是 agentic 的（检查代码库）
+- change 按创建顺序归档
+- 覆盖 spec 内容之前会提示
 
 ---
 
 ### `/opsx:onboard`
 
-Guided onboarding through the complete OpenSpec workflow. An interactive tutorial using your actual codebase.
+走完整 OpenSpec 工作流的引导式上手。用你真实代码库的交互式教程。
 
-**Syntax:**
+**语法：**
 ```
 /opsx:onboard
 ```
 
-**What it does:**
-- Walks through a complete workflow cycle with narration
-- Scans your codebase for real improvement opportunities
-- Creates an actual change with real artifacts
-- Implements actual work (small, safe changes)
-- Archives the completed change
-- Explains each step as it happens
+**它做什么：**
+- 带讲解地走完整一轮工作流
+- 扫描你的代码库找真实改进机会
+- 创建一个真正有产物的 change
+- 实施真正的工作（小而安全的改动）
+- 归档已完成的 change
+- 随发生逐解释每一步
 
-**Phases:**
-1. Welcome and codebase analysis
-2. Finding an improvement opportunity
-3. Creating a change (`/opsx:new`)
-4. Writing the proposal
-5. Creating specs
-6. Writing the design
-7. Creating tasks
-8. Implementing tasks (`/opsx:apply`)
-9. Verifying implementation
-10. Archiving the change
-11. Summary and next steps
+**阶段：**
+1. 欢迎与代码库分析
+2. 找一个改进机会
+3. 创建 change（`/opsx:new`）
+4. 写 proposal
+5. 创建 specs
+6. 写 design
+7. 创建 tasks
+8. 实施任务（`/opsx:apply`）
+9. 校验实现
+10. 归档该 change
+11. 总结与下一步
 
-**Example:**
+**示例：**
 ```
 You: /opsx:onboard
 
@@ -670,110 +667,107 @@ AI:  Welcome to OpenSpec!
      Which interests you? (or suggest something else)
 ```
 
-**Tips:**
-- Best for new users learning the workflow
-- Uses real code, not toy examples
-- Creates a real change you can keep or discard
-- Takes 15-30 minutes to complete
+**提示：**
+- 最适合要学习工作流的新用户
+- 用真实代码，不是玩具例子
+- 创建一个你可以保留或丢弃的真实 change
+- 完成需 15–30 分钟
 
 ---
 
-## Command Syntax by AI Tool
+## 按 AI 工具的命令语法
 
-Different AI tools use slightly different command syntax. Use the format that matches your tool:
+不同 AI 工具用略有差别的命令语法。用与你工具匹配的形式：
 
-| Your tool's command file | Syntax example | Example tools |
+| 你工具的命令文件 | 语法示例 | 示例工具 |
 |--------------------------|----------------|---------------|
-| `.../commands/opsx/<id>.*` | `/opsx:propose`, `/opsx:apply` | Claude Code, Gemini CLI, Crush |
-| `.../opsx-<id>.*` | `/opsx-propose`, `/opsx-apply` | Cursor, Devin Desktop, Copilot (IDE), Trae, Oh My Pi |
-| none — skills only | `/openspec-propose`, `/openspec-apply-change` | CodeArts, ForgeCode, Hermes, MiniMax Code, Mistral Vibe, Zed Agent, shared `.agents` |
-| none — Kimi Code | `/skill:openspec-propose` | Kimi Code |
-| none — Codex CLI | `$openspec-propose` | Codex |
+| `.../commands/opsx/<id>.*` | `/opsx:propose`、`/opsx:apply` | Claude Code、Gemini CLI、Crush |
+| `.../opsx-<id>.*` | `/opsx-propose`、`/opsx-apply` | Cursor、Devin Desktop、Copilot（IDE）、Trae、Oh My Pi |
+| 无 —— 仅技能 | `/openspec-propose`、`/openspec-apply-change` | CodeArts、ForgeCode、Hermes、MiniMax Code、Mistral Vibe、Zed Agent、共享 `.agents` |
+| 无 —— Kimi Code | `/skill:openspec-propose` | Kimi Code |
+| 无 —— Codex CLI | `$openspec-propose` | Codex |
 
-> **Devin Desktop vs Devin Local:** the `.devin/workflows/opsx-*.md` files give
-> Devin Desktop `/opsx-propose`. Devin Local has no workflows — use the skills
-> OpenSpec writes to `.devin/skills/`, e.g. `/openspec-propose`, which work on
-> both agents.
+> **Devin Desktop vs Devin Local：** `.devin/workflows/opsx-*.md` 文件给 Devin Desktop 提供 `/opsx-propose`。Devin Local 没有 workflows —— 用 OpenSpec 写到 `.devin/skills/` 的技能，例如 `/openspec-propose`，它对两种 agent 都可用。
 
-The intent is the same across tools, but how commands are surfaced can differ by integration. [How To Invoke](supported-tools.md#how-to-invoke) lists every supported tool; this table shows only examples of each shape.
+意图在各工具间相同，但命令的呈现方式可能因集成而异。[如何调用](supported-tools.md#how-to-invoke)列出了每个受支持的工具；本表只展示每种形态的示例。
 
-> **Note:** GitHub Copilot commands (`.github/prompts/*.prompt.md`) are only available in IDE extensions (VS Code, JetBrains, Visual Studio). GitHub Copilot CLI does not currently support custom prompt files — see [Supported Tools](supported-tools.md) for details and workarounds.
+> **注意：** GitHub Copilot 命令（`.github/prompts/*.prompt.md`）只在 IDE 扩展（VS Code、JetBrains、Visual Studio）里可用。GitHub Copilot CLI 目前不支持自定义提示文件 —— 详见[受支持的工具](supported-tools.md)。
 
 ---
 
-## Legacy Commands
+## 旧版命令
 
-These commands use the older "all-at-once" workflow. They still work but OPSX commands are recommended.
+这些命令使用较旧的「一次全给」工作流。它们仍可用，但推荐 OPSX 命令。
 
-| Command | What it does |
+| 命令 | 它做什么 |
 |---------|--------------|
-| `/openspec:proposal` | Create all artifacts at once (proposal, specs, design, tasks) |
-| `/openspec:apply` | Implement the change |
-| `/openspec:archive` | Archive the change |
+| `/openspec:proposal` | 一次创建全部产物（proposal、specs、design、tasks） |
+| `/openspec:apply` | 实施该 change |
+| `/openspec:archive` | 归档该 change |
 
-**When to use legacy commands:**
-- Existing projects using the old workflow
-- Simple changes where you don't need incremental artifact creation
-- Preference for the all-or-nothing approach
+**何时用旧版命令：**
+- 使用旧工作流的现有项目
+- 不需要增量创建产物的简单 change
+- 偏好全有或全无的方式
 
-**Migrating to OPSX:**
-Legacy changes can be continued with OPSX commands. The artifact structure is compatible.
-
----
-
-## Troubleshooting
-
-### "Change not found"
-
-The command couldn't identify which change to work on.
-
-**Solutions:**
-- Specify the change name explicitly: `/opsx:apply add-dark-mode`
-- Check that the change folder exists: `openspec list`
-- Verify you're in the right project directory
-
-### "No artifacts ready"
-
-All artifacts are either complete or blocked by missing dependencies.
-
-**Solutions:**
-- Run `openspec status --change <name>` to see what's blocking
-- Check if required artifacts exist
-- Create missing dependency artifacts first
-
-### "Schema not found"
-
-The specified schema doesn't exist.
-
-**Solutions:**
-- List available schemas: `openspec schemas`
-- Check spelling of schema name
-- Create the schema if it's custom: `openspec schema init <name>`
-
-### Commands not recognized
-
-The AI tool doesn't recognize OpenSpec commands.
-
-**Solutions:**
-- Ensure OpenSpec is initialized: `openspec init`
-- Regenerate skills: `openspec update`
-- Check that `.claude/skills/` directory exists (for Claude Code)
-- Restart your AI tool to pick up new skills
-
-### Artifacts not generating properly
-
-The AI creates incomplete or incorrect artifacts.
-
-**Solutions:**
-- Add project context in `openspec/config.yaml`
-- Add per-artifact rules for specific guidance
-- Provide more detail in your change description
-- Use `/opsx:continue` instead of `/opsx:ff` for more control
+**迁移到 OPSX：**
+旧版 change 可以用 OPSX 命令继续。产物结构是兼容的。
 
 ---
 
-## Next Steps
+## 故障排查
 
-- [Workflows](workflows.md) - Common patterns and when to use each command
-- [CLI](cli.md) - Terminal commands for management and validation
-- [Customization](customization.md) - Create custom schemas and workflows
+### 「Change not found」（找不到 change）
+
+命令无法确定要处理哪个 change。
+
+**解决办法：**
+- 显式指定 change 名：`/opsx:apply add-dark-mode`
+- 检查 change 文件夹是否存在：`openspec list`
+- 确认你在正确的项目目录里
+
+### 「No artifacts ready」（没有就绪的产物）
+
+所有产物要么已完成，要么被缺失的依赖挡住。
+
+**解决办法：**
+- 运行 `openspec status --change <name>` 看是什么在挡
+- 检查所需产物是否存在
+- 先创建缺失的依赖产物
+
+### 「Schema not found」（找不到 schema）
+
+指定的 schema 不存在。
+
+**解决办法：**
+- 列出可用 schema：`openspec schemas`
+- 检查 schema 名拼写
+- 若是自定义 schema，就创建它：`openspec schema init <name>`
+
+### 命令不被识别
+
+AI 工具不认识 OpenSpec 命令。
+
+**解决办法：**
+- 确保 OpenSpec 已初始化：`openspec init`
+- 重新生成技能：`openspec update`
+- 检查 `.claude/skills/` 目录是否存在（对 Claude Code）
+- 重启你的 AI 工具以拾取新技能
+
+### 产物生成不正确
+
+AI 创建了不完整或错误的产物。
+
+**解决办法：**
+- 在 `openspec/config.yaml` 里加入项目上下文
+- 加入按产物的规则以给出具体指导
+- 在 change 描述里提供更多细节
+- 用 `/opsx:continue` 而非 `/opsx:ff`，以获得更多控制
+
+---
+
+## 下一步
+
+- [工作流](workflows.md) —— 常见模式与各命令的适用时机
+- [CLI](cli.md) —— 用于管理与校验的终端命令
+- [定制](customization.md) —— 创建自定义 schema 与工作流

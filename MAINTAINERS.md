@@ -1,24 +1,24 @@
-# Maintainers
+# 维护者
 
-People who maintain and guide OpenSpec.
+维护并引导 OpenSpec 的人。
 
-## Core Maintainers
+## 核心维护者
 
-| Name | GitHub | Role |
+| 姓名 | GitHub | 角色 |
 |------|--------|------|
-| Tabish Bidiwale | [@TabishB](https://github.com/TabishB) | Lead maintainer |
-| Clay Good | [@clay-good](https://github.com/clay-good) | Maintainer |
+| Tabish Bidiwale | [@TabishB](https://github.com/TabishB) | 首席维护者 |
+| Clay Good | [@clay-good](https://github.com/clay-good) | 维护者 |
 
-## Automation Maintainers
+## 自动化维护者
 
-| Name | GitHub | Role |
+| 姓名 | GitHub | 角色 |
 |------|--------|------|
-| Alfred | [@alfred-openspec](https://github.com/alfred-openspec) | Automation maintainer |
+| Alfred | [@alfred-openspec](https://github.com/alfred-openspec) | 自动化维护者 |
 
-## Advisors
+## 顾问
 
-Advisors help shape technical direction and provide guidance to the project.
+顾问帮助塑造技术方向，并为项目提供指导。
 
-| Name | GitHub | Focus |
+| 姓名 | GitHub | 关注 |
 |------|--------|-------|
-| Hari Krishnan | [@harikrishnan83](https://github.com/harikrishnan83) | Technical direction |
+| Hari Krishnan | [@harikrishnan83](https://github.com/harikrishnan83) | 技术方向 |

@@ -1,29 +1,29 @@
 # openspec
 
-> OpenSpec gives you and your coding agent a shared, reviewable plan before code is written. This file installs its CLI and sets up your project.
+> OpenSpec 在代码写出来之前，先给你和你的编码 agent 一份共享、可评审的计划。本文件负责安装它的 CLI 并设置你的项目。
 
-I want you to install OpenSpec and set up my project. Follow the steps below in order, and stop where a step tells you to stop.
+请你安装 OpenSpec 并设置我的项目。按下面的步骤依次执行，某一步说停下就停下。
 
-OBJECTIVE: Install the OpenSpec CLI globally and initialize the user's project.
+目标：全局安装 OpenSpec CLI，并初始化用户的项目。
 
-DONE WHEN:
+完成条件：
 
-- `openspec --version` prints a version number
-- the project the user confirmed has an `openspec/` folder created or refreshed by `openspec init`
-- the user has been told the exact spelling to invoke OpenSpec in their AI coding tool
+- `openspec --version` 打印出版本号
+- 用户确认的那个项目里，已有由 `openspec init` 创建或刷新的 `openspec/` 文件夹
+- 已告知用户在他们的 AI 编码工具里调用 OpenSpec 的确切写法
 
-TODO:
+待办：
 
-- [ ] Install the standalone CLI, with the user's confirmation (npm only as a fallback)
-- [ ] Verify `openspec` is on PATH
-- [ ] Confirm which folder to set up, then run `openspec init --tools <ids>` there
-- [ ] Report what init actually created and how to invoke it
+- [ ] 经用户确认后安装独立版 CLI（npm 仅作兜底）
+- [ ] 确认 `openspec` 在 PATH 上
+- [ ] 确认要设置哪个文件夹，然后在其中运行 `openspec init --tools <ids>`
+- [ ] 报告 init 实际创建了什么，以及如何调用
 
-## 1. Install
+## 1. 安装
 
-Run `openspec --version` first. If it already prints a version, the CLI is installed: say so, run `openspec version --check` (it prints the update command for how OpenSpec was installed when it can tell; otherwise update it the way it was installed, e.g. `brew upgrade openspec`), offer to run that command, and skip ahead to step 3. If it was installed with npm or another package manager, mention once that `openspec install` switches to the standalone install. Only offer it: the user may have chosen npm on purpose, so don't repeat it or switch unless they ask. Never switch an install to a different method on your own; that leaves two copies competing on PATH.
+先运行 `openspec --version`。若已打印版本，说明 CLI 已安装：照此说明，运行 `openspec version --check`（能判断安装方式时它会打印对应的更新命令；否则按原安装方式更新，例如 `brew upgrade openspec`），提出可代为运行该命令，然后跳到第 3 步。若它是用 npm 或其他包管理器安装的，提一次 `openspec install` 可切换到独立安装。只提一次：用户可能是有意选 npm，所以除非他们要求，不要重复也不要切换。绝不要自行把安装换到另一种方式；那会让两份副本在 PATH 上相争。
 
-Install the standalone OpenSpec binary (on Alpine Linux, `apk add libstdc++ libgcc` first). Show the command for the user's OS and run it only once they confirm, then skip to step 3:
+安装独立版 OpenSpec 二进制（Alpine Linux 上先 `apk add libstdc++ libgcc`）。展示对应用户操作系统的命令，只有在用户确认后才运行，然后跳到第 3 步：
 
 ```bash
 # macOS / Linux
@@ -35,49 +35,49 @@ curl -fsSL https://openspec.dev/cli/install.sh | sh
 irm https://openspec.dev/cli/install.ps1 | iex
 ```
 
-If the user would rather use a package manager, or the installer fails, continue with step 2.
+若用户更愿意用包管理器，或安装器失败，继续第 2 步。
 
-## 2. Package manager (only if step 1 did not install it)
+## 2. 包管理器（仅当第 1 步没装上时）
 
-Run `node --version`. Installing with a package manager needs Node.js 22.20.0 or higher. If Node is missing or older, don't install Node, switch versions, or reconfigure the user's version manager yourself; stop and leave them with their next move: https://nodejs.org, or, if they use a version manager like nvm, the command that would switch to a newer version.
+运行 `node --version`。用包管理器安装需要 Node.js 22.20.0 或更高。若 Node 缺失或更旧，不要自行安装 Node、切换版本或重配用户的版本管理器；停下来并给出他们的下一步：https://nodejs.org，或若他们用 nvm 这类版本管理器，给出切到更新版本的那条命令。
 
-Use whichever package manager is already on PATH, preferring npm:
+用 PATH 上已有的包管理器，优先 npm：
 
 ```bash
 npm install -g @fission-ai/openspec@latest
 pnpm add -g @fission-ai/openspec@latest
 bun add --global @fission-ai/openspec@latest
-yarn global add @fission-ai/openspec@latest   # Yarn 1.x only
+yarn global add @fission-ai/openspec@latest   # 仅 Yarn 1.x
 ```
 
-Don't pick based on this project's lockfile: a global install has nothing to do with how this repo's own dependencies are installed. If none of those four is available, stop and say so; don't improvise an install. (On Nix, point the user at the Nix section of https://openspec.dev/docs/installation instead.)
+不要依据本项目的 lockfile 来决定：全局安装与本仓库自身依赖怎么装毫无关系。这四个都没有时，停下来并说明；不要即兴发明一种安装方式。（在 Nix 上，把用户指向 https://openspec.dev/docs/installation 的 Nix 一节。）
 
-Show the exact command and get confirmation before running it; this installs software outside the project, and the user may want a different package manager to own it.
+运行前先展示确切命令并取得确认；这是在项目之外安装软件，用户可能希望由另一个包管理器拥有它。
 
-Stop and ask again if the install needs sudo or admin rights, fails with a permissions error, or reports that its global bin directory is missing or unconfigured. Never edit shell startup files (.bashrc, .zshrc, .profile, fish, PowerShell profile), and never run a setup command that edits them; show the change and let the user make it.
+若安装需要 sudo 或管理员权限、因权限错误失败，或报告其全局 bin 目录缺失或未配置，停下来再问一次。绝不编辑 shell 启动文件（.bashrc、.zshrc、.profile、fish、PowerShell profile），也绝不运行会编辑它们的 setup 命令；展示该改动，让用户自己改。
 
 ## 3. PATH
 
-Run `openspec --version`. If the command isn't found, it may only be missing from this shell: say where it was installed (the standalone installer prints the folder, `~/.local/bin` by default; a package manager has its own global bin folder) and how to add that folder to PATH for the user's shell and OS, then stop until they confirm. On Windows the standalone installer adds its folder to the user PATH itself; a new terminal picks it up. If it prints an older version than the one the install just reported, an earlier copy is shadowing it on PATH; report both versions instead of continuing. If the user uses a version manager, say so rather than editing PATH around it: with nvm or fnm the CLI is tied to the Node version that was active at install time, and with asdf or volta a shim may need regenerating.
+运行 `openspec --version`。若命令未找到，可能只是当前这个 shell 里缺：说明它装到了哪里（独立安装器会打印文件夹，默认 `~/.local/bin`；包管理器有自己的全局 bin 文件夹）以及如何按用户的 shell 和操作系统把该文件夹加入 PATH，然后停下等他们确认。Windows 上独立安装器会自行把文件夹加到用户 PATH；新开终端即可生效。若打印的版本比安装刚报告的更旧，说明 PATH 上有一份更早的副本遮蔽了它；报告两个版本，不要继续。若用户使用版本管理器，说明这一点，而不是绕过它去编辑 PATH：用 nvm 或 fnm 时 CLI 绑定在安装时活跃的 Node 版本上，用 asdf 或 volta 时可能需要重新生成 shim。
 
-## 4. Initialize
+## 4. 初始化
 
-Work out where `openspec/` should go, and lead with your best guess rather than an open question: the root of the project the user is working in is almost always right. Name the folder you picked and let them correct it, for example "you're in ~/code/acme-api, so I'll set OpenSpec up there". Prefer the version control root over the current directory, and in a monorepo say which package you chose and why. To target a folder other than the current one, pass it: `openspec init <path> --tools <ids>`.
+判断 `openspec/` 该放在哪，并以最佳猜测开场而非开放式提问：用户正在工作的项目根几乎总是对的。说出你选的文件夹并让他们纠正，例如「你在 ~/code/acme-api，所以我把 OpenSpec 设在那里」。优先版本控制根而非当前目录；在 monorepo 里说明你选了哪个包以及为什么。要定位当前之外的其他文件夹就传参：`openspec init <path> --tools <ids>`。
 
-init creates `openspec/` wherever you point it and won't warn you when that's wrong. If the folder is a home directory, a temp directory, or holds no project at all, stop and ask where the project is.
+init 会在你指定的任何位置创建 `openspec/`，选错时它不会警告。若该文件夹是主目录、临时目录，或根本不含项目，停下来问项目在哪。
 
-Then work out which AI coding tools the user works with, and again lead with an inference instead of an open question: you are probably running inside one of them, so name it and ask what else they use, suggesting a few common options (Claude Code, Cursor, Copilot, Codex). Explain that new projects use machine-wide skills by default. Each selected tool can read them across projects, and one `openspec update` refreshes them. If the team wants to share the skills through Git, use `--scope project` and run `openspec update` in each repo that commits them. Map each tool to an id from `openspec init --help` (Copilot is `github-copilot`, Zoo Code is `roocode`). `--tools` takes a comma-separated list, so name all of them.
+然后判断用户使用哪些 AI 编码工具，同样以推断开场而非开放式提问：你多半正运行在其中一个里，点名它并问他们还用什么，同时建议几个常见选项（Claude Code、Cursor、Copilot、Codex）。说明新项目默认使用机器级 skills：每个选中的工具都能跨项目读取它们，一次 `openspec update` 即可刷新。若团队想通过 Git 共享这些 skills，用 `--scope project`，并在每个提交它们的 repo 里运行 `openspec update`。把每个工具映射到 `openspec init --help` 里的 id（Copilot 是 `github-copilot`，Zoo Code 是 `roocode`）。`--tools` 接受逗号分隔列表，所以把它们都列上。
 
-`openspec init --tools <ids>` deletes leftovers from older OpenSpec versions automatically, without asking, including `opsx-*.md` prompt files in the home directory (Codex keeps them in `~/.codex/prompts`). Before running it, look for those: `.../commands/openspec/` folders, OpenSpec marker blocks in files like CLAUDE.md or AGENTS.md, and home-directory `opsx-*.md` prompts. List whatever you find, say plainly that init will delete these, and wait for a go-ahead; if you find nothing, say so and carry on without asking. An existing `openspec/` folder is not a problem: init refreshes it and leaves specs and changes alone.
+`openspec init --tools <ids>` 会自动删除旧版 OpenSpec 遗留物，且不询问，包括主目录里的 `opsx-*.md` 提示词文件（Codex 把它们放在 `~/.codex/prompts`）。运行前先找这些：`.../commands/openspec/` 文件夹、CLAUDE.md 或 AGENTS.md 等文件里的 OpenSpec 标记块，以及主目录里的 `opsx-*.md` 提示词。把找到的都列出来，明确说明 init 会删除它们，等一句确认；什么都没找到就说明这一点，不必询问直接继续。已存在的 `openspec/` 文件夹不是问题：init 会刷新它，且不动 specs 与 changes。
 
-Then run: `openspec init --tools <ids>`, adding the path when it isn't the current folder.
+然后运行：`openspec init --tools <ids>`；不是当前文件夹时加上路径。
 
-## 5. Report
+## 5. 汇报
 
-Don't assume what should exist; relay what init actually printed: how many skills it created and where, the config file line, any "Setup required" note, and what to restart or reload. OpenSpec installs skills only, so zero command files is expected, not a failure.
+不要假设应该有什么，而是转述 init 实际打印的内容：创建了多少 skill、在哪里、配置文件那一行、任何「Setup required」提示，以及需要重启或重新加载什么。OpenSpec 只安装 skills，所以零个命令文件是预期结果，不是失败。
 
-Finish by telling the user how to invoke OpenSpec in their tool, using the "Getting started" line init printed: skills are invoked by name (`/openspec-propose` in most tools, `$openspec-propose` in Codex, `/skill:openspec-propose` in Kimi Code), or the user can ask for the work in plain words.
+最后告诉用户在其工具里如何调用 OpenSpec，用 init 打印的「Getting started」那一行：skills 按名称调用（多数工具是 `/openspec-propose`，Codex 是 `$openspec-propose`，Kimi Code 是 `/skill:openspec-propose`），用户也可以直接用自然语言提要求。
 
-EXECUTE NOW: Complete the TODO list above to achieve: the OpenSpec CLI installed, this project initialized, and the user told exactly how to invoke OpenSpec in their AI coding tool.
+立即执行：完成上面的待办清单，以达到：OpenSpec CLI 已安装、本项目已初始化、且已确切告知用户如何在他们的 AI 编码工具里调用 OpenSpec。
 
-More context for agents: https://openspec.dev/llms.txt
+给 agent 的更多上下文：https://openspec.dev/llms.txt

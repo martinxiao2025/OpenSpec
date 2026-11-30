@@ -1,69 +1,69 @@
-# CLI settings (config.json)
+# CLI 设置（config.json）
 
-> Every field of config.json: how the openspec CLI behaves on your machine.
+> config.json 的每个字段：openspec CLI 在你机器上的行为。
 
-## Location
+## 位置
 
-The CLI keeps its machine-level settings at `~/.config/openspec/config.json` on macOS and Linux, and `%APPDATA%\openspec\config.json` on Windows. `$XDG_CONFIG_HOME` wins on every platform when set. The `openspec config` command reads and edits it.
+CLI 把机器级设置保存在 macOS 和 Linux 的 `~/.config/openspec/config.json`，Windows 的 `%APPDATA%\openspec\config.json`。在所有平台上，只要设置了 `$XDG_CONFIG_HOME`，它都优先。`openspec config` 命令负责读取和编辑它。
 
-## Fields
+## 字段
 
-| Key | Type | Required | Effect |
+| 键 | 类型 | 必填 | 作用 |
 | --- | --- | --- | --- |
-| `profile` | string: `core` or `custom` | No | Picks the workflow set `openspec init` installs |
-| `delivery` | string: `both`, `skills`, or `commands` | No | Retired in 2.0: read, but no longer changes anything |
-| `workflows` | list of strings | No | The workflow list a `custom` profile installs |
-| `featureFlags` | map: flag → boolean | No | Boolean feature toggles |
-| `defaultStore` | string | No | Machine-level fallback store for root resolution |
-| `skillsScope` | string: `global` or `project` | No | Where `openspec init` puts skills in a project that has none |
-| `openers` | map: tool id → settings | No | The tools worksets open in, and how each is launched |
-| `telemetry` | map | No | Telemetry opt-out, anonymous id, and notice-seen state |
+| `profile` | string：`core` 或 `custom` | 否 | 决定 `openspec init` 安装哪套工作流 |
+| `delivery` | string：`both`、`skills` 或 `commands` | 否 | 2.0 中已弃用：仍会读取，但不再改变任何东西 |
+| `workflows` | 字符串列表 | 否 | `custom` profile 安装的工作流列表 |
+| `featureFlags` | map：开关 → 布尔值 | 否 | 布尔型功能开关 |
+| `defaultStore` | string | 否 | 机器级的后备 store，用于根解析 |
+| `skillsScope` | string：`global` 或 `project` | 否 | 项目里还没有 skills 时，`openspec init` 把它们装到哪 |
+| `openers` | map：工具 id → 设置 | 否 | workset 可以在哪些工具中打开，以及各自的启动方式 |
+| `telemetry` | map | 否 | 遥测退出开关、匿名 id 和提示已读状态 |
 
 ### profile
 
-Which workflow set `openspec init` installs. Defaults to `core`: propose, explore, apply, update, sync, and archive. Setting `custom` installs exactly the `workflows` list instead.
+`openspec init` 安装哪套工作流。默认 `core`：propose、explore、apply、update、sync 和 archive。设为 `custom` 时，改按 `workflows` 列表安装。
 
 ### delivery
 
-Retired in OpenSpec 2.0, which installs skills only. The value is still accepted and read, so older configs stay valid, but it no longer changes what `init` and `update` install. Defaults to `skills`. In 1.x it chose between skills, slash commands, or both ([Upgrade to 2.0](../../help/upgrade-to-2.md)).
+在 OpenSpec 2.0 中已弃用，因为 2.0 只安装 skills。该值仍被接受并读取，所以旧配置依然有效，但它不再改变 `init` 和 `update` 安装什么。默认 `skills`。在 1.x 里，它用于在 skills、斜杠命令或两者之间选择（见[升级到 2.0](../../help/upgrade-to-2.md)）。
 
 ### workflows
 
-The workflows a `custom` profile installs; ignored when the profile is `core`. Valid ids: `propose`, `explore`, `new`, `continue`, `apply`, `update`, `ff`, `sync`, `archive`, `bulk-archive`, `verify`, `onboard`.
+`custom` profile 安装的工作流；当 profile 为 `core` 时忽略。合法 id：`propose`、`explore`、`new`、`continue`、`apply`、`update`、`ff`、`sync`、`archive`、`bulk-archive`、`verify`、`onboard`。
 
 ### featureFlags
 
-Boolean toggles keyed by flag name, set with `openspec config set featureFlags.<flag> true`. No flag is read by the CLI today.
+按开关名索引的布尔开关，用 `openspec config set featureFlags.<flag> true` 设置。目前 CLI 不读取任何开关。
 
 ### defaultStore
 
-The machine-level fallback store id for root resolution, consulted only when no `--store` flag, local `openspec/`, or project `store:` pointer resolves. The full ladder is [Root resolution](../../multi-repo/stores.md#where-artifacts-get-created-when-using-stores).
+用于根解析的机器级后备 store id，仅当 `--store` 参数、本地 `openspec/`、项目 `store:` 指针都无法解析时才会被查询。完整的优先级阶梯见[根解析](../../multi-repo/stores.md#where-artifacts-get-created-when-using-stores)。
 
 ### skillsScope
 
-Set `openspec config set skillsScope project` to keep skills in new repos on this machine. The default is `global`. A project that already has skills keeps them. See [setup](../../start/setup.md#install-the-skills-once-for-every-project) to switch a repo.
+执行 `openspec config set skillsScope project`，可让本机新建的仓库把 skills 留在项目里。默认是 `global`。已有 skills 的项目保持不变。切换某个仓库见[项目配置](../../start/setup.md#install-the-skills-once-for-every-project)。
 
 ### openers
 
-The tools a workset can open in, keyed by tool id. Edit `openers` in the global `config.json` with `openspec config edit` in your terminal.
+workset 可以打开的工具，按工具 id 索引。在终端里用 `openspec config edit` 编辑全局 `config.json` 中的 `openers`。
 
-| Field | Contract |
+| 字段 | 约定 |
 | --- | --- |
-| `style` | `workspace-file` or `attach-dirs`. Required for a new tool; optional for a built-in. |
-| `label` | Non-empty string shown in the tool picker. Defaults to the id for a new tool. |
-| `command` | Non-empty executable name or path. Defaults to the id for a new tool. Put arguments in `args`, not in this string. |
-| `args` | Array of strings passed before the workspace file or attach flags. Defaults to `[]` for a new tool. |
-| `attach_flag` | Non-empty string paired with each member path for `attach-dirs`. Defaults to `--add-dir` for a new tool. Ignored for `workspace-file`. |
+| `style` | `workspace-file` 或 `attach-dirs`。新工具必填；内置工具可选。 |
+| `label` | 工具选择器中显示的非空字符串。新工具默认取 id。 |
+| `command` | 非空的可执行文件名或路径。新工具默认取 id。参数放在 `args` 里，不要写进这个字符串。 |
+| `args` | 字符串数组，在 workspace 文件或 attach 参数之前传入。新工具默认为 `[]`。 |
+| `attach_flag` | 非空字符串，在 `attach-dirs` 下与每个成员路径配对。新工具默认为 `--add-dir`。`workspace-file` 下忽略。 |
 
-**Built-in overrides:** `code`, `cursor`, `claude`, and `codex` retain any fields you omit. Setting `args` replaces the entire argument list; `[]` clears it.
+**内置工具覆盖：** `code`、`cursor`、`claude` 和 `codex` 会保留你省略的任何字段。设置 `args` 会替换整个参数列表；`[]` 会清空它。
 
-**Launch styles:** `workspace-file` passes the generated `.code-workspace` path to the executable. `attach-dirs` passes one flag/path pair per member, including the primary member.
+**启动方式：** `workspace-file` 把生成的 `.code-workspace` 路径传给可执行文件。`attach-dirs` 为每个成员传入一对 flag/路径，包括主成员。
 
-**Availability:** `attach-dirs` openers, including Claude Code and Codex, are disabled by default. You cannot select or save them with `--tool`, and OpenSpec refuses to open a workset that already names one. Configuration overrides do not enable the `attach-dirs` launch style.
+**可用性：** `attach-dirs` 打开器（包括 Claude Code 和 Codex）默认停用。你无法用 `--tool` 选择或保存它们，OpenSpec 也会拒绝打开已经指定了这类打开器的 workset。配置覆盖无法启用 `attach-dirs` 启动方式。
 
-**Validation:** unknown fields, invalid types, and a new tool without `style` fail when a workset command reads the opener table.
+**校验：** 未知字段、类型错误，以及没有 `style` 的新工具，会在 workset 命令读取打开器表时报错。
 
-This example adds VS Code Insiders and passes `--new-window` whenever the built-in VS Code opener launches:
+下面的示例新增 VS Code Insiders，并在内置 VS Code 打开器每次启动时传入 `--new-window`：
 
 ```json
 {
@@ -79,15 +79,15 @@ This example adds VS Code Insiders and passes `--new-window` whenever the built-
 }
 ```
 
-The corresponding `code-insiders` or `code` executable must be installed and available on `PATH`.
+对应的 `code-insiders` 或 `code` 可执行文件必须已安装并在 `PATH` 中可用。
 
 ### telemetry
 
-The CLI stores your anonymous id and whether the first-run notice was shown. Set `telemetry.enabled` to `false` to disable telemetry. You can also opt out with `OPENSPEC_TELEMETRY=0` or `DO_NOT_TRACK=1` in your environment.
+CLI 会保存你的匿名 id 以及首次运行提示是否展示过。把 `telemetry.enabled` 设为 `false` 可关闭遥测。你也可以在环境里用 `OPENSPEC_TELEMETRY=0` 或 `DO_NOT_TRACK=1` 退出。
 
-## Example
+## 示例
 
-A filled-in config.json:
+一份填好的 config.json：
 
 ```json
 {

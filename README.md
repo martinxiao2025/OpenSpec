@@ -15,7 +15,7 @@
 </p>
 
 <details>
-<summary><strong>The most loved spec framework.</strong></summary>
+<summary><strong>最受喜爱的规范框架。</strong></summary>
 
 [![Stars](https://img.shields.io/github/stars/Fission-AI/OpenSpec?style=flat-square&label=Stars)](https://github.com/Fission-AI/OpenSpec/stargazers)
 [![Downloads](https://img.shields.io/npm/dm/@fission-ai/openspec?style=flat-square&label=Downloads/mo)](https://www.npmjs.com/package/@fission-ai/openspec)
@@ -23,79 +23,79 @@
 
 </details>
 <p></p>
-Our philosophy:
+我们的理念：
 
 ```text
-→ fluid not rigid
-→ iterative not waterfall
-→ easy not complex
-→ built for brownfield not just greenfield
-→ scalable from personal projects to enterprises
+→ 流动，不僵化
+→ 迭代，不瀑布
+→ 简单，不复杂
+→ 为存量代码库而生，不只面向全新项目
+→ 从个人项目一路扩展到企业级
 ```
 
 <p align="center">
-  Follow <a href="https://x.com/0xTab">@0xTab on X</a> for updates · Join the <a href="https://discord.gg/YctCnvvshC">OpenSpec Discord</a> for help and questions.
+  在 X 上关注 <a href="https://x.com/0xTab">@0xTab</a> 获取更新 · 加入 <a href="https://discord.gg/YctCnvvshC">OpenSpec Discord</a> 获取帮助和提问。
 </p>
 
-<!-- TODO: Add GIF demo of /openspec-propose → /openspec-archive-change workflow -->
+<!-- TODO: 补充 /openspec-propose → /openspec-archive-change 工作流的 GIF 演示 -->
 
-## See it in action
+## 实际效果
 
 ```text
-You: /openspec-explore
-AI:  What would you like to explore?
-You: I want dark mode but I'm not sure how to do it cleanly.
-AI:  Let me look at your styling setup...
-     Cleanest path here: CSS variables + a small theme context,
-     with system-preference detection. No new dependencies. Scope it?
-You: Yes, let's do it.
+你：  /openspec-explore
+AI：  你想探索什么？
+你：  我想要深色模式，但不确定怎么做得干净。
+AI：  我先看看你的样式体系……
+      这里最干净的路径：CSS 变量 + 一个小型主题上下文，
+      再配合系统偏好检测。不引入新依赖。要圈定范围吗？
+你：  好，就这么做。
 
-You: /openspec-propose add-dark-mode
-AI:  Created openspec/changes/add-dark-mode/
-     ✓ proposal.md — why we're doing this, what's changing
-     ✓ specs/       — requirements and scenarios
-     ✓ design.md    — technical approach
-     ✓ tasks.md     — implementation checklist
-     Ready for implementation!
+你：  /openspec-propose add-dark-mode
+AI：  已创建 openspec/changes/add-dark-mode/
+      ✓ proposal.md — 为什么做、要改什么
+      ✓ specs/       — 需求与场景
+      ✓ design.md    — 技术方案
+      ✓ tasks.md     — 实施清单
+      可以开始实现了！
 
-You: /openspec-apply-change
-AI:  Implementing tasks...
-     ✓ 1.1 Add theme context provider
-     ✓ 1.2 Create toggle component
-     ✓ 2.1 Add CSS variables
-     ✓ 2.2 Wire up localStorage
-     All tasks complete!
+你：  /openspec-apply-change
+AI：  正在实施任务……
+      ✓ 1.1 添加主题上下文 Provider
+      ✓ 1.2 创建切换组件
+      ✓ 2.1 添加 CSS 变量
+      ✓ 2.2 接入 localStorage
+      全部任务完成！
 
-You: /openspec-archive-change
-AI:  Archived to openspec/changes/archive/2025-01-23-add-dark-mode/
-     Specs updated. Ready for the next feature.
+你：  /openspec-archive-change
+AI：  已归档到 openspec/changes/archive/2025-01-23-add-dark-mode/
+      规范已更新。可以开始下一个功能了。
 ```
 
 <details>
-<summary><strong>What do the specs actually look like?</strong></summary>
+<summary><strong>规范（specs）到底长什么样？</strong></summary>
 
-Plain Markdown — requirements with concrete scenarios, no special syntax to learn. Here's what goes in the `specs/` folder created above:
+就是纯 Markdown——带具体场景的需求，没有需要专门学习的语法。下面是上面创建出来的 `specs/` 文件夹里的内容：
 
 ```markdown
 ## ADDED Requirements
 
-### Requirement: Theme selection
-The app SHALL let users switch between light and dark themes,
-defaulting to the system preference.
+### Requirement: 主题选择
+应用 SHALL 允许用户在浅色与深色主题之间切换，
+默认跟随系统偏好。
 
-#### Scenario: User toggles dark mode
-- **WHEN** the user clicks the theme toggle
-- **THEN** the app switches to dark mode and persists the choice
+#### Scenario: 用户切换深色模式
+- **WHEN** 用户点击主题切换开关
+- **THEN** 应用切换到深色模式，并记住这次选择
 ```
 
-Your AI writes these; you review the plan before any code is written.
+这些由你的 AI 来写；你在任何代码写出来之前先审阅计划。
 
-OpenSpec is built with OpenSpec — browse this repo's live [specs](openspec/specs) and in-flight [changes](openspec/changes) for real examples at scale.
+OpenSpec 就是用 OpenSpec 构建的——可以浏览本仓库里正在使用的 [specs](openspec/specs) 和进行中的 [changes](openspec/changes)，看看真实场景下的示例。
 
 </details>
 
 <details>
-<summary><strong>OpenSpec Dashboard</strong></summary>
+<summary><strong>OpenSpec 仪表盘</strong></summary>
 
 <p align="center">
   <img src="assets/openspec_dashboard.png" alt="OpenSpec dashboard preview" width="90%">
@@ -103,153 +103,153 @@ OpenSpec is built with OpenSpec — browse this repo's live [specs](openspec/spe
 
 </details>
 
-## Why teams adopt OpenSpec
+## 团队为什么采用 OpenSpec
 
-Solo, OpenSpec keeps you and your AI honest on a single repo. On a team, the hard part moves: a feature spans the API server, the web app, and a shared library; requirements are owned by one team and consumed by others; planning starts before any code exists.
+单打独斗时，OpenSpec 让你和 AI 在同一个仓库里保持诚实。到了团队里，难的地方就变了：一个功能横跨 API 服务、Web 应用和共享库；需求由一个团队负责、被其他团队消费；规划在任何代码出现之前就要开始。
 
-**[Stores](https://openspec.dev/docs/stores)** are the answer — planning in a repo of its own. The same `openspec/` shape you already know (specs and changes), shared by `git push` like anything else. One source of truth your whole team and every coding agent can read, across every repo.
+**[Stores](https://openspec.dev/docs/stores)** 就是答案——在一个独立的仓库里做规划。你熟悉的 `openspec/` 结构（specs 与 changes）原样保留，像其他东西一样用 `git push` 共享。整个团队和每一个编码智能体都能读到同一份事实来源，跨越所有仓库。
 
-- **Cross-repo features** — one change, one plan, even when the code lands in three repos.
-- **Shared requirements** — a platform team owns the specs; product teams reference them read-only, right where their coding agent can read them. No drifting wiki.
-- **Plan before code** — capture the plan in the store now; the code repos catch up later.
+- **跨仓库功能** —— 一个 change、一份计划，哪怕代码最终落在三个仓库里。
+- **共享需求** —— 平台团队负责 specs，产品团队以只读方式引用，且正好放在他们编码智能体读得到的地方。不会出现走样的 wiki。
+- **先计划，后写码** —— 现在就把计划记录在 store 里，代码仓库之后再跟上。
 
-> Stores are in **beta**. Start with the [Stores guide](https://openspec.dev/docs/stores).
+> Stores 处于 **beta** 阶段。请从 [Stores 指南](https://openspec.dev/docs/stores) 开始。
 
-## Quick Start
+## 快速开始
 
-Install OpenSpec. On macOS or Linux, in your terminal:
+安装 OpenSpec。在 macOS 或 Linux 的终端里：
 
 ```bash
 curl -fsSL https://openspec.dev/cli/install.sh | sh
 ```
 
-On Windows, in PowerShell:
+在 Windows 的 PowerShell 里：
 
 ```powershell
 irm https://openspec.dev/cli/install.ps1 | iex
 ```
 
-Prefer a package manager? `npm install -g @fission-ai/openspec@latest` (needs Node.js 22.20.0 or higher) or the official [Homebrew formula](https://formulae.brew.sh/formula/openspec), `brew install openspec`.
+更喜欢包管理器？`npm install -g @fission-ai/openspec@latest`（需要 Node.js 22.20.0 或更高），或者用官方 [Homebrew formula](https://formulae.brew.sh/formula/openspec)：`brew install openspec`。
 
-Then navigate to your project directory and initialize:
+然后进入你的项目目录并初始化：
 
 ```bash
 cd your-project
 openspec init
 ```
 
-> **Want your AI to do it?** Paste the [setup prompt](https://openspec.dev/docs/installation#install-with-your-ai-assistant) into your coding assistant — it installs the CLI, runs `openspec init`, and verifies the result.
+> **想让 AI 替你装？** 把[安装提示词](https://openspec.dev/docs/installation#install-with-your-ai-assistant)粘贴给你的编码助手——它会安装 CLI、运行 `openspec init`，并验证结果。
 
-Now talk to your AI:
+现在开始和你的 AI 对话：
 
-- **Not sure what to build yet?** Start with `/openspec-explore`, a no-stakes thinking partner that reads your code, weighs options, and shapes a plan before any code gets written. ([Quickstart](https://openspec.dev/docs/quickstart))
-- **Already know what you want?** Go straight to `/openspec-propose <what-you-want-to-build>`.
+- **还没想清楚要做什么？** 从 `/openspec-explore` 开始，这是一个零成本的思考搭子，会读你的代码、权衡方案，在任何代码写出来之前把计划理清楚。（[快速上手](https://openspec.dev/docs/quickstart)）
+- **已经知道想要什么？** 直接 `/openspec-propose <你想构建的东西>`。
 
-Both are in the default profile. If you want the expanded workflow (`openspec-new-change`, `openspec-continue-change`, `openspec-ff-change`, `openspec-verify-change`, `openspec-bulk-archive-change`, `openspec-onboard`), select it with `openspec config profile` and apply with `openspec update`.
+两者都在默认配置里。如果你想要扩展工作流（`openspec-new-change`、`openspec-continue-change`、`openspec-ff-change`、`openspec-verify-change`、`openspec-bulk-archive-change`、`openspec-onboard`），用 `openspec config profile` 选择，再用 `openspec update` 应用。
 
-These are skills. Most tools invoke them as `/openspec-propose` and Codex as `$openspec-propose`, or you can ask for the work in plain words. `openspec init` prints the right form for the tools you picked — see [Supported Tools](https://openspec.dev/docs/supported-tools). Coming from 1.x and its `/opsx:*` commands? See [Upgrade to 2.0](https://openspec.dev/docs/upgrade-to-2).
+这些都是 skills。大多数工具以 `/openspec-propose` 调用，Codex 用 `$openspec-propose`，你也可以用大白话直接提需求。`openspec init` 会针对你选的工具打印出正确的调用形式——见[支持的工具](https://openspec.dev/docs/supported-tools)。如果你来自 1.x 和它的 `/opsx:*` 命令，见[升级到 2.0](https://openspec.dev/docs/upgrade-to-2)。
 
 > [!NOTE]
-> Not sure if your tool is supported? [View the full list](https://openspec.dev/docs/supported-tools) – we support 30+ tools and growing.
+> 不确定你的工具是否被支持？[查看完整列表](https://openspec.dev/docs/supported-tools) —— 我们支持 30+ 种工具，并且还在增加。
 >
-> Also works with npm, Homebrew, pnpm, yarn, bun, and Nix. [See installation options](https://openspec.dev/docs/installation).
+> 同样支持 npm、Homebrew、pnpm、yarn、bun 和 Nix。[查看安装方式](https://openspec.dev/docs/installation)。
 
-## Docs
+## 文档
 
-Full documentation lives at **[openspec.dev/docs](https://openspec.dev/docs)**.
+完整文档位于 **[openspec.dev/docs](https://openspec.dev/docs)**。
 
-→ **[Quickstart](https://openspec.dev/docs/quickstart)**: your first change, start to finish<br>
-→ **[Set up your project](https://openspec.dev/docs/setup)**: what `openspec init` installs<br>
-→ **[CLI](https://openspec.dev/docs/cli)**: terminal reference<br>
-→ **[Supported Tools](https://openspec.dev/docs/supported-tools)**: tool integrations & install paths<br>
-→ **[Customize](https://openspec.dev/docs/customize)**: profiles, project config, and schemas<br>
-→ **[Stores](https://openspec.dev/docs/stores)**: plan in a separate repo, shared across your team (beta)<br>
-→ **[Community Showcase](docs/community.md)**: projects and resources built with and for OpenSpec
+→ **[快速上手](https://openspec.dev/docs/quickstart)**：你的第一个 change，从头到尾<br>
+→ **[配置你的项目](https://openspec.dev/docs/setup)**：`openspec init` 都装了什么<br>
+→ **[CLI](https://openspec.dev/docs/cli)**：终端命令参考<br>
+→ **[支持的工具](https://openspec.dev/docs/supported-tools)**：工具集成与安装路径<br>
+→ **[自定义](https://openspec.dev/docs/customize)**：profiles、项目配置与 schemas<br>
+→ **[Stores](https://openspec.dev/docs/stores)**：在独立仓库规划，并在团队内共享（beta）<br>
+→ **[社区展示](docs/community.md)**：用 OpenSpec 构建、以及为 OpenSpec 构建的项目与资源
 
-## Community schemas
+## 社区 Schema
 
-Third-party schema bundles distributed via standalone repositories — these provide opinionated workflows that integrate OpenSpec with other tools, similar to how [github/spec-kit's community extension catalog](https://github.com/github/spec-kit/tree/main/extensions) handles tool integrations.
+通过独立仓库分发的第三方 schema 包——它们提供有明确主张的工作流，把 OpenSpec 与其他工具集成，思路类似 [github/spec-kit 的社区扩展目录](https://github.com/github/spec-kit/tree/main/extensions)处理工具集成的方式。
 
-→ **[Browse the catalog](docs/customization.md#community-schemas)** in the customization docs.
+→ 在自定义文档中 **[浏览目录](docs/customization.md#community-schemas)**。
 
 
-## Why OpenSpec?
+## 为什么是 OpenSpec？
 
-AI coding assistants are powerful but unpredictable when requirements live only in chat history. OpenSpec adds a lightweight spec layer so you agree on what to build before any code is written.
+AI 编码助手很强大，但当需求只存在于聊天记录里时，它并不可预测。OpenSpec 加了一层轻量的规范（spec）层，让你在任何代码写出来之前，先就"要构建什么"达成一致。
 
-- **Agree before you build** — human and AI align on specs before code gets written
-- **Stay organized** — each change gets its own folder with proposal, specs, design, and tasks
-- **Work fluidly** — update any artifact anytime, no rigid phase gates
-- **Use your tools** — works with 30+ AI assistants via skills
+- **构建前先达成一致** —— 人与 AI 在写代码前先对齐 specs
+- **保持井然有序** —— 每个 change 都有自己的文件夹：proposal、specs、design 和 tasks
+- **灵活推进** —— 任何产物随时可改，没有僵硬的阶段门禁
+- **用你手上的工具** —— 通过 skills 支持 30+ 种 AI 助手
 
-### How we compare
+### 与同类方案对比
 
-**vs. [Spec Kit](https://github.com/github/spec-kit)** (GitHub) — Thorough but heavyweight. Rigid phase gates, lots of Markdown, Python setup. OpenSpec is lighter and lets you iterate freely.
+**对比 [Spec Kit](https://github.com/github/spec-kit)**（GitHub）—— 严谨但笨重。僵硬的阶段门禁、大量 Markdown、Python 环境配置。OpenSpec 更轻，允许你自由迭代。
 
-**vs. [Kiro](https://kiro.dev)** (AWS) — Powerful but you're locked into their IDE and limited to Claude models. OpenSpec works with the tools you already use.
+**对比 [Kiro](https://kiro.dev)**（AWS）—— 强大，但会被锁进它的 IDE，而且只能用 Claude 模型。OpenSpec 和你已经在用的工具一起工作。
 
-**vs. nothing** — AI coding without specs means vague prompts and unpredictable results. OpenSpec brings predictability without the ceremony.
+**对比"什么都不用"** —— 没有规范的 AI 编码，意味着模糊的提示词和不可预测的结果。OpenSpec 带来可预测性，又不需要繁文缛节。
 
-## Updating OpenSpec
+## 更新 OpenSpec
 
-**Upgrade the CLI**
+**升级 CLI**
 
-With the standalone install, run `openspec install`. If you installed with npm:
+独立安装的话，运行 `openspec install`。如果你是用 npm 安装的：
 
 ```bash
 npm install -g @fission-ai/openspec@latest
 ```
 
-If you installed OpenSpec with Homebrew:
+如果你是用 Homebrew 安装的：
 
 ```bash
 brew upgrade openspec
 ```
 
-**Refresh agent instructions**
+**刷新智能体指令**
 
-Run this once to refresh the skills installed on your machine. If your team keeps skills in Git, run it in each project that commits them.
+运行一次即可刷新你机器上安装的 skills。如果你的团队把 skills 放进 Git，那么在每个提交了 skills 的项目里各跑一次。
 
 ```bash
 openspec update
 ```
 
-## Usage Notes
+## 使用须知
 
-**Model selection**: OpenSpec works best with high-reasoning models. We recommend Codex 5.5 and Opus 4.7 for both planning and implementation.
+**模型选择**：OpenSpec 在推理能力强的模型上效果最好。我们推荐 Codex 5.5 和 Opus 4.7，规划与实现都适用。
 
-**Context hygiene**: OpenSpec benefits from a clean context window. Clear your context before starting implementation and maintain good context hygiene throughout your session.
+**上下文卫生**：OpenSpec 受益于干净的上下文窗口。开始实现前先清空上下文，并在整个会话中保持良好的上下文卫生。
 
-## Contributing
+## 参与贡献
 
-Every change starts as an issue. We discuss it there, and if we agree to pursue it, a maintainer implements the change or invites you to build it with us.
+每个变更都从一个 issue 开始。我们在那里讨论，如果决定推进，由维护者实现，或者邀请你和我们一起做。
 
-→ **[CONTRIBUTING.md](CONTRIBUTING.md)**: the full process, from first issue to merged PR
+→ **[CONTRIBUTING.md](CONTRIBUTING.md)**：从第一个 issue 到合并 PR 的完整流程
 
-## Other
+## 其他
 
 <details>
-<summary><strong>Telemetry</strong></summary>
+<summary><strong>遥测</strong></summary>
 
-OpenSpec collects anonymous usage stats.
+OpenSpec 会收集匿名使用统计。
 
-We collect only command names and version to understand usage patterns. No arguments, paths, content, or PII. Automatically disabled in CI.
+我们只收集命令名和版本号，用来了解使用模式。不收集参数、路径、内容或任何个人身份信息。在 CI 中自动禁用。
 
-**Opt-out (any one is enough):**
-- `openspec config set telemetry.enabled false` (global config; unset means on)
-- `export OPENSPEC_TELEMETRY=0` or `export DO_NOT_TRACK=1` (env overrides config)
+**关闭方式（任选其一即可）：**
+- `openspec config set telemetry.enabled false`（全局配置；未设置时默认开启）
+- `export OPENSPEC_TELEMETRY=0` 或 `export DO_NOT_TRACK=1`（环境变量优先于配置）
 
 </details>
 
 <details>
-<summary><strong>Maintainers & Advisors</strong></summary>
+<summary><strong>维护者与顾问</strong></summary>
 
-See [MAINTAINERS.md](MAINTAINERS.md) for the list of core maintainers and advisors who help guide the project.
+核心维护者与协助指导项目的顾问名单见 [MAINTAINERS.md](MAINTAINERS.md)。
 
 </details>
 
 
 
-## License
+## 许可证
 
 MIT

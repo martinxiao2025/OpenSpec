@@ -1,26 +1,25 @@
-# Migrating from the legacy workflow
+# 从旧版工作流迁移
 
-> Moving from the legacy `/openspec:*` commands to OPSX.
+> 从旧的 `/openspec:*` 命令迁移到 OPSX。
 
-<!-- WIP, on the todo list: this page is not written yet and is held back from the
-site (its section is commented out in website/docs.sync.config.mjs, 2026-08-21). The
-file stays so the structure and inbound links survive; re-list it in the sync config
-once the prose lands. -->
+<!-- 进行中，在待办清单上：本页尚未撰写，并且暂时从站点隐藏
+（它所在的章节在 website/docs.sync.config.mjs 里被注释掉了，2026-08-21）。
+文件保留下来，是为了让结构和入站链接不消失；正文落地后再在同步配置里重新列出。 -->
 
-<!-- Skeleton: headings only. -->
+<!-- 骨架：仅有标题。 -->
 
-## What changed and why
+## 改了什么，为什么改
 
-## Command mapping
+## 命令映射
 
-## Migrating a project
+## 迁移一个项目
 
-### Back up custom content before cleanup
+### 清理前先备份自定义内容
 
-Files listed under **Files to remove** are deleted entirely. Back up any custom content before accepting cleanup.
+**待移除文件**下列出的文件会被整份删除。接受清理前，先备份其中的任何自定义内容。
 
-- **`openspec/AGENTS.md`**: detected by existence alone; cleanup does not inspect its contents.
-- **Root-level `AGENTS.md`, `CLAUDE.md`, and other config files**: cleanup removes OpenSpec marker blocks and preserves content outside those blocks.
-- **Legacy command directories**: cleanup preserves files it does not recognize as generated commands.
+- **`openspec/AGENTS.md`**：仅凭存在就会被识别；清理不会检查它的内容。
+- **根目录的 `AGENTS.md`、`CLAUDE.md` 等配置文件**：清理会移除 OpenSpec 标记块，并保留这些块之外的内容。
+- **旧命令目录**：清理会保留它无法识别为生成命令的文件。
 
-## Behavior differences
+## 行为差异

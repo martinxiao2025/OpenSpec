@@ -1,17 +1,17 @@
-# Teams
+# 团队
 
-> Run OpenSpec as a team: what to commit, how a change rides its PR, and when to archive.
+> 以团队方式运行 OpenSpec：提交什么、change 如何随 PR 流转，以及何时归档。
 
-<!-- Skeleton: headings only. Retitled from "Teams & parallel changes" 2026-08-11: the page's job is running OpenSpec in a team; parallel changes stays as the touching-one-spec section, and the general parallel-changes answer (solo included) remains an unowned gap in message-map.md. Expanded in review: this page owns the git/PR conventions (the quickstart's archive step shows the mechanism; this page owns timing). Source for all three new sections: docs/team-workflow.md. "A change is a branch and a PR": one branch carries the change folder and the code, so the PR shows the plan and the diff together. "Review in pull requests": reviewer order proposal → spec delta → code; approach disagreements land on the proposal, not across 300 lines of diff. "When to archive": after the PR merges (recommended, specs/ only advances with shipped work) vs inside the PR (simpler, noisier diff); pick one and be consistent. Proposal-first PRs (plan reviewed before implementation starts) go under Advanced. -->
+<!-- 骨架：仅有标题。2026-08-11 由 "Teams & parallel changes" 改名：本页的职责是在团队里运行 OpenSpec；并行 change 保留为"改动同一份 spec"那一节，而通用的并行 change 答案（含单人场景）仍是 message-map.md 里无人负责的缺口。评审时扩充：本页负责 git/PR 约定（快速上手的归档步骤展示机制；本页负责时机）。三个新章节的来源都是 docs/team-workflow.md。"一个 change 就是一个分支加一个 PR"：一个分支同时携带 change 文件夹和代码，于是 PR 把计划与代码差异一起展示。"在 Pull Request 中评审"：评审顺序为 proposal → spec 增量 → 代码；做法上的分歧落在 proposal 上，而不是散落在 300 行 diff 里。"何时归档"：PR 合并之后（推荐，specs/ 只随已交付的工作前进）对比 PR 之内（更简单，但 diff 更嘈杂）；选一个并保持一致。提案优先的 PR（实施开始前先评审计划）放在进阶里。 -->
 
-## Checking openspec/ into git
+## 把 openspec/ 提交进 Git
 
-## A change is a branch and a PR
+## 一个 change 就是一个分支加一个 PR
 
-## Review in pull requests
+## 在 Pull Request 中评审
 
-## When to archive
+## 何时归档
 
-## Parallel changes touching one spec
+## 并行修改同一个 spec
 
-## Advanced: conventions for larger teams
+## 进阶：更大团队的约定

@@ -1,54 +1,54 @@
-# Reviewing a Change
+# 评审一个 change
 
-OpenSpec's whole promise is that you and your AI **agree on what to build before any code is written.** That agreement only means something if you actually read what the AI drafted. This page is about the two minutes where you do that — what to open, in what order, and what to look for.
+OpenSpec 的全部承诺，是你和你的 AI **在任何代码写出之前先对齐要建什么。** 而这份对齐只有在你们真的去读 AI 草拟的东西时才有意义。本页讲的就是那两分钟 —— 打开什么、按什么顺序、找什么。
 
-The bet is simple: catching a wrong turn in a one-paragraph plan is nearly free. Catching the same wrong turn in 300 lines of code is not. Review is where you collect on that bet.
+这个赌注很简单：在一段话的计划里抓住一个错误转向几乎免费。在 300 行代码里抓住同一个错误转向则不。评审就是你兑现这个赌注的地方。
 
-## The two moments you review
+## 你评审的两个时刻
 
-There are exactly two:
+恰好两个：
 
 ```
-/opsx:propose ──► REVIEW THE PLAN ──► /opsx:apply ──► REVIEW THE CODE ──► /opsx:archive
-                  (before any code)                    (/opsx:verify)
+/opsx:propose ──► 评审计划 ──► /opsx:apply ──► 评审代码 ──► /opsx:archive
+                  （任何代码之前）              （/opsx:verify）
 ```
 
-1. **After `/opsx:propose`** (or `/opsx:ff`), before `/opsx:apply` — read the plan while it's still just words.
-2. **After building**, with `/opsx:verify` — check that the code actually did what the plan said.
+1. **`/opsx:propose`（或 `/opsx:ff`）之后、`/opsx:apply` 之前** —— 在计划还只是文字时读它。
+2. **实施之后**，用 `/opsx:verify` —— 检查代码是否真的照计划做了。
 
-The first review is the one that saves you the most, and the one people skip. This page spends most of its time there.
+第一次评审省下的最多，也是人们最常跳过的那次。本页大部分时间花在那里。
 
-## Read it in this order
+## 按这个顺序读
 
-A change is a folder of plain Markdown in `openspec/changes/<name>/`. Read the files in the order that lets you quit earliest if something's wrong:
+一个 change 是 `openspec/changes/<name>/` 里一包纯 Markdown。按「发现不对就能最早退出」的顺序读：
 
 ```
 openspec/changes/add-dark-mode/
-├── proposal.md      1. the intent and scope   ← if this is wrong, stop here
-├── specs/…/spec.md  2. the requirements       ← the heart of the review
-├── design.md        (only for bigger changes) — the technical approach
-└── tasks.md         3. the plan of work
+├── proposal.md      1. 意图与范围   ← 这里就不对，就停在这
+├── specs/…/spec.md  2. 需求          ← 评审的核心
+├── design.md        （仅较大的 change）—— 技术做法
+└── tasks.md         3. 工作安排
 ```
 
-You don't need to read every line. You need to answer three questions, one per file.
+你不必读每一行。你需要回答三个问题，每个文件一个。
 
-## The proposal: is this the right problem?
+## proposal：这是对的问题吗？
 
-Open `proposal.md` first. It captures the "why" and "what" — the intent, the scope, the approach in a paragraph or two.
+先打开 `proposal.md`。它捕捉「为什么」与「做什么」—— 意图、范围，用一两段说明做法。
 
-**What good looks like:** one clear intent, a scope you recognize, and a reason this is worth doing now.
+**好的样子：** 一个清晰的意图、一个你认得出来的范围，以及一个「此刻值得做」的理由。
 
-**Red flags:**
+**红旗：**
 
-- It solves a slightly *different* problem than the one you asked for.
-- The scope has grown — you asked for a theme toggle and the proposal also touches auth "while we're in there."
-- It's vague. "Improve the settings page" is not a scope; "add a dark-mode toggle that respects the OS preference" is.
+- 它解决的是与你所问*略微不同*的问题。
+- 范围胖了 —— 你要的是一个主题开关，proposal 顺手把认证也动了，理由是「既然都在这儿」。
+- 它含糊。「改进设置页」不是范围；「加一个尊重系统偏好的深色模式开关」才是。
 
-**The question to answer:** *Does this match what I actually asked for, and is anything sneaking in?* If the answer is no, stop — don't read further, fix the proposal (see [Pushing back](#pushing-back-is-cheap)).
+**要回答的问题：** *这与我实际要求的一致吗，有没有东西偷偷溜进来？* 答案是否，就停 —— 别往下读，先修 proposal（见[往回推很便宜](#pushing-back-is-cheap)）。
 
-## The spec deltas: is "done" defined correctly?
+## spec 增量：「完成」定义得对吗？
 
-This is the heart of the review. The delta specs under `specs/` say what will be *true* when the change ships — as requirements and the scenarios that prove them:
+这是评审的核心。`specs/` 下的增量 specs 说明这个 change 上线后什么会*成真* —— 以需求及其证明场景的形式：
 
 ```markdown
 ## ADDED Requirements
@@ -62,82 +62,82 @@ The system SHALL let a user switch between light and dark themes.
 - THEN the app renders in dark mode
 ```
 
-**What a good requirement looks like:** one clear `SHALL`/`MUST` statement you could hand to a tester, and at least one scenario whose GIVEN/WHEN/THEN actually exercises that statement.
+**好需求的样子：** 一句你能交给测试者的清晰 `SHALL`/`MUST` 陈述，以及至少一个其 GIVEN/WHEN/THEN 真正锻炼该陈述的场景。
 
-**Red flags:**
+**红旗：**
 
-- **A vague requirement.** "The system SHALL be fast" can't be built or tested. What's fast?
-- **A requirement with no scenario**, or a scenario that doesn't test the requirement it sits under.
-- **The most valuable catch of all: what's missing.** The AI faithfully writes down what you *said*. Your job is to notice what you *forgot* to say. If you cared most about the OS-preference case and no scenario mentions it, that's the review paying for itself.
+- **含糊的需求。** 「系统 SHALL 很快」既建不出也测不了。多快算快？
+- **没有场景的需求**，或一个不测它所处那条需求的场景。
+- **最有价值的发现：漏了什么。** AI 忠实地写下你*说*的。你的职责是注意到你*忘了说*的。若你最在意系统偏好那个情形，而没有任何场景提到它，那就是评审为自己回了本。
 
-Read the deltas asking *would I be happy if the system did exactly — and only — this?* Nothing here is about code yet, so it stays cheap to change.
+读增量时问自己*若系统恰好 —— 且仅 —— 如此行事，我会满意吗？* 这里还一个字都不涉及代码，所以改动仍然便宜。
 
-## The tasks: is the plan of work sane?
+## tasks：工作安排合理吗？
 
-Open `tasks.md` last. It's the implementation checklist the AI will work through.
+最后打开 `tasks.md`。它是 AI 将逐项推进的实施清单。
 
-**What good looks like:** ordered steps, each traceable to a requirement, nothing mysterious.
+**好的样子：** 有序步骤，每一步都能追溯到某条需求，没有来路不明的东西。
 
-**Red flags:**
+**红旗：**
 
-- A task with no matching requirement (where did that come from?).
-- One giant "implement the feature" task that hides all the real decisions.
-- A task that touches something outside the scope you just approved.
+- 一个没有对应需求的任务（那是从哪来的？）。
+- 一个巨大的「实施该特性」任务，把真实决策全藏起来。
+- 一个触碰你刚批准范围之外东西的任务。
 
-You're not estimating or micromanaging here — you're checking that the plan matches the requirements you already accepted.
+这里你不是在做估算或微观管理 —— 你在检查计划与你已接受的需求是否相符。
 
-## Pushing back is cheap
+## 往回推很便宜
 
-If any of the three questions came back wrong, say so. There are no phases and nothing is locked — you fix it and move on. Two ways, exactly as in [Editing a change](editing-changes.md):
+若三个问题里任何一个答得不对，就说出来。这里没有阶段，什么都没锁 —— 你修好它然后继续。两种方式，与[编辑一个 change](editing-changes.md)完全一样：
 
-- **Edit the file yourself.** It's plain Markdown; change the scope line, tighten a requirement, delete a task.
-- **Tell the AI what's wrong** and let it revise: *"drop the auth changes — out of scope,"* *"add a scenario for when the user has already picked a theme,"* *"split task 3 into schema and UI."*
+- **自己改文件。** 它是纯 Markdown；改范围那一行、收紧一条需求、删掉一个任务。
+- **告诉 AI 哪里不对**，让它改：*「把认证那些删掉 —— 超范围了」*、*「加一个用户已选过主题的场景」*、*「把任务 3 拆成 schema 和 UI」*。
 
-Then re-read the part you changed. Re-draft until it's a plan you'd sign your name to. That back-and-forth *is* the product working.
+然后重读你改过的那部分。反复草拟，直到它成为一份你愿意署名的计划。这番来回*就是*产品在工作。
 
-## After the code: verify
+## 代码之后：verify
 
-Once the work is built, `/opsx:verify` is your second review. It re-reads the artifacts and the code and reports mismatches across three dimensions:
+工作建完之后，`/opsx:verify` 是你的第二次评审。它重读产物与代码，跨三个维度报告不一致：
 
-| Dimension | What it checks |
+| 维度 | 检查什么 |
 |-----------|----------------|
-| **Completeness** | Every task done, every requirement implemented, scenarios covered |
-| **Correctness** | The implementation matches the spec's intent, edge cases handled |
-| **Coherence** | Design decisions actually show up in the code |
+| **完整性（Completeness）** | 每个任务完成、每条需求实现、场景被覆盖 |
+| **正确性（Correctness）** | 实现符合 spec 的意图，边界情形被处理 |
+| **一致（Coherence）** | 设计决策真的出现在代码里 |
 
 ```
-You: /opsx:verify
+你: /opsx:verify
 
-AI:  Verifying add-dark-mode...
+AI: 正在校验 add-dark-mode……
 
-     COMPLETENESS
-     ✓ All 8 tasks in tasks.md are checked
-     ✓ All requirements in specs have corresponding code
-     ⚠ Scenario "Respects the OS preference on first load" has no test coverage
+     完整性
+     ✓ tasks.md 里全部 8 个任务都已勾选
+     ✓ specs 里的全部需求都有对应代码
+     ⚠ 场景「Respects the OS preference on first load」没有测试覆盖
 ```
 
-It flags issues as CRITICAL, WARNING, or SUGGESTION, and it does **not** block archiving — it surfaces the gaps and leaves the call to you. This is the difference between "did the AI write code" and "did it build what we agreed."
+它把问题标为 CRITICAL、WARNING 或 SUGGESTION，且**不**阻塞归档 —— 它暴露缺口，把决定留给你。这就是「AI 写没写代码」与「它建的是否是我们商定的」之间的区别。
 
-`/opsx:verify` is in the expanded profile. If you don't have it, turn it on with `openspec config profile` (then `openspec update`), or just re-read the change and the diff yourself.
+`/opsx:verify` 在 expanded profile 里。若你没有，用 `openspec config profile`（然后 `openspec update`）打开它，或干脆自己重读 change 与 diff。
 
-## Right-size the review
+## 把评审的规模定对
 
-Not every change earns the full pass. A one-file typo fix deserves a twenty-second skim. A change that touches auth, payments, or data you can't recover deserves every question above. The point was never ceremony — it's spending your attention where a mistake would be expensive, and skimming where it wouldn't.
+不是每个 change 都配得上完整一遍。改一个文件的错别字值得二十秒扫一眼。碰到认证、支付，或无法恢复的数据的 change，上面每个问题都值得问。重点从来不是仪式 —— 而是把注意力花在出错代价高的地方，在代价不高的地方扫过即可。
 
-## The two-minute checklist
+## 两分钟清单
 
-- [ ] The proposal's intent matches what I asked for.
-- [ ] Nothing extra has crept into the scope.
-- [ ] Every requirement is specific enough to test.
-- [ ] Every requirement has a scenario that actually exercises it.
-- [ ] The case I care about most is covered.
-- [ ] Tasks map to requirements; nothing is mysterious or out of scope.
-- [ ] I'd be comfortable if the AI built exactly this and nothing more.
+- [ ] proposal 的意图与我要求的一致。
+- [ ] 范围里没有溜进多余的东西。
+- [ ] 每条需求都具体到可测。
+- [ ] 每条需求都有真正锻炼它的场景。
+- [ ] 我最在意的情形被覆盖了。
+- [ ] 任务映射到需求；没有来路不明或超范围的东西。
+- [ ] 若 AI 恰好建这些、不多建，我会安心。
 
-If all seven pass, run `/opsx:apply` with confidence. If any fail, that's not a setback — it's the two minutes doing its job.
+七条全过，就放心运行 `/opsx:apply`。有没过的，那不是挫折 —— 那是这两分钟在起效。
 
-## Where to go next
+## 接下来去哪
 
-- [Writing Good Specs](writing-specs.md) — the flip side: how to draft requirements and scenarios worth approving.
-- [Editing & Iterating on a Change](editing-changes.md) — the mechanics of changing a plan after you've started.
-- [Workflows](workflows.md) — where review fits in the larger loop.
+- [写好 specs](writing-specs.md) —— 另一面：如何草拟值得批准的需求与场景。
+- [编辑与迭代一个 change](editing-changes.md) —— 开始之后改动计划的具体机制。
+- [工作流](workflows.md) —— 评审在更大循环中的位置。

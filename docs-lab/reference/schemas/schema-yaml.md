@@ -1,12 +1,12 @@
 # schema.yaml
 
-> Every field of a schema definition, for reading or writing one.
+> 一个 schema 定义的全部字段，供阅读或编写时参考。
 
-`schema.yaml` lists the planning files a workflow creates. It also defines their order and the handoff to implementation.
+`schema.yaml` 列出一个工作流要创建的规划文件，同时定义它们的顺序以及向实施阶段的交接。
 
-## Location
+## 位置
 
-A project schema lives under `openspec/schemas/<name>/`:
+项目 schema 位于 `openspec/schemas/<name>/`：
 
 ```text
 openspec/schemas/review-first/
@@ -16,133 +16,133 @@ openspec/schemas/review-first/
     └── tasks.md
 ```
 
-OpenSpec checks three places for that directory. The first match wins.
+OpenSpec 会在三个地方查找这个目录，第一个匹配到的胜出。
 
-| Copy | Directory |
+| 副本 | 目录 |
 |---|---|
-| **1. Project** | `<project>/openspec/schemas/<name>/` |
-| **2. User, macOS and Linux** | `~/.local/share/openspec/schemas/<name>/` |
-| **2. User, Windows** | `%LOCALAPPDATA%\openspec\schemas\<name>\` |
-| **3. Package** | The schemas installed with the CLI |
+| **1. 项目** | `<project>/openspec/schemas/<name>/` |
+| **2. 用户，macOS 与 Linux** | `~/.local/share/openspec/schemas/<name>/` |
+| **2. 用户，Windows** | `%LOCALAPPDATA%\openspec\schemas\<name>\` |
+| **3. 包内** | 随 CLI 一起安装的 schemas |
 
-If `XDG_DATA_HOME` is set, the user directory moves to `$XDG_DATA_HOME/openspec/schemas/<name>/` on every platform.
+如果设置了 `XDG_DATA_HOME`，用户目录在所有平台上都会移到 `$XDG_DATA_HOME/openspec/schemas/<name>/`。
 
-The directory name is the lookup key used by `--schema`, `config.yaml`, and [`.openspec.yaml`](../configuration/change-metadata.md#schema). If the `name` field differs from the directory name, OpenSpec still uses the directory name for lookup.
+目录名是 `--schema`、`config.yaml` 和 [`.openspec.yaml`](../configuration/change-metadata.md#schema) 使用的查找键。如果 `name` 字段与目录名不同，OpenSpec 查找时仍使用目录名。
 
-[`openspec schema which <name>`](../cli.md#openspec-schema-which) prints the active directory and any lower-priority copies it hides.
+[`openspec schema which <name>`](../cli.md#openspec-schema-which)会打印当前生效的目录，以及它遮蔽的低优先级副本。
 
-## Top-level fields
+## 顶层字段
 
-| Field | Contract |
+| 字段 | 约定 |
 |---|---|
-| `name` | **Required.** A non-empty string stored as the schema name. Lookup still uses the directory name. |
-| `version` | **Required.** A positive integer stored as the schema revision. The value doesn't change OpenSpec's behavior. |
-| `description` | An optional string printed by `openspec schemas`. With no value, the schema has no description. |
-| `artifacts` | **Required.** A non-empty list of [artifact entries](#artifact-fields). |
-| `apply` | Optional [apply settings](#apply-fields). With no block, OpenSpec uses the [apply defaults](#apply-defaults). |
+| `name` | **必填**。一个非空字符串，存为 schema 名。查找仍使用目录名。 |
+| `version` | **必填**。一个正整数，存为 schema 修订号。该值不改变 OpenSpec 的行为。 |
+| `description` | 可选字符串，由 `openspec schemas` 打印。没有值就没有描述。 |
+| `artifacts` | **必填**。一个非空的[产物条目](#artifact-fields)列表。 |
+| `apply` | 可选的 [apply 设置](#apply-fields)。没有该块时，OpenSpec 使用 [apply 默认值](#apply-defaults)。 |
 
-## Artifact fields
+## 产物字段
 
-Each entry under `artifacts` defines one planning file or set of files.
+`artifacts` 下的每个条目定义一个规划文件或一组文件。
 
-| Field | Contract |
+| 字段 | 约定 |
 |---|---|
-| `id` | **Required.** A unique, non-empty string used in dependencies, project rules, commands, and apply settings. |
-| `generates` | **Required.** A relative path or glob telling the agent where to write the artifact inside the change folder. |
-| `description` | **Required.** A string that labels the artifact in instructions sent to the agent. |
-| `template` | **Required.** A relative path to the artifact's format in the schema's `templates/` folder. |
-| `instruction` | Optional guidance telling the agent what content to produce. |
-| `requires` | A list of artifact IDs that must be complete first. Default: `[]`. |
+| `id` | **必填**。唯一的非空字符串，用于依赖、项目规则、命令和 apply 设置。 |
+| `generates` | **必填**。相对路径或 glob，告诉智能体把产物写到 change 文件夹里的哪个位置。 |
+| `description` | **必填**。字符串，在发给智能体的指令里标识该产物。 |
+| `template` | **必填**。指向 schema 的 `templates/` 文件夹里该产物格式的相对路径。 |
+| `instruction` | 可选指引，告诉智能体要产出什么内容。 |
+| `requires` | 必须先完成的产物 ID 列表。默认：`[]`。 |
 
 ### `generates`
 
-The path starts from the change folder. For a change named `add-auth`:
+路径从 change 文件夹开始。对一个名为 `add-auth` 的 change：
 
 ```yaml
 generates: proposal.md
 ```
 
-The artifact goes here:
+产物会写到这里：
 
 ```text
 openspec/changes/add-auth/proposal.md
 ```
 
-A glob can match several files:
+glob 可以匹配多个文件：
 
 ```yaml
 generates: specs/**/*.md
 ```
 
-This matches Markdown files below `openspec/changes/add-auth/specs/`.
+这会匹配 `openspec/changes/add-auth/specs/` 下的 Markdown 文件。
 
-OpenSpec recognizes these glob forms in `generates`:
+OpenSpec 在 `generates` 里识别这些 glob 形式：
 
-- **Wildcards and character classes**: values containing `*`, `?`, or `[`, such as `specs/**/*.md` and `review-[ab].md`.
-- **Brace expansions**: alternatives such as `review-{api,ui}.md` and ranges such as `file-{1..3}.md`.
-- **Extglobs**: patterns such as `@(proposal|design).md`, `+(proposal|design).md`, and `!(proposal|design).md`.
+- **通配符与字符类**：包含 `*`、`?` 或 `[` 的值，例如 `specs/**/*.md` 和 `review-[ab].md`。
+- **花括号展开**：如 `review-{api,ui}.md` 这样的备选，以及 `file-{1..3}.md` 这样的范围。
+- **扩展 glob（extglob）**：如 `@(proposal|design).md`、`+(proposal|design).md` 和 `!(proposal|design).md`。
 
-**Literal filenames**: a leading `!` alone does not make a glob. Use `generates: '!review.md'` to name that file. Plain parentheses such as `(proposal|design).md` and single-element braces such as `review-{api}.md` also remain literal.
+**字面文件名**：单独的句首 `!` 并不会构成 glob。要指定名为该字面值的文件，请写 `generates: '!review.md'`。像 `(proposal|design).md` 这样的普通圆括号、以及 `review-{api}.md` 这样的单元素花括号，同样按字面处理。
 
-OpenSpec rejects absolute paths, paths containing a `..` segment, and globs that nest braces or parentheses more than 16 levels deep, such as `{a,{b,{c,...}}}`. Real patterns need one or two levels. It also rejects a glob whose braces expand to more than 1,024 patterns, such as `{a,b}` repeated eleven times or a range like `file-{1..5000}.md`. The error says `Artifact output pattern expands to more than 1024 patterns`. Real patterns expand to a handful.
+OpenSpec 会拒绝绝对路径、包含 `..` 段的路径，以及花括号或圆括号嵌套超过 16 层的 glob，例如 `{a,{b,{c,...}}}`。真实模式一两层就够了。它也会拒绝展开后超过 1,024 个模式的 glob，例如重复十一次的 `{a,b}`，或 `file-{1..5000}.md` 这样的范围。错误信息为 `Artifact output pattern expands to more than 1024 patterns`。真实模式只会展开成少数几个。
 
-#### Completion
+#### 完成判定
 
-OpenSpec checks whether the output exists. It doesn't read the file to decide whether the artifact is complete.
+OpenSpec 只检查输出是否存在，不读取文件内容来判断产物是否完成。
 
-| `generates` value | Complete when |
+| `generates` 值 | 何时算完成 |
 |---|---|
-| `proposal.md` | That file exists. |
-| `specs/**/*.md` | The glob matches at least one file. |
+| `proposal.md` | 该文件存在。 |
+| `specs/**/*.md` | glob 至少匹配到一个文件。 |
 
 ### `template`
 
-The path starts from the schema's `templates/` folder. In the `review-first` schema:
+路径从 schema 的 `templates/` 文件夹开始。在 `review-first` schema 里：
 
 ```yaml
 template: proposal.md
 ```
 
-OpenSpec reads this file:
+OpenSpec 会读取这个文件：
 
 ```text
 openspec/schemas/review-first/templates/proposal.md
 ```
 
-OpenSpec gives the template's contents to the agent as the output format. It doesn't copy the template into the change folder.
+OpenSpec 把模板内容作为输出格式交给智能体，不会把模板复制进 change 文件夹。
 
-OpenSpec rejects absolute paths and paths containing a `..` segment.
+OpenSpec 会拒绝绝对路径和包含 `..` 段的路径。
 
 ### `requires`
 
-- **Dependencies**: every ID in `requires` must name another artifact in the same schema.
-- **Ready state**: an artifact becomes ready after all its dependencies are complete.
-- **Invalid graphs**: missing IDs, duplicate IDs, and dependency cycles fail validation.
-- **Ties**: when several artifacts are ready, their order in `artifacts` decides which one OpenSpec returns first.
+- **依赖**：`requires` 里的每个 ID 都必须指向同一 schema 中的另一个产物。
+- **就绪状态**：一个产物在其所有依赖完成后才会就绪。
+- **非法图**：缺失的 ID、重复的 ID 和依赖成环都会导致校验失败。
+- **并列**：多个产物同时就绪时，它们在 `artifacts` 中的顺序决定 OpenSpec 先返回哪个。
 
-## Apply fields
+## Apply 字段
 
-`apply` defines what must exist before implementation starts.
+`apply` 定义实施开始前必须存在什么。
 
-| Field | Contract |
+| 字段 | 约定 |
 |---|---|
-| `requires` | **Required.** A non-empty list of artifacts that must exist before apply instructions become ready. |
-| `tracks` | An optional relative path or glob for Markdown task files in the change folder. Default: `null`. |
-| `instruction` | Optional guidance sent to the agent when apply is ready. OpenSpec uses built-in guidance by default. |
+| `requires` | **必填**。在 apply 指令就绪前必须存在的产物列表，非空。 |
+| `tracks` | 可选，指向 change 文件夹里 Markdown 任务文件的相对路径或 glob。默认：`null`。 |
+| `instruction` | 可选指引，在 apply 就绪时发给智能体。默认使用 OpenSpec 的内置指引。 |
 
-Artifact `requires` controls planning order. `apply.requires` controls when apply instructions become ready.
+产物的 `requires` 控制规划顺序，`apply.requires` 控制 apply 指令何时就绪。
 
 ### `tracks`
 
-The path starts from the change folder. For a change named `add-auth`, `tracks: tasks.md` reads:
+路径从 change 文件夹开始。对一个名为 `add-auth` 的 change，`tracks: tasks.md` 读取：
 
 ```text
 openspec/changes/add-auth/tasks.md
 ```
 
-A glob such as `tracks: "**/tasks.md"` reads every matching file, such as `backend/tasks.md` and `frontend/tasks.md`. OpenSpec combines their tasks and progress. Use the same value for an artifact's `generates` field so status and list track the same files. The brace limits from `generates` (16 levels deep, 1,024 expanded patterns) apply here too.
+像 `tracks: "**/tasks.md"` 这样的 glob 会读取每个匹配文件，例如 `backend/tasks.md` 和 `frontend/tasks.md`。OpenSpec 会合并它们的任务和进度。请让产物的 `generates` 字段使用相同的值，好让状态和清单跟踪同一批文件。`generates` 的花括号限制（16 层深、展开 1,024 个模式）在这里同样适用。
 
-Apply stays blocked if no file matches or the matched files contain no checkbox with task text. OpenSpec counts these checkbox forms:
+如果没有文件匹配，或匹配文件里没有带任务文本的复选框，apply 会保持阻塞。OpenSpec 识别这些复选框形式：
 
 ```markdown
 - [ ] Pending task
@@ -153,27 +153,27 @@ Apply stays blocked if no file matches or the matched files contain no checkbox 
 2) [x] Completed task
 ```
 
-Any Markdown list marker works: `-`, `*`, `+`, or a number of up to nine digits followed by `.` or `)`. Leading spaces are allowed. A task's text can wrap onto the lines below it. OpenSpec reads the wrapped lines as part of the task until a blank line, heading, code fence, or another list item. The [tasks.md section of the spec-driven page](spec-driven/index.md#tasksmd) defines the stricter format produced by the default schema.
+任何 Markdown 列表标记都可以：`-`、`*`、`+`，或最多九位数字后跟 `.` 或 `)`。允许前导空格。任务文本可以折行到下面几行。OpenSpec 会把这些折行读作任务的一部分，直到遇到空行、标题、代码围栏或另一个列表项。[spec-driven 页面的 tasks.md 一节](spec-driven/index.md#tasksmd)定义了默认 schema 产出的更严格格式。
 
-The tracked files drive the apply state:
+被跟踪的文件决定 apply 状态：
 
-- **`blocked`**: no file matches, or no readable file has a checkbox with task text.
-- **`ready`**: at least one task is pending, or a matched file could not be read while another provides tasks.
-- **`all_done`**: every tracked task is checked and every matched file was read.
+- **`blocked`**：没有文件匹配，或没有可读文件包含带任务文本的复选框。
+- **`ready`**：至少有一个任务待完成，或有匹配文件无法读取而另一个文件提供了任务。
+- **`all_done`**：所有被跟踪任务都已勾选，且所有匹配文件都已读取。
 
-If a matched file cannot be read, apply keeps the tasks and progress from readable files but does not mark the change `all_done`. [Apply JSON output](../cli.md#openspec-instructions) identifies each unavailable file and the reason.
+如果某个匹配文件无法读取，apply 会保留可读文件中的任务和进度，但不会把 change 标为 `all_done`。[apply 的 JSON 输出](../cli.md#openspec-instructions)会指明每个不可用文件及其原因。
 
-OpenSpec rejects absolute paths and paths containing a `..` segment.
+OpenSpec 会拒绝绝对路径和包含 `..` 段的路径。
 
-### Apply defaults
+### Apply 默认值
 
-| Behavior | Default |
+| 行为 | 默认 |
 |---|---|
-| Required artifacts | Every artifact in the schema |
-| Progress tracking | No tracked file |
-| Agent guidance | Built-in apply guidance |
+| 必需产物 | schema 中的全部产物 |
+| 进度跟踪 | 无被跟踪文件 |
+| 智能体指引 | 内置 apply 指引 |
 
-## Complete example
+## 完整示例
 
 ```yaml
 name: review-first
@@ -206,23 +206,23 @@ apply:
     Work through the pending tasks and mark each one complete.
 ```
 
-## Validation
+## 校验
 
-[`openspec schema validate <name>`](../cli.md#openspec-schema-validate) checks:
+[`openspec schema validate <name>`](../cli.md#openspec-schema-validate)会检查：
 
-- Field types and required fields
-- Relative paths
-- Artifact IDs, dependencies, and cycles
-- `apply.requires` IDs: each must be an artifact in the schema
-- Template files
+- 字段类型和必填字段
+- 相对路径
+- 产物 ID、依赖和成环
+- `apply.requires` 的 ID：每个都必须是该 schema 中的产物
+- 模板文件
 
-A schema with an unknown `apply.requires` ID doesn't load, so every command that uses it reports the error.
+`apply.requires` 含未知 ID 的 schema 无法加载，因此每个用到它的命令都会报错。
 
-Validation warns, without failing, when `apply.tracks` isn't exactly equal to some artifact's `generates` value. OpenSpec finds the tracked artifact by comparing those two strings, so anything else leaves it unable to tell which artifact's progress the file belongs to. That includes a typo like `task.md`, and also `tracks: tasks/main.md` against `generates: tasks/*.md`, where the glob does produce the file but the strings still differ. Apply keeps reading the file either way, but `openspec list` and `openspec status` count `tasks.md` instead.
+当 `apply.tracks` 与某个产物的 `generates` 值不完全相等时，校验会警告但不失败。OpenSpec 通过比较这两个字符串来找到被跟踪的产物，否则它无法判断该文件属于哪个产物的进度。这包括 `task.md` 这样的拼写错误，也包括 `tracks: tasks/main.md` 对 `generates: tasks/*.md` 的情况——glob 确实产出了该文件，但字符串仍不相同。无论哪种情况，apply 都会继续读取该文件，但 `openspec list` 和 `openspec status` 统计的是 `tasks.md`。
 
-Validation doesn't catch these mistakes:
+校验抓不到这些错误：
 
-| Mistake | What happens |
+| 错误 | 后果 |
 |---|---|
-| A field is misspelled, such as `instrution` | OpenSpec ignores it. Validation doesn't report the typo. |
-| `name` differs from the schema directory | Validation passes. OpenSpec still uses the directory name for lookup. |
+| 字段拼错，例如 `instrution` | OpenSpec 忽略它，校验不会报告拼写错误。 |
+| `name` 与 schema 目录不同 | 校验通过。OpenSpec 查找时仍使用目录名。 |

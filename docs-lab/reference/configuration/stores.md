@@ -1,22 +1,21 @@
 # Stores
 
-> The files behind multi-repo stores: registry.yaml and store.yaml, and which root a command uses.
+> 多仓库 stores 背后的文件：registry.yaml 与 store.yaml，以及命令使用哪个根。
 
-<!-- Skeleton: headings only. Beta, like the multi-repo group. Machine-maintained
-rather than hand-edited; documented so readers can inspect and repair them. The
-concept and workflow live in multi-repo/stores.md. Root resolution is the
-contract from src/core/root-selection.ts: --store flag, else nearest ancestor
-openspec/, else a config-only openspec/'s store: pointer, else the global
-defaultStore, else error. This page owns the whole ladder including the
-everyday case (nearest openspec/ wins); the section's Overview only links
-here. Locations (store/foundation.ts): registry.yaml at <dataDir>/stores/
-(~/.local/share/openspec/stores/); store.yaml at .openspec-store/store.yaml
-inside each checkout. The glossary's "OpenSpec root" row links here. -->
+<!-- 骨架：仅有标题。和多仓库这一组一样处于 beta。这些文件由机器维护，
+而不是手工编辑；记录下来是为了让读者能检查和修复它们。概念与工作流在
+multi-repo/stores.md。根解析是 src/core/root-selection.ts 里的约定：
+--store 参数，否则最近的祖先 openspec/，否则仅含配置的 openspec/ 的 store: 指针，
+否则全局 defaultStore，否则报错。本页负责整条优先级阶梯，包括日常情况
+（最近的 openspec/ 优先）；这一组的 Overview 只链接到这里。位置在
+store/foundation.ts：registry.yaml 在 <dataDir>/stores/
+（~/.local/share/openspec/stores/）；store.yaml 在每个检出的
+.openspec-store/store.yaml。术语表的 "OpenSpec root" 一行链接到这里。 -->
 
 ## registry.yaml
 
 ## store.yaml
 
-## Locations
+## 位置
 
-## Root resolution
+## 根解析

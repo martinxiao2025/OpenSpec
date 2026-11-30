@@ -1,87 +1,87 @@
-# Installation
+# 安装
 
-> Install the `openspec` CLI on your machine, update it, and uninstall it.
+> 在你的机器上安装 `openspec` CLI，更新它，以及卸载它。
 
 
-## Install
+## 安装
 
-On macOS or Linux, in your terminal:
+在 macOS 或 Linux 的终端里：
 
 ```bash
 curl -fsSL https://openspec.dev/cli/install.sh | sh
 ```
 
-On Windows, in PowerShell:
+在 Windows 的 PowerShell 里：
 
 ```powershell
 irm https://openspec.dev/cli/install.ps1 | iex
 ```
 
-If the installer prints an `export PATH=...` line, run it. Then [check it worked](#check-it-worked).
+如果安装脚本打印了 `export PATH=...` 这样一行，就运行它。然后[检查是否安装成功](#check-it-worked)。
 
-## Install with your AI assistant
+## 用 AI 助手安装
 
-Paste this into your AI chat:
+把下面这段粘贴到你的 AI 对话里：
 
 ```text
 Fetch https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/install.md and follow it.
 ```
 
-Or, in your terminal, pipe it into a CLI agent (Claude Code shown):
+或者在终端里，把它管道给一个 CLI 智能体（以 Claude Code 为例）：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/install.md | claude
 ```
 
-That fetches [install.md at the repo root](https://github.com/Fission-AI/OpenSpec/blob/main/install.md), a prompt written for any agent that can run shell commands (a few IDE integrations can't). Expect your assistant to:
+这会拉取[仓库根目录的 install.md](https://github.com/Fission-AI/OpenSpec/blob/main/install.md)，那是一份写给任何能运行 shell 命令的智能体的提示词（少数 IDE 集成做不到）。你的助手应该会：
 
-1. Skip the install if the CLI is already on your machine, and offer to update it the way it was installed. If that was npm or Homebrew, mention once that `openspec install` switches to the standalone install, without pushing it. Otherwise, show you the install command above and wait for your confirmation before running it.
-2. Use npm instead only if you ask for it or the installer fails, and stop if your Node is older than 22.20.0.
-3. Verify `openspec` is on your PATH.
-4. Name the folder it thinks you mean, suggest the AI tool you're already talking to, and ask which others you use, then run `openspec init` there (the [project setup](setup.md) step).
-5. Report what init created and the exact spelling to invoke OpenSpec in your tool.
+1. 如果本机已有 CLI，就跳过安装，并按它原来的安装方式提议更新。如果是 npm 或 Homebrew 安装的，只需提一句 `openspec install` 可以切换到独立安装，不必强推。否则，把上面的安装命令展示给你，等你确认后再运行。
+2. 只有在你要求、或安装脚本失败时才改用 npm，并且当你的 Node 低于 22.20.0 时停下来。
+3. 验证 `openspec` 已在 PATH 中。
+4. 说出它认为你要操作的那个文件夹，建议使用你正在对话的 AI 工具，并询问你还用哪些工具，然后在那个目录运行 `openspec init`（即[项目配置](setup.md)这一步）。
+5. 汇报 init 创建了什么，以及在你的工具里调用 OpenSpec 的确切写法。
 
-It stops before anything privileged and never edits your shell startup files. The [install command above](#install) and the [package managers below](#package-managers) are the source of truth, and the prompt runs them for you.
+它会在任何需要特权的操作之前停下，也绝不会修改你的 shell 启动文件。上面的[安装命令](#install)和下面的[包管理器](#package-managers)才是事实来源，提示词只是替你把它们运行一遍。
 
-This install method is new and can have varying results depending on model used. Only use if you're comfortable correcting AI mistakes. Otherwise we recommend following the standard method below.
+这种安装方式是新的，效果可能因所用模型而异。只有在你愿意纠正 AI 的错误时才使用。否则建议按下面的标准方式操作。
 
-## Package managers
+## 包管理器
 
-These install OpenSpec as a Node.js package, so they need Node.js 22.20.0 or newer (Homebrew and Nix bring their own). In your terminal:
+这些方式把 OpenSpec 作为 Node.js 包安装，因此需要 Node.js 22.20.0 或更新（Homebrew 和 Nix 自带依赖）。在终端里：
 
 ```bash
 node --version
 ```
 
-If that prints `v22.20.0` or higher, install with npm:
+如果输出 `v22.20.0` 或更高，就用 npm 安装：
 
 ```npm
 npm install -g @fission-ai/openspec@latest
 ```
 
-If not, install a newer Node from [nodejs.org](https://nodejs.org) or through your version manager (nvm, fnm, asdf, volta), or use the [standalone install](#install) instead.
+如果不是，就从 [nodejs.org](https://nodejs.org) 或通过你的版本管理器（nvm、fnm、asdf、volta）安装更新的 Node，或者改用[独立安装](#install)。
 
 ### Homebrew
 
-Homebrew installs OpenSpec and its Node.js dependency on macOS or Linux. In your terminal:
+Homebrew 会在 macOS 或 Linux 上安装 OpenSpec 及其 Node.js 依赖。在终端里：
 
 ```bash
 brew install openspec
 ```
 
-The formula is published in [homebrew-core](https://formulae.brew.sh/formula/openspec), so you don't need to add a tap.
+该 formula 发布在 [homebrew-core](https://formulae.brew.sh/formula/openspec)，因此无需添加 tap。
 
 ### Yarn
 
-`yarn global add` is Yarn Classic (1.x) only. Modern Yarn removed global installs, so use npm, pnpm, or bun instead. A global CLI doesn't have to share your project's package manager.
+`yarn global add` 只适用于 Yarn Classic（1.x）。现代 Yarn 已移除全局安装，所以请改用 npm、pnpm 或 bun。全局 CLI 不必与项目的包管理器保持一致。
 
 ### Bun
 
-Bun installs OpenSpec but doesn't run it, so you still need Node on your machine (see [Package managers](#package-managers)). Without it, every command fails with `env: node: No such file or directory`. Bun treats [every Node CLI](https://bun.com/docs/pm/bunx#shebangs) this way.
+Bun 可以安装 OpenSpec，但不会运行它，所以你机器上仍然需要 Node（见[包管理器](#package-managers)）。没有 Node 的话，每条命令都会以 `env: node: No such file or directory` 失败。Bun 对[每个 Node CLI](https://bun.com/docs/pm/bunx#shebangs)都是这样处理的。
 
 ### Deno
 
-Deno installs the CLI from npm and needs explicit permission flags. In your terminal:
+Deno 从 npm 安装 CLI，需要显式的权限参数。在终端里：
 
 ```bash
 deno install --global \
@@ -89,163 +89,160 @@ deno install --global \
   npm:@fission-ai/openspec@latest
 ```
 
-Some commands launch another program: [`openspec config edit`](../reference/cli.md) opens your editor. Deno interrupts those with a permission prompt on every run. To stop it asking, add a scoped `--allow-run=<program>` to the install command.
+有些命令会启动另一个程序：[`openspec config edit`](../reference/cli.md) 会打开你的编辑器。Deno 每次运行都会用权限提示打断它们。要让它不再询问，就在安装命令里加上限定范围的 `--allow-run=<program>`。
 
 > [!NOTE]
-> If Deno can't resolve `@latest`, pin a version range instead: `npm:@fission-ai/openspec@^1.7.0`.
+> 如果 Deno 无法解析 `@latest`，改用固定的版本范围：`npm:@fission-ai/openspec@^1.7.0`。
 
 ### Nix
 
-The OpenSpec repo ships a Nix flake. Install it into your profile. In your terminal:
+OpenSpec 仓库自带一个 Nix flake。把它安装到你的 profile：
 
 ```bash
 nix profile install github:Fission-AI/OpenSpec
 ```
 
-Or run a one-off command first, without installing:
+或者先不安装，直接一次性运行：
 
 ```bash
 nix run github:Fission-AI/OpenSpec -- --version
 ```
 
-That leaves nothing on your PATH, so there's no install to check afterward.
+这样不会在你的 PATH 上留下任何东西，所以之后也无需检查安装。
 
-To put OpenSpec in a project dev shell instead, add the flake as an input and use its default package; [flake.nix](https://github.com/Fission-AI/OpenSpec/blob/main/flake.nix) lists the outputs.
+如果想把 OpenSpec 放进项目的开发环境（dev shell），把该 flake 加为输入并使用它的默认包；[flake.nix](https://github.com/Fission-AI/OpenSpec/blob/main/flake.nix) 列出了各输出。
 
-The Nix package ships the Bash, Fish, and Zsh completion scripts at the standard
-locations (`share/bash-completion/completions`, `share/fish/vendor_completions.d`,
-`share/zsh/site-functions`), so they load with the package and there is no need to run
-`openspec completion install`.
+Nix 包会在标准位置（`share/bash-completion/completions`、`share/fish/vendor_completions.d`、`share/zsh/site-functions`）附带 Bash、Fish 和 Zsh 的补全脚本，随包一起加载，因此不需要运行 `openspec completion install`。
 
-## Check it worked
+## 检查是否安装成功
 
-Whichever method you used, in your terminal:
+无论用哪种方式，在终端里：
 
 ```bash
 openspec --version
 ```
 
-If that prints a version number, the CLI is on your PATH. It installs once per machine.
+如果打印出版本号，说明 CLI 已在 PATH 中。每台机器只需安装一次。
 
-Next, [set up your project](setup.md). If your assistant already ran init, that page shows what it wrote and how to adjust it.
+接下来，[配置你的项目](setup.md)。如果你的助手已经跑过 init，那一页会展示它写了什么，以及如何调整。
 
-## Install options
+## 安装选项
 
-To pick a version or a folder, set a variable before `sh`:
+要指定版本或安装目录，在 `sh` 前设置变量：
 
 ```bash
 curl -fsSL https://openspec.dev/cli/install.sh | OPENSPEC_VERSION=v1.15.0 sh
 ```
 
-- **`OPENSPEC_VERSION`**: the release to install, such as `v1.15.0`. The default is the newest release.
-- **`OPENSPEC_INSTALL_DIR`**: the folder to install to. The default is `~/.local/bin` (Windows: `%LOCALAPPDATA%\Programs\openspec`).
+- **`OPENSPEC_VERSION`**：要安装的发布版本，例如 `v1.15.0`。默认是最新版本。
+- **`OPENSPEC_INSTALL_DIR`**：安装目录。默认是 `~/.local/bin`（Windows：`%LOCALAPPDATA%\Programs\openspec`）。
 
-On Windows, set the variable first:
+在 Windows 上，先设置变量：
 
 ```powershell
 $env:OPENSPEC_VERSION = 'v1.15.0'
 irm https://openspec.dev/cli/install.ps1 | iex
 ```
 
-On Alpine Linux, run `apk add libstdc++ libgcc` before installing.
+在 Alpine Linux 上，安装前先运行 `apk add libstdc++ libgcc`。
 
-### Download by hand
+### 手动下载
 
-Each release has one file per computer:
+每次发布都会为各类机器各提供一个文件：
 
-| Computer | File |
+| 机器 | 文件 |
 |---|---|
-| Mac, Apple silicon | `openspec-darwin-arm64.tar.gz` |
-| Mac, Intel | `openspec-darwin-x64.tar.gz` |
-| Linux, arm64 | `openspec-linux-arm64.tar.gz` |
-| Linux, x64 | `openspec-linux-x64.tar.gz` |
-| Alpine, arm64 | `openspec-linux-arm64-musl.tar.gz` |
-| Alpine, x64 | `openspec-linux-x64-musl.tar.gz` |
-| Windows, arm64 | `openspec-windows-arm64.zip` |
-| Windows, x64 | `openspec-windows-x64.zip` |
+| Mac，Apple 芯片 | `openspec-darwin-arm64.tar.gz` |
+| Mac，Intel | `openspec-darwin-x64.tar.gz` |
+| Linux，arm64 | `openspec-linux-arm64.tar.gz` |
+| Linux，x64 | `openspec-linux-x64.tar.gz` |
+| Alpine，arm64 | `openspec-linux-arm64-musl.tar.gz` |
+| Alpine，x64 | `openspec-linux-x64-musl.tar.gz` |
+| Windows，arm64 | `openspec-windows-arm64.zip` |
+| Windows，x64 | `openspec-windows-x64.zip` |
 
-1. **Download** your file from the [latest release](https://github.com/Fission-AI/OpenSpec/releases/latest). Files are attached a few minutes after a release is published. If yours isn't listed yet, wait and reload, or take it from the previous release.
-2. **Unpack** it. In your terminal: `tar -xzf openspec-darwin-arm64.tar.gz`. On Windows, right-click the `.zip` and choose Extract All.
-3. **On macOS**, run `xattr -d com.apple.quarantine openspec` in the folder you unpacked to. macOS blocks files downloaded in a browser until you do.
-4. **Move** `openspec` into a folder on your PATH, such as `~/.local/bin`. On Windows, move `openspec.exe` into a folder on your user PATH, such as `%LOCALAPPDATA%\Programs\openspec`.
+1. **下载**你的文件，来自[最新发布](https://github.com/Fission-AI/OpenSpec/releases/latest)。发布后几分钟内文件才会挂上。如果你的还没出现，等一下再刷新，或者从前一个版本获取。
+2. **解压**。在终端里：`tar -xzf openspec-darwin-arm64.tar.gz`。Windows 上右键点击 `.zip`，选择"全部解压缩"。
+3. **在 macOS 上**，在解压后的文件夹里运行 `xattr -d com.apple.quarantine openspec`。在此之前，macOS 会拦截通过浏览器下载的文件。
+4. **移动** `openspec` 到 PATH 中的某个文件夹，例如 `~/.local/bin`。Windows 上把 `openspec.exe` 移到用户 PATH 中的某个文件夹，例如 `%LOCALAPPDATA%\Programs\openspec`。
 
-### Verify a download
+### 校验下载文件
 
-To check that a file was built by the OpenSpec release workflow, run this with the [GitHub CLI](https://cli.github.com):
+要确认某个文件确实由 OpenSpec 的发布工作流构建，用 [GitHub CLI](https://cli.github.com) 运行：
 
 ```bash
 gh attestation verify openspec-darwin-arm64.tar.gz --repo Fission-AI/OpenSpec
 ```
 
-It fails if the workflow didn't build the file. The install command already checks each download against the release's `SHA256SUMS`, so this step is optional.
+如果不是该工作流构建的，命令会失败。安装脚本已经会用发布包的 `SHA256SUMS` 校验每次下载，所以这一步是可选的。
 
-## Switch from npm to the standalone install
+## 从 npm 切换到独立安装
 
-Switching is optional; npm keeps working. Your settings and your projects carry over; only the program changes.
+切换是可选的；npm 安装依然可用。你的设置和项目都会保留，只是程序本身换了。
 
-**1. Install the standalone copy.** In your terminal:
+**1. 安装独立版本。** 在终端里：
 
 ```bash
 openspec install
 ```
 
-It installs the standalone `openspec` and prints the command that removes your npm or Homebrew copy.
+它会安装独立的 `openspec`，并打印出用于移除 npm 或 Homebrew 副本的命令。
 
-**2. Remove the old copy.** It usually comes first on your PATH, so until it's gone it keeps running instead. Run the command step 1 printed, for example:
+**2. 移除旧副本。** 旧副本通常排在 PATH 前面，所以在它被移除之前，实际运行的仍是它。运行第 1 步打印出来的命令，例如：
 
 ```npm
 npm uninstall -g @fission-ai/openspec
 ```
 
-**3. Check which copy runs.** Open a new terminal:
+**3. 确认运行的是哪一份。** 打开一个新终端：
 
 ```bash
 openspec version
 ```
 
-It should print `OpenSpec <version> (standalone)`. If it names a package manager instead, another copy is still on your PATH: `which -a openspec` (Windows: `where.exe openspec`) lists every copy, so remove the others.
+它应该打印 `OpenSpec <version> (standalone)`。如果显示的却是某个包管理器，说明 PATH 里还有另一份副本：`which -a openspec`（Windows：`where.exe openspec`）会列出所有副本，把其余的移除即可。
 
-No project needs re-initializing. To switch back, delete the file and run the npm install again.
+不需要重新初始化任何项目。想切回去，删掉这个文件再重新运行 npm 安装即可。
 
-## Updating
+## 更新
 
-In your terminal:
+在终端里：
 
 ```bash
 openspec update
 ```
 
-When a newer CLI is out, [`openspec update`](../reference/cli.md#openspec-update) says so and can install it for you; that upgrade is once per machine. Every run refreshes your skills, which never update on their own. With global skills, running it once from any folder is enough, and it prints `✓ The 7 skills for this machine are up to date (v2.1.0)`. With skills kept in a project, run it in each project; a current one prints `✓ All 2 tool(s) up to date (v2.1.0)`.
+当有更新的 CLI 时，[`openspec update`](../reference/cli.md#openspec-update) 会提示，并可以替你安装；这个升级每台机器只需做一次。每次运行都会刷新你的 skills，因为 skills 不会自行更新。使用全局 skills 时，从任意文件夹运行一次就够了，它会打印 `✓ The 7 skills for this machine are up to date (v2.1.0)`。skills 保存在项目里时，需要在每个项目里各运行一次；已是最新时会打印 `✓ All 2 tool(s) up to date (v2.1.0)`。
 
 
 > [!WARNING]
-> With the standalone install, run `openspec install` to replace your copy in place; `openspec update` tells you when a newer one is out. On Homebrew, run `brew upgrade openspec`. On Deno, re-run the [Deno install](#deno) with `-f`; it won't overwrite the installed command without it. On Nix, use `nix profile upgrade openspec`.
+> 独立安装的情况下，用 `openspec install` 原地替换你的副本；`openspec update` 会在有更新版本时提示你。Homebrew 安装的，运行 `brew upgrade openspec`。Deno 安装的，带 `-f` 重新运行 [Deno 安装](#deno)；否则它不会覆盖已安装的命令。Nix 安装的，使用 `nix profile upgrade openspec`。
 
 > [!NOTE]
-> A global npm install belongs to one Node installation. Switch Node versions with nvm and the `openspec` command doesn't come along, so install it again under the new version.
+> 全局 npm 安装属于某一个 Node 安装。用 nvm 切换 Node 版本后，`openspec` 命令不会跟着走，需要在新版本下重新安装。
 
-## Uninstalling
+## 卸载
 
-To uninstall OpenSpec, run through the steps below; none of them touch your source code. You can also point your agent at this section and let it handle the removal.
+要卸载 OpenSpec，按下面的步骤走；这些步骤都不会动你的源代码。你也可以把这一节指给你的智能体，让它来处理卸载。
 
-**1. Remove [shell completions](../reference/cli.md#openspec-completion)**, if you set them up, while the CLI can still do it. In your terminal:
+**1. 移除 [shell 补全](../reference/cli.md#openspec-completion)**（如果你设置过），趁 CLI 还能执行时先做。在终端里：
 
 ```bash
 openspec completion uninstall
 ```
 
-**2. Remove the CLI.** For the standalone install, delete `~/.local/bin/openspec` (Windows: `%LOCALAPPDATA%\Programs\openspec`, and that folder from your user PATH). For npm, in your terminal:
+**2. 移除 CLI。** 独立安装的话，删除 `~/.local/bin/openspec`（Windows：`%LOCALAPPDATA%\Programs\openspec`，以及用户 PATH 中的该文件夹）。npm 安装的话，在终端里：
 
 ```npm
 npm uninstall -g @fission-ai/openspec
 ```
 
-On Homebrew: `brew uninstall openspec`. On Deno: `deno uninstall --global openspec`. On Nix: `nix profile remove openspec`. Your shell should no longer find `openspec`.
+Homebrew：`brew uninstall openspec`。Deno：`deno uninstall --global openspec`。Nix：`nix profile remove openspec`。此后 shell 就不应再找到 `openspec` 了。
 
-**3. Delete what's left, or keep it.**
+**3. 清理剩余内容，或者保留。**
 
-- Skills installed for this machine: remove them with `npx skills remove --global`, picking the `openspec-` ones, or delete the `openspec-*` folders in `~/.agents/skills/` and the `openspec-*` links in tool folders like `~/.claude/skills/`.
-- Generated agent files, per project: the `openspec-*` skills and `.openspec-target` in `.agents/skills/`, and the `openspec-*` links in tool folders like `.claude/skills/`. [Supported tools](../reference/supported-tools.md) lists which tools get links.
-- Leftovers from older versions: marker blocks in `CLAUDE.md` or `AGENTS.md` (delete the block, keep the file) and `opsx-*.md` prompts in `~/.codex/prompts`.
-- The `openspec/` folder: pause first. `specs/` and `changes/archive/` are your record of the system, plain Markdown that reads fine without OpenSpec.
-- Per-machine state: settings and the telemetry id in `~/.config/openspec/`; schema overrides, store registrations, and the standalone install's built-in schemas (`binary-schemas/`) in `~/.local/share/openspec/` (Windows: `%APPDATA%\openspec`, `%LOCALAPPDATA%\openspec`). Registrations are pointers; the store repos they point to are untouched.
+- 本机安装的 skills：用 `npx skills remove --global` 删除，选择 `openspec-` 开头的那些；或者删除 `~/.agents/skills/` 下的 `openspec-*` 文件夹，以及 `~/.claude/skills/` 等工具文件夹里的 `openspec-*` 链接。
+- 每个项目生成的智能体文件：`.agents/skills/` 下的 `openspec-*` skills 和 `.openspec-target`，以及 `.claude/skills/` 等工具文件夹里的 `openspec-*` 链接。[支持的工具](../reference/supported-tools.md)列出了哪些工具会得到链接。
+- 旧版本留下的内容：`CLAUDE.md` 或 `AGENTS.md` 里的标记块（删除该块，保留文件）以及 `~/.codex/prompts` 里的 `opsx-*.md` 提示词。
+- `openspec/` 文件夹：先缓一缓。`specs/` 和 `changes/archive/` 是你对系统的记录，纯 Markdown，没有 OpenSpec 也能正常阅读。
+- 每台机器的状态：`~/.config/openspec/` 中的设置与遥测 id；`~/.local/share/openspec/` 中的 schema 覆盖、store 注册以及独立安装的内置 schemas（`binary-schemas/`）（Windows：`%APPDATA%\openspec`、`%LOCALAPPDATA%\openspec`）。注册只是指针，它们指向的 store 仓库不受影响。

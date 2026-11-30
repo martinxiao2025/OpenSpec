@@ -1,91 +1,91 @@
-# Editing & Iterating on a Change
+# 编辑与迭代一个 change
 
-**Every artifact in a change is just a Markdown file you can edit at any time.** There is no locked "planning phase," no approval gate, no special edit mode to enter. Want to change the proposal after you've started building? Open `proposal.md` and change it. Realized the design is wrong mid-implementation? Fix `design.md` and keep going. That's the whole answer, and it's by design.
+**一个 change 里的每个产物都只是一个 Markdown 文件，你随时可以改。** 没有锁定的「规划阶段」，没有审批闸门，也没有需要进入的特殊编辑模式。开始实施之后想改 proposal？打开 `proposal.md` 改它。实施到一半发现设计不对？修 `design.md` 然后继续。答案就此完整，而且这是有意为之。
 
-This page is for the moment you think "wait, can I go back and change that?" Yes. Here's how, for each common case.
+本页写给那个「等等，我能回去改那个吗？」的时刻。能。下面按常见情形分别说明怎么做。
 
-## Two ways to edit anything
+## 两种改法
 
-You always have both:
+你永远两者都有：
 
-1. **Edit the file directly.** Artifacts are plain Markdown in `openspec/changes/<name>/`. Open `proposal.md`, `design.md`, `tasks.md`, or a delta spec under `specs/` in your editor and change it. Nothing else is required.
+1. **直接改文件。** 产物是 `openspec/changes/<name>/` 里的纯 Markdown。在编辑器里打开 `proposal.md`、`design.md`、`tasks.md`，或 `specs/` 下的某个增量 spec，改它。不需要别的。
 
-2. **Ask your AI to revise it.** In chat, just say what you want: "Update the proposal to drop the caching idea and add a rate-limit section," or "the design should use a queue, not polling." The AI edits the artifact for you, using the rest of the change as context.
+2. **让你的 AI 改写它。** 在对话里直接说你要什么：「把 proposal 里的缓存想法去掉，加一节速率限制」，或「design 应该用队列，而不是轮询」。AI 会以该 change 的其余内容为上下文，替你编辑产物。
 
-Use whichever fits the moment. Small wording tweak? Edit the file. Substantive rethink? Let the AI revise with full context.
+哪个贴合当下就用哪个。小措辞调整？改文件。实质性的重想？让 AI 带着完整上下文来改。
 
-## "How do I update the proposal (or specs) after I've started?"
+## 「开始之后，我怎么更新 proposal（或 specs）？」
 
-Just update it. Same change, refined.
+直接更新它就好。同一个 change，被精修了。
 
-If you're using the expanded commands, the natural flow is: edit the artifact, then run `/opsx:continue` to pick up from the new state, or `/opsx:apply` to keep implementing against the updated plan. If you're on the default `core` commands, edit the artifact and run `/opsx:apply`; it reads the current files, so it builds against whatever the artifacts now say.
+若你在用 expanded 命令，自然的流程是：改产物，然后运行 `/opsx:continue` 从新状态接着做，或运行 `/opsx:apply` 按更新后的计划继续实施。若你在默认的 `core` 命令下，改完产物直接运行 `/opsx:apply`；它读当前文件，所以会按产物现在的说法去构建。
 
-The mental model: artifacts are the live plan, not a signed contract. The AI always works from their current contents, so editing them steers the work.
+心智模型：产物是活的计划，不是签了字的合同。AI 永远依据它们的当前内容工作，所以改它们就是在操纵工作方向。
 
 ```text
-You: I want to change the approach in this change.
+你: 我想改这个 change 里的做法。
 
-You: [edit design.md, or tell the AI:]
-     Update design.md to use a background job instead of a synchronous call.
+你: [改 design.md，或告诉 AI:]
+    把 design.md 改成用后台任务，而不是同步调用。
 
-AI:  Updated design.md. The task list still fits; want me to continue applying?
+AI: 已更新 design.md。任务列表仍然适用；要我继续实施吗？
 
-You: /opsx:apply
+你: /opsx:apply
 ```
 
-This answers a very common question: there's no separate "update proposal" command because you don't need one. The file is the source of truth, and editing it (by hand or via the AI) is the update.
+这回答了一个非常常见的问题：没有单独的「更新 proposal」命令，因为你不需要。文件就是真相源，改它（手改或经 AI）就是更新。
 
-## "How do I go back to review after implementing?"
+## 「实施之后我怎么回去评审？」
 
-You don't have to "go back," because you never left. The workflow is fluid: review, edit, and implementation aren't sequential phases you're trapped in.
+你不必「回去」，因为你从未离开。工作流是流动的：评审、编辑和实施不是把你困住的先后阶段。
 
-Concretely, after some `/opsx:apply` work:
+具体来说，在若干 `/opsx:apply` 工作之后：
 
-- Want to re-examine the plan? Open the artifacts and read them, or run `openspec show <change>` in your terminal for a consolidated view.
-- Found something to change? Edit the artifact (or ask the AI to), then continue.
-- Want a structured check that the code matches the plan? Run `/opsx:verify` (expanded command). It reports completeness, correctness, and coherence without blocking anything. See [Workflows: Verify](workflows.md#verify-check-your-work).
+- 想再看计划？打开产物读一读，或在终端运行 `openspec show <change>` 看合并视图。
+- 发现要改的？改那个产物（或让 AI 改），然后继续。
+- 想要一次结构化检查，确认代码与计划一致？运行 `/opsx:verify`（expanded 命令）。它报告完整性、正确性和一致性，且不阻塞任何事。见 [工作流：Verify](workflows.md#verify-check-your-work)。
 
-There's no "review phase" to return to, because review is something you can do at any point, including after implementation.
+没有「评审阶段」可返回，因为评审是你任何时候都能做的事，包括实施之后。
 
-## "I edited the code by hand. How do I reconcile that with OpenSpec?"
+## 「我手工改了代码。怎么和 OpenSpec 对上？」
 
-This happens constantly and it's fine. You tweaked something in your editor, and now the code and the artifacts disagree. Bring them back in sync in whichever direction is true:
+这天天发生，而且没问题。你在编辑器里调了点什么，现在代码与产物不一致了。按更真实的方向把它们对齐：
 
-- **The code is now correct, the spec is stale.** Update the delta spec (and tasks, if relevant) to describe the behavior you actually shipped. The spec should match reality before you archive, because archiving merges the spec into your source of truth.
-- **The spec is correct, the code drifted.** Keep building or fixing until the code matches the spec.
+- **代码现在是对的，spec 过期了。** 更新增量 spec（以及 tasks，若相关），描述你实际交付的行为。归档前 spec 应与现实一致，因为归档会把 spec 并进你的真相源。
+- **spec 是对的，代码跑偏了。** 继续构建或修复，直到代码符合 spec。
 
-A fast way to surface mismatches is `/opsx:verify`: it reads your artifacts and your code and tells you where they diverge. Treat its output as a to-do list for reconciliation, then archive once they agree.
+快速暴露不一致的办法是 `/opsx:verify`：它读你的产物和你的代码，告诉你在哪里分歧。把它的输出当成对齐待办清单，达成一致后再归档。
 
-The principle: at archive time, your specs become the truth of record. So before you archive, make the specs honest about what the code does. Manual edits are welcome; just don't let them quietly desync the spec.
+原则：归档时，你的 specs 成为记录下来的真相。所以在归档前，让 specs 诚实地描述代码做的事。手工编辑受欢迎；只是别让它们悄悄把 spec 弄失同步。
 
-## Refining a proposal you're not happy with
+## 精修一份你不满意的 proposal
 
-If a generated proposal misses the mark, you have three good moves:
+若生成的 proposal 不达标，你有三个好选择：
 
-- **Iterate in place.** Tell the AI what's off ("the scope is too broad, drop the admin features") and let it revise. Cheapest and usually right.
-- **Explore first, then re-propose.** If the problem is that the idea itself is unclear, step back to `/opsx:explore`, think it through, and let a sharper proposal come out of that. See [Explore First](explore.md).
-- **Start fresh.** If the intent has fundamentally changed, a new change can be clearer than patching the old one.
+- **就地迭代。** 告诉 AI 哪里不对（「范围太宽，去掉管理功能」），让它改写。最省事，通常也最对。
+- **先探索，再重新提案。** 若问题出在想法本身不清楚，退回 `/opsx:explore`，想透它，让更锐利的 proposal 由此产生。见 [先探索](explore.md)。
+- **重新开始。** 若意图已根本改变，一个新的 change 可能比修补旧的更清晰。
 
-That last move has its own decision guide, next.
+最后这一招有自己的决策指南，接下来就是。
 
-## When to update vs. start a new change
+## 何时更新 vs 开新 change
 
-Short version: **update when it's the same work refined; start new when the intent fundamentally changed or the scope exploded into different work.**
+简短版：**是同一件工作被精修就更新；意图根本改变、或范围炸成了另一件工作就开新的。**
 
-- Same goal, better approach? Update.
-- Scope narrowing (ship the MVP now, more later)? Update, then archive, then a new change for phase two.
-- The problem itself changed ("add dark mode" became "build a full theming system")? New change.
+- 同一目标、更好的做法？更新。
+- 范围收窄（先上线 MVP，其余以后）？更新，然后归档，再为一个新的阶段开新 change。
+- 问题本身变了（「加深色模式」变成「建一套完整的主题系统」）？新 change。
 
-There's a full flowchart and worked examples in [Workflows: When to Update vs Start Fresh](workflows.md#when-to-update-vs-start-fresh) and a deeper treatment in [OPSX: When to Update vs. Start Fresh](opsx.md#when-to-update-vs-start-fresh).
+完整流程图与实例见 [工作流：何时更新 vs 重新开始](workflows.md#when-to-update-vs-start-fresh)，更深入的讨论见 [OPSX：何时更新 vs 重新开始](opsx.md#when-to-update-vs-start-fresh)。
 
-## A note on tasks
+## 关于 tasks 的说明
 
-`tasks.md` is a living checklist, not a frozen plan. As you implement, you can add tasks you discover, remove ones that turned out unnecessary, or reorder them. The AI checks items off as it completes them during `/opsx:apply`, and it resumes from the first unchecked task if you come back later. Editing the list mid-flight is expected.
+`tasks.md` 是活的清单，不是冻结的计划。实施过程中你可以加上发现的、删掉多余的任务，或重排它们。AI 在 `/opsx:apply` 期间完成一项就勾掉一项；你之后再回来，它从第一个未勾选的任务接着做。中途编辑清单是预期的。
 
-## Where to go next
+## 接下来去哪
 
-- [Workflows](workflows.md) - patterns, plus the update-vs-new decision guide
-- [Reviewing a Change](reviewing-changes.md) - the two-minute pass on a plan before you build it
-- [Explore First](explore.md) - the place to step back to when an idea needs rethinking
-- [Commands](commands.md) - `/opsx:continue`, `/opsx:apply`, and `/opsx:verify` in detail
-- [Concepts: Artifacts](concepts.md#artifacts) - what each artifact is for
+- [工作流](workflows.md) —— 各种模式，加上「更新 vs 新建」的决策指南
+- [评审一个 change](reviewing-changes.md) —— 动工前对计划的那两分钟过一遍
+- [先探索](explore.md) —— 想法需要重新思考时退回去的地方
+- [命令](commands.md) —— `/opsx:continue`、`/opsx:apply`、`/opsx:verify` 详解
+- [概念：产物](concepts.md#artifacts) —— 每个产物各自的用途

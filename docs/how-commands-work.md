@@ -1,173 +1,162 @@
-# How Commands Work
+# 命令如何工作
 
-**The one thing to know: OpenSpec has two kinds of commands, and they run in two different places.**
+**最该知道的一件事：OpenSpec 有两类命令，它们跑在两个不同的地方。**
 
-- `openspec ...` commands run in your **terminal**. (Example: `openspec init`.)
-- `/opsx:...` commands run in your **AI assistant's chat**. (Example: `/opsx:propose`.)
+- `openspec ...` 命令在你的**终端**运行。（例如 `openspec init`。）
+- `/opsx:...` 命令在你的 **AI 助手对话**里运行。（例如 `/opsx:propose`。）
 
-If you ever type `/opsx:propose` into your terminal and nothing happens, this page is why. You are talking to the wrong half of OpenSpec. Slash commands are not terminal commands. They are instructions you give to your AI coding assistant, in the same chat box where you'd normally type "add a login form."
+若你曾把 `/opsx:propose` 敲进终端却什么也没发生，本页就是答案。你在和 OpenSpec 的错误一半说话。斜杠命令不是终端命令。它们是你交给 AI 编码助手的指令，输入的框和你平时打「加一个登录表单」的那个是同一个。
 
-That single distinction is the most common stumbling block for new users, so let's make it crystal clear.
+这一点是新用户最常见的绊脚石，所以我们把它讲得滴水不漏。
 
-## The two halves
+## 两半
 
-OpenSpec is one project wearing two hats.
+OpenSpec 是同一个项目戴两顶帽子。
 
-**The CLI (terminal half).** A program named `openspec` that you install and run from your shell. It sets up your project, lists and validates changes, shows a dashboard, and archives finished work. You type these into iTerm, the VS Code terminal, PowerShell, anywhere you'd run `git` or `npm`.
+**CLI（终端那一半）。** 一个叫 `openspec` 的程序，你装上并在 shell 里运行。它设置项目、列出并校验 change、显示 dashboard、归档完成的工作。你把它敲进 iTerm、VS Code 终端、PowerShell —— 任何你跑 `git` 或 `npm` 的地方。
 
 ```bash
-openspec init        # set up OpenSpec in this project
-openspec list        # see active changes
-openspec view        # open the interactive dashboard
+openspec init        # 在本项目里设置 OpenSpec
+openspec list        # 查看进行中的 change
+openspec view        # 打开交互式 dashboard
 ```
 
-**The slash commands (chat half).** Short commands like `/opsx:propose` and `/opsx:apply` that you type into your AI assistant. These tell the AI to follow the OpenSpec workflow: draft a proposal, write specs, build from the task list, archive when done. You type these into Claude Code, Cursor, Devin Desktop, Copilot, or whichever assistant you use.
+**斜杠命令（对话那一半）。** 像 `/opsx:propose` 与 `/opsx:apply` 这样的短命令，你敲进 AI 助手。它们告诉 AI 遵循 OpenSpec 工作流：草拟 proposal、写 specs、按任务清单实施、完成后归档。你把这些敲进 Claude Code、Cursor、Devin Desktop、Copilot，或你用的任何助手。
 
 ```text
-/opsx:propose add-dark-mode    (typed in your AI chat)
-/opsx:apply                    (typed in your AI chat)
-/opsx:archive                  (typed in your AI chat)
+/opsx:propose add-dark-mode    （在 AI 对话里输入）
+/opsx:apply                    （在 AI 对话里输入）
+/opsx:archive                  （在 AI 对话里输入）
 ```
 
-Here's the mental model in one picture:
+一张图看懂心智模型：
 
 ```text
-        YOUR TERMINAL                         YOUR AI ASSISTANT'S CHAT
+        你的终端                             你的 AI 助手对话
    ┌──────────────────────┐               ┌──────────────────────────────┐
-   │  $ openspec init     │   installs    │  /opsx:propose add-dark-mode  │
+   │  $ openspec init     │    安装        │  /opsx:propose add-dark-mode  │
    │  $ openspec list     │  ──────────►  │  /opsx:apply                  │
-   │  $ openspec view     │   commands    │  /opsx:archive                │
-   └──────────────────────┘    & skills   └──────────────────────────────┘
-        run openspec here                       run /opsx:* here
+   │  $ openspec view     │   命令与技能   │  /opsx:archive                │
+   └──────────────────────┘               └──────────────────────────────┘
+        在这里跑 openspec                       在这里跑 /opsx:*
 ```
 
-Notice the arrow. Running `openspec init` in your terminal is what *installs* the slash commands into your AI tool. The terminal half sets up the chat half. After that, day-to-day driving mostly happens in chat.
+注意那个箭头。在终端运行 `openspec init`，正是把斜杠命令*安装*进你 AI 工具的动作。终端那一半设置对话那一半。此后日常驾驶主要发生在对话里。
 
-## "How do I start interactive mode?"
+## 「我怎么启动交互模式？」
 
-**There is no separate interactive mode to start.** This question comes up a lot, so it deserves a plain answer.
+**没有单独的交互模式需要启动。** 这个问题问得很多，值得一个干脆的回答。
 
-You don't enter a special OpenSpec mode. You just open your AI coding assistant like you always do, and type a slash command into the chat. The slash command *is* how you "enter" OpenSpec. Your assistant recognizes it, loads the matching OpenSpec skill, and starts following the workflow.
+你不进入什么特殊的 OpenSpec 模式。你就照平常那样打开 AI 编码助手，然后把斜杠命令敲进对话。斜杠命令*就是*你「进入」OpenSpec 的方式。助手识别它、加载对应的 OpenSpec skill，然后开始遵循工作流。
 
-So the real instructions are:
+所以真正的说明是：
 
-1. Open your AI coding assistant (Claude Code, Cursor, Devin Desktop, and so on) in your project.
-2. Type `/opsx:propose` in its chat, the same place you type any other request.
-3. Watch the autocomplete: if OpenSpec is installed, you'll see `/opsx:propose`, `/opsx:apply`, and friends appear as you type the slash.
+1. 在你的项目里打开 AI 编码助手（Claude Code、Cursor、Devin Desktop 等）。
+2. 在它的对话里敲 `/opsx:propose`，和你输入任何其他请求的位置一样。
+3. 看自动补全：若 OpenSpec 已安装，你敲斜杠时就会看到 `/opsx:propose`、`/opsx:apply` 等出现。
 
-That's it. No mode to toggle, no daemon to launch, no separate window.
+就这些。没有模式要切换，没有守护进程要启动，没有单独窗口。
 
-One thing that *is* genuinely interactive lives in the terminal: `openspec view`. It opens a dashboard for browsing your specs and changes. But that's a viewer, not the thing you propose and build with. The building happens through slash commands in chat.
+真正算交互的东西另有一个，在终端里：`openspec view`。它打开一个 dashboard 用来浏览你的 specs 与 changes。但那是个查看器，不是你用来提案和实施的东西。实施通过对话里的斜杠命令发生。
 
-## Why this split exists
+## 为什么存在这个分工
 
-It's worth understanding, because it explains why OpenSpec works with 30+ different AI tools.
+值得理解，因为它解释了 OpenSpec 为何能与 30+ 种 AI 工具协作。
 
-The CLI is the **engine**. It knows the rules: what a change folder looks like, which artifacts depend on which, how to merge a delta spec into your source of truth. It's the same everywhere.
+CLI 是**引擎**。它知道规则：一个 change 文件夹长什么样、哪些产物依赖哪些、如何把增量 spec 并入你的真相源。它在哪儿都一样。
 
-The slash commands are the **steering wheel**, and every AI tool has a slightly different one. Claude Code calls them commands. Cursor and Devin Desktop have their own formats. Some tools call them skills. When you run `openspec init`, OpenSpec generates the right kind of file for each tool you selected, so the same `/opsx:propose` intent works no matter which assistant you prefer.
+斜杠命令是**方向盘**，每个 AI 工具的方向盘都略有不同。Claude Code 叫它们 commands。Cursor 与 Devin Desktop 有自己的格式。有些工具叫它们 skills。你运行 `openspec init` 时，OpenSpec 为你选中的每个工具生成对应类型的文件，于是无论你偏好哪个助手，同一个 `/opsx:propose` 意图都成立。
 
-The strength of this design: you learn the workflow once and carry it across tools. The tradeoff: the exact syntax of a command can differ slightly between tools, which is the next section.
+这个设计的好处：你学一次工作流，跨工具带走。代价：命令的确切语法可能因工具而异，这就是下一节。
 
-## Slash command syntax by tool
+## 各工具的斜杠命令语法
 
-The intent is identical everywhere. The spelling follows the file your tool loads.
+意图处处相同。写法跟随你的工具加载的文件。
 
-| Your tool's command file | How you type it | Example tools |
+| 你工具的命令文件 | 你怎么输入 | 示例工具 |
 |--------------------------|-----------------|---------------|
-| `.../commands/opsx/<id>.*` | `/opsx:propose` | Claude Code, Gemini CLI, Crush |
-| `.../opsx-<id>.*` | `/opsx-propose` | Cursor, GitHub Copilot (IDE), Devin Desktop, Trae, Oh My Pi |
+| `.../commands/opsx/<id>.*` | `/opsx:propose` | Claude Code、Gemini CLI、Crush |
+| `.../opsx-<id>.*` | `/opsx-propose` | Cursor、GitHub Copilot（IDE）、Devin Desktop、Trae、Oh My Pi |
 | `.amazonq/prompts/opsx-<id>.md` | `@opsx-propose` | Amazon Q Developer |
-| none — skills only | `/openspec-propose` | CodeArts, ForgeCode, Hermes, Mistral Vibe, Zed Agent, shared `.agents` |
-| none — Kimi Code | `/skill:openspec-propose` | Kimi Code |
-| none — Codex CLI | `$openspec-propose` | Codex |
+| 无 —— 仅 skills | `/openspec-propose` | CodeArts、ForgeCode、Hermes、Mistral Vibe、Zed Agent、共享 `.agents` |
+| 无 —— Kimi Code | `/skill:openspec-propose` | Kimi Code |
+| 无 —— Codex CLI | `$openspec-propose` | Codex |
 
-Devin is the one tool that spans two rows. Devin Desktop reads
-`.devin/workflows/`, so `/opsx-propose` works there; [Devin Local does
-not](https://docs.devin.ai/desktop/devin-local), so on that agent use the
-`/openspec-propose` skill instead. The skills OpenSpec writes to
-`.devin/skills/` work on both, which is why they reference each other by skill
-name.
+Devin 是唯一横跨两行的工具。Devin Desktop 读 `.devin/workflows/`，所以那边 `/opsx-propose` 可用；[Devin Local 不行](https://docs.devin.ai/desktop/devin-local)，在那个 agent 上请改用 `/openspec-propose` skill。OpenSpec 写进 `.devin/skills/` 的 skills 在两者上都有效，这也是它们以 skill 名称互相引用的原因。
 
-Every tool is listed in [How To Invoke](supported-tools.md#how-to-invoke) — that
-table is the authoritative one. Two rows are not slash commands at all: Amazon Q
-loads its files into a prompt library invoked with `@`, and the last three rows
-use the *skill* name, which is not the command id (`/opsx:apply` is the
-`openspec-apply-change` skill).
+每个工具都列在[如何调用](supported-tools.md#how-to-invoke)里 —— 那张表是权威。有两行根本不是斜杠命令：Amazon Q 把它那些文件加载进用 `@` 调用的提示库，最后三行用的是 *skill* 名称，而非命令 id（`/opsx:apply` 对应 `openspec-apply-change` skill）。
 
-When in doubt, read the "Getting started" line `openspec init` printed: it already
-uses the form your tools registered. Typing a slash and watching the autocomplete
-works too, for the tools that surface slash commands at all.
+拿不准时，读 `openspec init` 打印的「Getting started」那一行：它已经用了你的工具注册的写法。敲一个斜杠并看自动补全也可行，前提是该工具会呈现斜杠命令。
 
-## How the commands got there: skills and commands
+## 命令是怎么来的：skills 与 commands
 
-When you run `openspec init` (or `openspec update`), OpenSpec writes small files into your project so your AI tool can find the workflow. Depending on your tool and settings, these are **skills**, **commands**, or both.
+你运行 `openspec init`（或 `openspec update`）时，OpenSpec 往项目里写一些小文件，让你的 AI 工具能发现工作流。取决于工具与设置，它们是 **skills**、**commands**，或两者兼有。
 
-- **Skills** live in places like `.claude/skills/openspec-*/SKILL.md`. They're the emerging cross-tool standard: a folder of instructions your assistant auto-detects.
-- **Commands** live in places like `.cursor/commands/opsx-<id>.md` or `.claude/commands/opsx/<id>.md` — the layout is the tool's, and it decides how you type the command. They're the older per-tool slash command files. Codex does not get generated command files; use `.agents/skills/openspec-*`.
+- **Skills** 住在 `.claude/skills/openspec-*/SKILL.md` 这类地方。它们是正在形成的跨工具标准：一个指令文件夹，你的助手自动检测。
+- **Commands** 住在 `.cursor/commands/opsx-<id>.md` 或 `.claude/commands/opsx/<id>.md` 这类地方 —— 布局由工具决定，也由它决定你怎么输入命令。它们是更早的按工具斜杠命令文件。Codex 不会得到生成的命令文件；用 `.agents/skills/openspec-*`。
 
-You don't have to care which one your tool uses. You just type the slash command and it works. But knowing these files exist helps when something goes wrong: if your commands vanish, it usually means these files are missing or stale, and `openspec update` regenerates them.
+你不必关心你的工具用哪一个。你只要输入斜杠命令，它就能工作。但知道这些文件存在，在出问题时有用：命令消失，通常意味着这些文件缺失或陈旧，`openspec update` 会重新生成它们。
 
-See [Supported Tools](supported-tools.md) for the exact paths per tool, and [Migration Guide](migration-guide.md) for how skills replaced the older command-only approach.
+逐工具的确切路径见[支持的工具](supported-tools.md)，skills 如何取代更早的纯命令做法见[迁移指南](migration-guide.md)。
 
-## Confirming it's installed
+## 确认它装好了
 
-Quick checks, fastest first:
+快速检查，从最快的开始：
 
-1. **Type a slash in your AI chat.** Start typing `/opsx` and watch for autocomplete suggestions. If they appear, you're set. On a skills-only tool (Codex, Kimi Code, CodeArts, ForgeCode, Hermes, Mistral Vibe, Zed Agent, or the shared `.agents` target) `/opsx` never completes even on a healthy install — try the skill name from the table above instead.
-2. **Look for the files.** For Claude Code, check that `.claude/skills/` contains `openspec-*` folders. Other tools use their own directories ([Supported Tools](supported-tools.md) lists them).
-3. **Re-run setup.** From your project root, run `openspec update`. This regenerates the skill and command files for whatever tools you configured.
-4. **Restart your assistant.** Many tools scan for skills and commands at startup, so a fresh window can be the missing step.
+1. **在你的 AI 对话里敲一个斜杠。** 开始输入 `/opsx` 并留意自动补全建议。出现即代表就绪。在仅 skills 的工具上（Codex、Kimi Code、CodeArts、ForgeCode、Hermes、Mistral Vibe、Zed Agent，或共享 `.agents` 目标），即使安装健康 `/opsx` 也永远不补全 —— 改用上面表格里的 skill 名称试试。
+2. **找那些文件。** 对 Claude Code，检查 `.claude/skills/` 是否含 `openspec-*` 文件夹。其他工具用自己的目录（[支持的工具](supported-tools.md)列出了它们）。
+3. **重跑设置。** 在项目根运行 `openspec update`。它会为你配置过的工具重新生成 skill 与命令文件。
+4. **重启你的助手。** 很多工具在启动时扫描 skills 与 commands，所以新开一个窗口可能就是缺的那一步。
 
-## Which commands do I even have?
+## 我到底有哪些命令？
 
-By default, OpenSpec installs the **core** set of slash commands:
+默认情况下，OpenSpec 安装 **core** 斜杠命令集：
 
-- `/opsx:explore`: think through an idea with the AI before committing to a change (great first step when you're unsure)
-- `/opsx:propose`: create a change and draft all its planning artifacts in one step
-- `/opsx:apply`: build the change by working through its task list
-- `/opsx:update`: revise a change's planning artifacts and keep them coherent
-- `/opsx:sync`: merge a change's spec updates into your main specs (usually automatic)
-- `/opsx:archive`: finish a change and file it away
+- `/opsx:explore`：在承诺一个 change 之前与 AI 把想法想透（拿不准时极好的第一步）
+- `/opsx:propose`：一步创建 change 并草拟它的全部规划产物
+- `/opsx:apply`：按任务清单逐项实施该 change
+- `/opsx:update`：修改一个 change 的规划产物并保持它们一致
+- `/opsx:sync`：把 change 的 spec 更新并入你的主 specs（通常自动进行）
+- `/opsx:archive`：完成一个 change 并归入档案
 
-A good default rhythm: `explore` when you're figuring out what to do, then `propose`, `apply`, `archive`. The [Explore First](explore.md) guide explains why that opening step pays off.
+一个好默认节奏：想清楚要做什么时用 `explore`，然后 `propose`、`apply`、`archive`。[先探索](explore.md)指南解释了开头那一步为何划算。
 
-There's also an **expanded** set for people who want finer control (`/opsx:new`, `/opsx:continue`, `/opsx:ff`, `/opsx:verify`, `/opsx:bulk-archive`, `/opsx:onboard`). You turn it on with `openspec config profile`, then apply it with `openspec update`.
+另有一套 **expanded** 集合，给想要更细控制的人（`/opsx:new`、`/opsx:continue`、`/opsx:ff`、`/opsx:verify`、`/opsx:bulk-archive`、`/opsx:onboard`）。用 `openspec config profile` 打开，然后用 `openspec update` 应用。
 
-New to all of this? `/opsx:onboard` (in the expanded set) walks you through a complete change on your own codebase, narrating each step. It's the friendliest possible introduction.
+对这一切都不熟？`/opsx:onboard`（在 expanded 集合里）会在你自己的代码库上带你走完一个完整 change，并旁白每一步。这是最友好的入门方式。
 
-For what each command does in detail, see [Commands](commands.md). For when to reach for which, see [Workflows](workflows.md).
+每条命令的细节见[命令](commands.md)。何时用哪条见[工作流](workflows.md)。
 
-## A clean first run
+## 一次干净的首跑
 
-Putting it together, here is the whole sequence with each step labeled by where it happens.
+合起来，就是完整序列，每步标注发生在哪里。
 
 ```text
-TERMINAL   $ npm install -g @fission-ai/openspec@latest
-TERMINAL   $ cd your-project
-TERMINAL   $ openspec init
-              (installs slash commands into your AI tool)
+终端       $ npm install -g @fission-ai/openspec@latest
+终端       $ cd your-project
+终端       $ openspec init
+              （把斜杠命令装进你的 AI 工具）
 
-AI CHAT      /opsx:explore
-              (optional: think the idea through with the AI first)
+AI 对话      /opsx:explore
+              （可选：先和 AI 把想法想透）
 
-AI CHAT      /opsx:propose add-dark-mode
-              (AI drafts proposal, specs, design, tasks)
+AI 对话      /opsx:propose add-dark-mode
+              （AI 草拟 proposal、specs、design、tasks）
 
-AI CHAT      /opsx:apply
-              (AI builds it, checking off tasks)
+AI 对话      /opsx:apply
+              （AI 实施，逐项勾掉 tasks）
 
-AI CHAT      /opsx:archive
-              (change is merged into your specs and filed away)
+AI 对话      /opsx:archive
+              （change 并入你的 specs 并归入档案）
 ```
 
-Two terminal steps to set up. Then you live in chat. That's the rhythm.
+两个终端步骤做设置。之后你活在对话里。这就是节奏。
 
-## Related
+## 相关
 
-- [Getting Started](getting-started.md): the full first-change walkthrough
-- [Commands](commands.md): every slash command in detail
-- [CLI](cli.md): every terminal command in detail
-- [Supported Tools](supported-tools.md): per-tool syntax and file locations
-- [FAQ](faq.md): more quick answers
-- [Troubleshooting](troubleshooting.md): fixes when commands don't show up
+- [快速开始](getting-started.md)：第一个 change 的完整走查
+- [命令](commands.md)：每条斜杠命令详解
+- [CLI](cli.md)：每条终端命令详解
+- [支持的工具](supported-tools.md)：逐工具语法与文件位置
+- [FAQ](faq.md)：更多快速回答
+- [故障排查](troubleshooting.md)：命令不出现时的修法

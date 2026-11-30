@@ -1,20 +1,19 @@
-# Troubleshooting
+# 疑难排查
 
-> When OpenSpec doesn't do what you expected: symptoms and their fixes.
+> 当 OpenSpec 没有按你预期工作时：症状与对应的修复方法。
 
-<!-- WIP, on the todo list: this page is not written yet and is held back from the
-site (its section is commented out in website/docs.sync.config.mjs, 2026-08-21). The
-file stays so the structure and inbound links survive; re-list it in the sync config
-once the prose lands. -->
+<!-- 进行中，在待办清单上：本页尚未撰写，并且暂时从站点隐藏
+（它所在的章节在 website/docs.sync.config.mjs 里被注释掉了，2026-08-21）。
+文件保留下来，是为了让结构和入站链接不消失；正文落地后再在同步配置里重新列出。 -->
 
-<!-- Skeleton: headings only. Canonical home for symptom-to-fix, including the skills-missing checklist. -->
+<!-- 骨架：仅有标题。症状到修复的权威归属地，包括 skills 缺失的清单。 -->
 
-## Skills don't appear in chat
+## 对话里看不到 skills
 
-## The agent ignores the workflow
+## 智能体无视工作流
 
-## Validation failures
+## 校验失败
 
-## Sync and archive issues
+## 同步与归档问题
 
-## Getting help
+## 获取帮助
