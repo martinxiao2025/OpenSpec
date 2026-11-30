@@ -83,6 +83,7 @@ Move anything worth keeping into the skill, then delete by hand.
 
 在 1.0 之前配置的项目还有更早的文件，例如 `.claude/commands/openspec/`。当它们与更早的发布版本相比没有改动时，`update` 会直接移除而不询问。否则会先询问，非交互运行则不动它们。使用 `--force` 时，不管改没改都会直接移除，所以请先备份。
 
+<a id="skills-you-customized"></a>
 ## 你自定义过的 skills
 
 更新前，先保存对内置 skills 的编辑，以及你在内置 skill 文件夹里添加的任何文件。OpenSpec 会用你 CLI 版本对应的指令替换这些文件夹。

@@ -60,6 +60,7 @@ The system SHALL expire a session after 30 minutes of inactivity.
 
 还有一节值得知道。当你的增量创建了一个尚不存在的能力时，用 `## Purpose` 开头 —— 一两句说明该能力为何存在。归档时它被用作所创建主 spec 的 Purpose；跳过它，你会得到 `TBD` 占位符，需要手工填。已存在的 spec 本就有 Purpose，所以增量里的那节在那种情况下被忽略 —— 要改就直接编辑 `openspec/specs/<capability-path>/spec.md`。此处 `<capability-path>` 是相对 `specs/` 的目录，例如扁平项目里的 `user-auth`，或按领域组织的项目里的 `identity/user-auth`。
 
+<a id="right-size-the-change"></a>
 ## 把 change 的规模定对
 
 最常见的写作错误不是措辞糟的需求 —— 而是一个想当三个 change 的 change。

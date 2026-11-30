@@ -93,6 +93,7 @@ openspec/
 
 `config.yaml` 的说明见[项目配置](../customize/project-config.md)。
 
+<a id="the-workflow-files-skills"></a>
 ### 工作流文件（skills）
 
 这些就是 OpenSpec 的工作流，也就是你干活时会用到的动作。下面是它们安装成 skills 后的样子，位于共享的 `.agents/skills/` 文件夹：
@@ -138,6 +139,7 @@ openspec update
 
 重启 Claude Code，然后在它的对话里运行 `/openspec-propose`。如果只是部分工作流缺失，[调整你的 profile](../customize/profiles.md#expanding-the-set-optional-workflows)。
 
+<a id="install-the-skills-once-for-every-project"></a>
 ### 为所有项目只安装一次 skills
 
 新项目直接使用本机上的 skills。以后要再加一个工具，运行：
@@ -148,6 +150,7 @@ openspec init --scope global --tools claude
 
 运行 `openspec update` 可以按你的[工作流 profile](../customize/profiles.md)刷新 skills。如果你降级了 CLI，update 会安装该版本的指令。
 
+<a id="move-an-existing-project-to-the-global-skills"></a>
 #### 把已有项目迁移到全局 skills
 
 1. 备份你对内置 skills 的任何编辑，并把你在内置 skill 文件夹里添加的文件移出去：update 会整目录替换这些文件夹。团队约定写进 `openspec/config.yaml` 的 `rules` 或 `context`，或者给自定义 skill 起一个自己的名字。

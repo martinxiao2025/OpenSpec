@@ -64,6 +64,7 @@ AI: 已创建 openspec/changes/fix-login-redirect-loop/
 
 提示：对修复而言，一个好场景就是用散文写的回归测试。「GIVEN 一个已登出的用户，WHEN 他们提交有效凭据，THEN 他们落到 dashboard 且不会被再次重定向。」写下它，实施就有清晰的目标。
 
+<a id="recipe-3-exploring-before-you-commit"></a>
 ## 配方 3：承诺之前先探索
 
 **何时用：** 你有问题但还没计划。不确定要建什么，或哪种做法对。
@@ -125,6 +126,7 @@ AI: 恢复 add-dark-mode。从任务 2.3 接着做：更新 Header……
 
 当几个 change 同时做完，expanded 的 `/opsx:bulk-archive` 会一起归档它们，并通过核对实际实现了什么来解决 spec 冲突。见[工作流](workflows.md#parallel-changes)。
 
+<a id="recipe-5-a-refactor-with-no-behavior-change"></a>
 ## 配方 5：不改行为的重构
 
 **何时用：** 你在重整代码结构，而对外的可见行为应保持不变。

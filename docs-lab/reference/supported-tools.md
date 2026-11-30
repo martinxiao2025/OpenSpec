@@ -4,6 +4,7 @@
 
 矩阵里的每个工具都运行同一套 OpenSpec 工作流，以 skills 形式安装。早期版本还会写命令文件。[升级到 2.0](../help/upgrade-to-2.md)讲了它们的去向。
 
+<a id="where-skills-go"></a>
 ## Skills 放在哪里
 
 新项目默认使用机器级的 skills。加上 `--scope project`，安装器会写入 `.agents/skills/`，并为需要自己文件夹的工具建立指向各 skill 的链接或副本。
@@ -36,6 +37,7 @@ Vercel 的 `skills` 包会把 skills 放进各智能体读取的文件夹。Wind
 
 不在安装器列表里的工具，用 `--tools agents` 或该工具已有的 OpenSpec ID。Veai 在两种作用域下都会读通用文件夹。GigaCode 记录的是项目文件夹。EasyCode 请保留逐 skill 的链接，或把 [skills 链接](#link-another-tool)进它自己的文件夹。
 
+<a id="support-matrix"></a>
 ## 支持矩阵
 
 调用方式以 apply 工作流为例，所有工作流形态相同。把 id 传给 `openspec init --tools <id>` 可跳过选择界面（见 [CLI](cli.md)）。
@@ -91,6 +93,7 @@ Vercel 的 `skills` 包会把 skills 放进各智能体读取的文件夹。Wind
 
 - **Skill 调用方式**：工具是否把 skills 注册为可输入条目，属于工具自身的行为。这一列展示的是 OpenSpec 在生成文件和 init 提示里使用的写法。如果照打没反应，请查你工具的文档。
 
+<a id="link-another-tool"></a>
 ## 链接另一个工具
 
 读取 `.agents/skills/` 的工具什么都不用做：在 init 时选 `agents`（[Other / Universal](#other--universal-shared-agents-skills)）。只读自己文件夹的工具，用一个链接就能指向共享副本。在项目根目录的终端里：
@@ -172,6 +175,7 @@ OpenSpec 把每个 skill 链接进项目的 `.hermes/skills/` 文件夹。Hermes
 
 - **OpenSpec 声明什么**：`.warp/` 里不做任何事。不会创建或编辑 Warp 设置和 `WARP.md`。
 
+<a id="other--universal-shared-agents-skills"></a>
 ### Other / Universal（共享 `.agents` skills）
 
 - **适用场景**：任何读取共享 `.agents/skills/` 文件夹的工具，包括矩阵里没有对应行的工具。当你的助手未被列出时，就选这一项。init 选择器的搜索框可以用 `universal`、`other`、`generic`、`custom`、`proprietary`、`unlisted`、`unsupported`、`vendor-neutral` 或 `agents.md` 找到它。

@@ -39,6 +39,7 @@ openspec init --tools claude,cursor
 
 工具 ID 的完整清单见[支持的工具](supported-tools.md)。`--tools all` 表示全部，`--tools none` 跳过工具设置。
 
+<a id="commands-dont-show-up"></a>
 ## 命令不出现
 
 若 `/opsx:propose`（或你工具的等价写法）不出现、或什么都不做，就沿这份清单往下排查。它们按「检查最快优先」排序。

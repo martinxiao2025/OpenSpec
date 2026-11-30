@@ -1,5 +1,6 @@
 # 安装
 
+<a id="install"></a>
 ## 安装
 
 OpenSpec 是一个单文件程序。它不需要 Node.js 或别的什么（在 Alpine Linux 上先运行 `apk add libstdc++ libgcc`）。
@@ -29,6 +30,7 @@ irm https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/scripts/binary/in
 
 在 macOS 上，用浏览器下载的文件在你运行 `xattr -d com.apple.quarantine openspec` 之前会被拦下；安装脚本避开了这一点。在 Windows 上，第一次从资源管理器运行时 SmartScreen 可能告警。
 
+<a id="install-with-your-ai-assistant"></a>
 ## 用你的 AI 助手安装
 
 不想手工做？把下面的提示词贴进任何能运行 shell 命令的编码助手 —— Claude Code、Codex、Cursor、Gemini CLI、Copilot，以及[支持的工具](supported-tools.md)里其余那些。它会安装 CLI、初始化本项目，并回报实际发生了什么。
@@ -116,6 +118,7 @@ order, and stop where a step tells you to stop.
 
 提示词里没有任何厂商专属内容：它只是平实的指令加上本页记录的同一批命令。它在 macOS、Linux 与 Windows 上都可行，且在需要你授权的步骤会有意停下而不是自行发挥。你的助手确实需要能运行 shell 命令 —— 少数 IDE 集成做不到。
 
+<a id="package-managers"></a>
 ## 包管理器
 
 用包管理器安装需要 **Node.js 22.20.0 或更高**（用 `node --version` 检查）。
@@ -221,6 +224,7 @@ openspec update   # 在每个项目里运行
 
 `openspec update` 为你配置过的工具重新生成 skill 与命令文件，让你的斜杠命令跟上已安装版本。它还会检查是否发布了更新的 CLI 并提出升级，因为升级正是让新工作流可用的前提 —— 见 [CLI 参考](cli.md#openspec-update)。
 
+<a id="uninstalling"></a>
 ## 卸载
 
 没有 `openspec uninstall` 命令，因为 OpenSpec 只是一个程序加上你项目里的一些文件。移除它需要几步手工操作，而这里没有一步会碰你的源码。

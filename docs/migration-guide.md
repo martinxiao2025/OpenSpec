@@ -162,6 +162,7 @@ openspec init --force --tools claude
 
 ---
 
+<a id="migrating-projectmd-to-configyaml"></a>
 ## 把 project.md 迁移到 config.yaml
 
 旧的 `openspec/project.md` 是自由格式的项目上下文 markdown 文件。新的 `openspec/config.yaml` 是结构化的，而且关键的是 —— **被注入每一个规划请求**，所以 AI 工作时你的约定始终在场。

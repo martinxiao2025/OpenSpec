@@ -21,6 +21,7 @@ Codex 仅 skills：即使交付设为 `commands`，OpenSpec 仍为 Codex 安装 
 
 你可以通过 `openspec config profile` 启用 expanded 工作流（`new`、`continue`、`ff`、`verify`、`bulk-archive`、`onboard`），然后运行 `openspec update`。
 
+<a id="how-to-invoke"></a>
 ## 如何调用
 
 这些文档以 `/opsx:propose` 为规范名，但每个工具按它加载 OpenSpec 所写文件的方式来拼写。在下面的[工具目录参考](#tool-directory-reference)里找到你工具的命令路径，再到此处匹配其形态。
@@ -46,6 +47,7 @@ Codex 仅 skills：即使交付设为 `commands`，OpenSpec 仍为 Codex 安装 
 
 OpenSpec 生成的文件，以及设置后打印的「Getting started」提示，已经使用你所选工具的正确写法 —— 所以最快的答案就是读那条提示。
 
+<a id="tool-directory-reference"></a>
 ## 工具目录参考
 
 | 工具（ID） | skills 路径模式 | 命令路径模式 |
@@ -103,6 +105,7 @@ SourceCraft Code Assistant 支持针对其 VS Code 扩展。它的[自定义命�
 
 MiniMax Code 是全局的仅 skills 集成。OpenSpec 只在 `~/.minimax/skills/` 下写它的 `openspec-*` 目录；不创建仓库本地的 `.minimax` 或 `.mavis` 目录。仅 commands 交付会保持既有全局 MiniMax Code skills 不动，这样一个项目的交付设置无法移除另一个项目在用的 skills。
 
+<a id="github-copilot-cloud-coding-agent"></a>
 ### GitHub Copilot 云端编码 agent
 
 GitHub 的 [Copilot coding agent](https://docs.github.com/en/copilot/using-github-copilot/coding-agent)运行在 GitHub 上的 GitHub Actions 环境里 —— 与你编辑器里的 Copilot 相互独立。OpenSpec 可以通过生成两个文件让它使用 OpenSpec CLI：
@@ -176,6 +179,7 @@ OpenSpec 按所选工作流安装工作流产物：
 
 换句话说，skill/command 的数量取决于 profile 与交付模式，不是固定的。
 
+<a id="generated-skill-names"></a>
 ## 生成的 skill 名称
 
 按 profile/工作流配置选中时，OpenSpec 生成这些 skills：

@@ -42,6 +42,7 @@ initiative:
 
 授权 archive 退役某项能力。当这个 change 的 REMOVED 增量拿走了某项能力的最后一条需求时，archive 会删除该能力的主 spec，而不是停下。这个开关之所以存在，是因为这种删除只能从 git 恢复，所以最终仍由作者决定。
 
+<a id="extension-keys"></a>
 ### 扩展键
 
 以小写 `x-` 开头的顶层键属于你，用来存放其他工具或团队与该 change 并排保存的数据，比如任务追踪 id 或负责人：

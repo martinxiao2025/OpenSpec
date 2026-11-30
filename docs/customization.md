@@ -10,6 +10,7 @@ OpenSpec 提供三个层级的定制：
 
 ---
 
+<a id="project-configuration"></a>
 ## 项目配置
 
 `openspec/config.yaml` 文件是为团队定制 OpenSpec 最省事的方式。它让你：
@@ -131,6 +132,7 @@ OpenSpec 需要 schema 时，按这个顺序检查：
 
 ---
 
+<a id="custom-schemas"></a>
 ## 自定义 schema
 
 当项目配置不够用时，用完全自定义的工作流创建你自己的 schema。自定义 schema 住在你项目的 `openspec/schemas/` 目录里，随代码一起版本管理。
@@ -379,6 +381,7 @@ openspec schema fork spec-driven with-review
 
 ---
 
+<a id="community-schemas"></a>
 ## 社区 schema
 
 OpenSpec 也支持通过独立仓库分发的社区维护 schema。它们提供有主张的工作流，把 OpenSpec 与其他工具或系统集成，方式类似于 [github/spec-kit 的社区扩展目录](https://github.com/github/spec-kit/tree/main/extensions)之于 spec-kit。

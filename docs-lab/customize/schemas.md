@@ -10,6 +10,7 @@ proposal → specs → design → tasks
 
 当你希望这些变成不同的文档时——更少、改名，或者结构不同——就 fork 一个 schema。
 
+<a id="where-schemas-live"></a>
 ## Schema 放在哪里
 
 OpenSpec 会按顺序在三个地方查找 schema，并用第一个找到的：
@@ -121,6 +122,7 @@ Artifacts: proposal, tasks
 
 脚手架是空壳。产物只能取内置的四个 id，生成的模板不带任何指令，所以在你自己写好之前，智能体得到的指引更少。之后 fork 的步骤照用：先校验，再让 config.yaml 指向它。
 
+<a id="editing-your-fork"></a>
 ## 编辑你的 fork
 
 fork 里有两类文件要改：

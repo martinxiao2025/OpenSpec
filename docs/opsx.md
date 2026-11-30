@@ -228,6 +228,7 @@ rules:
 /opsx:archive   # 完成时移到归档（需要时会提示同步 specs）
 ```
 
+<a id="when-to-update-vs-start-fresh"></a>
 ## 何时更新 vs 从头开始
 
 你总能在实施前编辑 proposal 或 specs。但精修到什么时候就变成「这是另一份工作」？

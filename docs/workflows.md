@@ -242,6 +242,7 @@ AI: 正在创建 specs……
 
 **最适合：** 性能优化、调试、架构决策、需求不清。
 
+<a id="parallel-changes"></a>
 ### 并行 change
 
 同时做多个 change：
@@ -325,6 +326,7 @@ AI: ✓ 已归档 add-dark-mode
               校验实现          需要时提示同步
 ```
 
+<a id="verify-check-your-work"></a>
 #### Verify：检查你的工作
 
 `/opsx:verify` 跨三个维度校验实现是否与产物相符：
@@ -400,6 +402,7 @@ specs 未同步时 archive 会提示。它不会因任务未完成而阻塞，�
 
 ## 何时用哪个
 
+<a id="opsxff-vs-opsxcontinue"></a>
 ### `/opsx:ff` 与 `/opsx:continue`
 
 | 情形 | 用 |
@@ -412,6 +415,7 @@ specs 未同步时 archive 会提示。它不会因任务未完成而阻塞，�
 
 **经验法则：** 能预先说清完整范围就用 `/opsx:ff`。边做边摸清就用 `/opsx:continue`。
 
+<a id="when-to-update-vs-start-fresh"></a>
 ### 何时更新 vs 重新开始
 
 常见问题：什么时候更新既有 change 可以，什么时候该开新的？

@@ -133,6 +133,7 @@ The system MUST expire sessions after 30 minutes of inactivity.
 - **SHOULD** —— 推荐，但存在例外
 - **MAY** —— 可选
 
+<a id="what-a-spec-is-and-is-not"></a>
 ### Spec 是什么（以及不是什么）
 
 一份 spec 是**行为契约**，不是实施计划。
@@ -213,6 +214,7 @@ openspec/changes/add-dark-mode/
 
 4. **便于评审。** change 文件夹很好评审 —— 打开它、读 proposal、查 design、看 spec deltas。
 
+<a id="artifacts"></a>
 ## 产物
 
 产物是 change 里指导工作的文档。
@@ -502,6 +504,7 @@ artifacts:
 
 创建与使用自定义 schema 的完整细节见[定制](customization.md)。
 
+<a id="archive"></a>
 ## 归档
 
 归档通过把 delta specs 合并进主 specs、并把 change 留作历史，来完成一个 change。

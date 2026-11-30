@@ -115,6 +115,7 @@ OpenSpec 就是用 OpenSpec 构建的——可以浏览本仓库里正在使用�
 
 > Stores 处于 **beta** 阶段。请从 [Stores 指南](https://openspec.dev/docs/stores) 开始。
 
+<a id="quick-start"></a>
 ## 快速开始
 
 安装 OpenSpec。在 macOS 或 Linux 的终端里：

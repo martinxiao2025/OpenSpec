@@ -944,6 +944,7 @@ Available schemas:
 
 ---
 
+<a id="schema-commands"></a>
 ## Schema 命令
 
 用于创建与管理自定义工作流 schema 的命令。

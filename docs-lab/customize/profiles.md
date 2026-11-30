@@ -21,6 +21,7 @@ profile 是你对"本机安装哪些 OpenSpec 工作流"（即 AI 工具里的 [
 
 每个 profile 还会得到 [`openspec`](../reference/skills.md#openspec) skill，也就是你什么都能问的路由技能。它不是你挑选的工作流，所以不在列表和选择器里。只要 profile 里至少有一个工作流，它就会安装。
 
+<a id="expanding-the-set-optional-workflows"></a>
 ## 扩展集合：可选工作流
 
 核心集合之外还有六个工作流。其中三个（`new`、`continue`、`ff`）逐个产物地创建 change 提案，而不像 `propose` 那样一次到位。

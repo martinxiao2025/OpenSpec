@@ -4,6 +4,7 @@
 
 `spec-driven` 是 OpenSpec 内置的默认 schema。[schema.yaml](../schema-yaml.md)定义了它设置的字段。
 
+<a id="artifacts"></a>
 ## 产物
 
 工作流起草四个产物：
@@ -135,6 +136,7 @@ implementation details belong in design.md.
 This is the foundation - specs, design, and tasks all build on this.
 ```
 
+<a id="delta-specs-specmd"></a>
 ## 增量规范（spec.md）
 
 定义哪些行为会改变，提案列出的每个能力各一份增量规范。

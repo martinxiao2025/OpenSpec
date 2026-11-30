@@ -4,6 +4,7 @@
 
 `schema.yaml` 列出一个工作流要创建的规划文件，同时定义它们的顺序以及向实施阶段的交接。
 
+<a id="location"></a>
 ## 位置
 
 项目 schema 位于 `openspec/schemas/<name>/`：
@@ -41,6 +42,7 @@ OpenSpec 会在三个地方查找这个目录，第一个匹配到的胜出。
 | `artifacts` | **必填**。一个非空的[产物条目](#artifact-fields)列表。 |
 | `apply` | 可选的 [apply 设置](#apply-fields)。没有该块时，OpenSpec 使用 [apply 默认值](#apply-defaults)。 |
 
+<a id="artifact-fields"></a>
 ## 产物字段
 
 `artifacts` 下的每个条目定义一个规划文件或一组文件。
@@ -120,6 +122,7 @@ OpenSpec 会拒绝绝对路径和包含 `..` 段的路径。
 - **非法图**：缺失的 ID、重复的 ID 和依赖成环都会导致校验失败。
 - **并列**：多个产物同时就绪时，它们在 `artifacts` 中的顺序决定 OpenSpec 先返回哪个。
 
+<a id="apply-fields"></a>
 ## Apply 字段
 
 `apply` 定义实施开始前必须存在什么。
@@ -165,6 +168,7 @@ openspec/changes/add-auth/tasks.md
 
 OpenSpec 会拒绝绝对路径和包含 `..` 段的路径。
 
+<a id="apply-defaults"></a>
 ### Apply 默认值
 
 | 行为 | 默认 |

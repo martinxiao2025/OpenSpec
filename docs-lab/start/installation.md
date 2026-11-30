@@ -3,6 +3,7 @@
 > 在你的机器上安装 `openspec` CLI，更新它，以及卸载它。
 
 
+<a id="install"></a>
 ## 安装
 
 在 macOS 或 Linux 的终端里：
@@ -45,6 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/install.md
 
 这种安装方式是新的，效果可能因所用模型而异。只有在你愿意纠正 AI 的错误时才使用。否则建议按下面的标准方式操作。
 
+<a id="package-managers"></a>
 ## 包管理器
 
 这些方式把 OpenSpec 作为 Node.js 包安装，因此需要 Node.js 22.20.0 或更新（Homebrew 和 Nix 自带依赖）。在终端里：
@@ -114,6 +116,7 @@ nix run github:Fission-AI/OpenSpec -- --version
 
 Nix 包会在标准位置（`share/bash-completion/completions`、`share/fish/vendor_completions.d`、`share/zsh/site-functions`）附带 Bash、Fish 和 Zsh 的补全脚本，随包一起加载，因此不需要运行 `openspec completion install`。
 
+<a id="check-it-worked"></a>
 ## 检查是否安装成功
 
 无论用哪种方式，在终端里：
@@ -126,6 +129,7 @@ openspec --version
 
 接下来，[配置你的项目](setup.md)。如果你的助手已经跑过 init，那一页会展示它写了什么，以及如何调整。
 
+<a id="install-options"></a>
 ## 安装选项
 
 要指定版本或安装目录，在 `sh` 前设置变量：
@@ -204,6 +208,7 @@ openspec version
 
 不需要重新初始化任何项目。想切回去，删掉这个文件再重新运行 npm 安装即可。
 
+<a id="updating"></a>
 ## 更新
 
 在终端里：

@@ -23,6 +23,7 @@ OpenSpec 通常住在一个仓库里：`openspec/` 文件夹紧挨着它所规�
 
 你用 git 共享 store，方式和共享代码一样：提交、推送、拉取，自己评审。specs 和 changes 也像代码一样获得分支和 Pull Request。
 
+<a id="when-you-need-one"></a>
 ## 什么时候需要它
 
 使用 store 的两个常见理由：
@@ -53,6 +54,7 @@ OpenSpec 通常住在一个仓库里：`openspec/` 文件夹紧挨着它所规�
 
 你可以有多个 store，不过我们建议数量越少越好。
 
+<a id="set-up-a-store"></a>
 ## 配置一个 store
 
 由一个人创建 store，其他人再加入。
@@ -182,6 +184,7 @@ web-app  （代码仓库）
 
 一个仓库可以从 repo-local 起步，之后再把自己的 specs 和 changes 搬进 store。[把仓库的 specs 和 changes 搬进 store](#move-a-repos-specs-and-changes-into-the-store)说明了怎么做。
 
+<a id="where-artifacts-get-created-when-using-stores"></a>
 ## 使用 store 时产物创建在哪里
 
 使用 store 时，OpenSpec 还要决定产物创建在哪里。这取决于你的配置形态：
@@ -256,6 +259,7 @@ openspec config unset defaultStore
 
 **保持本地的命令。** `init`、`update`、`templates`、`schemas` 以及 `openspec schema` 子命令只作用于当前目录，不接受 `--store`。
 
+<a id="move-a-repos-specs-and-changes-into-the-store"></a>
 ## 把仓库的 specs 和 changes 搬进 store
 
 要把一个仓库从 repo-local 变成 store-only：

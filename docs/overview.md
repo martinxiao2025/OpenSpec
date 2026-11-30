@@ -60,6 +60,7 @@ proposal ──► specs ──► design ──► tasks ──► implement
 
 那些是斜杠命令，在你的 AI 助手对话里输入。设置（`openspec init`）发生在终端里。若这个分工对你陌生，先读[命令如何工作](how-commands-work.md)；这是最常见的困惑点。
 
+<a id="enablers-not-gates"></a>
 ## 「助推器，不是闸门」
 
 这句话在 OpenSpec 里到处出现，这里用平常话说明它的意思。

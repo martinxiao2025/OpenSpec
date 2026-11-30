@@ -266,6 +266,7 @@ Referenced stores
 
 两者都支持 `--json` 供 agent 使用。`openspec context --code-workspace <path>` 还会写出一个包含整套的 VS Code workspace 文件 —— 这是该命令唯一的写入。
 
+<a id="worksets-reopen-the-folders-you-work-on-together"></a>
 ## Worksets：重新打开你一起用的那些文件夹
 
 与上面一切分开的另一件事：大多数人每次会话都一起打开同样那几个文件夹 —— 规划 repo 加两三个代码 repo。**workset** 就是这种组合的个人化、具名视图，用一条命令在你选的工具里重新打开。
