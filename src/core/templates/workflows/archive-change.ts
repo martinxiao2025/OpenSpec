@@ -17,213 +17,201 @@ import { PROJECT_ROOT_GUARD } from './project-root.js';
  * text is the same for every profile, so it states both paths.
  */
 const SYNC_INLINE_HANDOFF =
-  'run the `/opsx:sync` workflow inline if that skill is installed, or otherwise perform the delta-to-main-spec merge inline yourself (an agent-driven intelligent merge either way)';
+  '若该技能已安装，就内联运行 `/opsx:sync` 工作流；否则由你自行在位完成增量到主 spec 的合并（两种方式都是 agent 驱动的智能合并）';
 
 const SYNC_GUARDRAIL =
-  'run the `/opsx:sync` workflow inline if that skill is installed, or otherwise perform the delta-to-main-spec merge inline yourself (agent-driven either way)';
+  '若该技能已安装，就内联运行 `/opsx:sync` 工作流；否则由你自行在位完成增量到主 spec 的合并（两种方式都是 agent 驱动）';
 
 /**
  * What the sync workflow guarantees, for the agent that has to do the merge
  * itself because that skill is not installed. Shared with bulk archive.
  */
 export const SYNC_FALLBACK_SAFEGUARDS =
-  '- When you merge inline because the sync skill is not installed, keep its safeguards. Delete a spec whose last requirement the delta removes only if the change\'s `.openspec.yaml` declares `retire_capabilities: true`, the spec has no other authored sections, and its path resolves inside the real specs root; otherwise stop before writing. After the merge, run `openspec validate --specs` with the same selected-root flags, and treat a failure as a failed sync: stop and leave `changeRoot` where it is';
+  '- 当因为 sync 技能未安装而由你内联合并时，要保住它的各项保障。只有当该 change 的 `.openspec.yaml` 声明了 `retire_capabilities: true`、该 spec 没有其他撰写过的分节、且其路径解析后位于真正的 specs 根内时，才删除「本次增量删光了最后一条需求」的那个 spec；否则在写之前停下。合并之后，用同样的「已选根」参数运行 `openspec validate --specs`，并把失败当作同步失败：停下，让 `changeRoot` 保持原位';
 
 export function getArchiveChangeSkillTemplate(): SkillTemplate {
   return {
     name: 'openspec-archive-change',
-    description: 'Archive a completed OpenSpec change in the experimental workflow. Use when the user wants to finalize and archive a change after implementation is complete. Also use when the user says "openspec archive" or "opsx archive".',
-    instructions: `Archive a completed change in the experimental workflow.
+    description: '在实验性工作流中归档已完成的 OpenSpec change。当用户想在实施完成后收尾并归档某个 change 时使用。用户说「openspec archive」或「opsx archive」时也使用。',
+    instructions: `在实验性工作流中归档已完成的 change。
 
 ${STORE_SELECTION_GUIDANCE}
 
 ${PROJECT_ROOT_GUARD}
 
-\`<capability-path>\` is the spec directory relative to \`specs/\` (for example, \`user-auth\` or \`identity/user-auth\`). Preserve the full path from each delta spec when resolving its main spec.
+\`<capability-path>\` 是相对 \`specs/\` 的 spec 目录（例如 \`user-auth\` 或 \`identity/user-auth\`）。解析对应主 spec 时要保留每份增量 spec 的完整路径。
 
-**Input**: Optionally specify a change name. If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input**: 可选指定 change 名称。省略时先看能否从对话上下文推断。若含糊或有歧义，必须提示可选的 change。
 
-**Steps**
+**步骤**
 
-1. **Select the change**
+1. **选 change**
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run \`openspec list --json\` to get available changes and ask the user to select one
+   提供了名称就用它。否则：
+   - 用户提到过某个 change 就从对话上下文推断
+   - 只有一个进行中的 change 就自动选中
+   - 有歧义就运行 \`openspec list --json\` 拿到可选 change，让用户选一个
 
-   When prompting, show only active changes (not already archived).
-   Include the schema used for each change if available.
+   提示时只展示进行中的 change（已归档的不列）。
+   有的话，附上每个 change 所用的 schema。
 
-   Always announce: "Using change: <name>" and how to override (e.g., \`/opsx:archive <other>\`).
+   始终声明：「正在使用 change：<name>」，以及如何覆盖（例如 \`/opsx:archive <other>\`）。
 
-   **Load current archive inputs before the existing archive checks:**
+   **在既有归档检查之前，先加载当前的归档输入：**
 
-   After resolving the selected change and planning root, run:
+   解析出所选 change 与规划根后，运行：
    \`\`\`bash
    openspec instructions archive --change "<name>" --json
    \`\`\`
-   Keep the same selected-root flags on this command. This lookup is advisory and
-   optional: a failed lookup must never block archiving.
-   If it exits non-zero or returns invalid JSON — for example on an older CLI that
-   does not support this command yet — continue the archive workflow with no
-   context, no operation guidance, and no lifecycle actions.
-   Do not report an error and do not stop.
+   该命令沿用同样的「已选根」参数。这次查询是建议性的、可选的：
+   查询失败绝不能阻塞归档。
+   若它以非零退出或返回无效 JSON —— 例如在不支持该命令的旧 CLI 上 ——
+   就带着「无上下文、无操作指引、无生命周期动作」继续归档流程。
+   不要报错，也不要停下。
 
-   A successful response may omit every optional field. Treat \`context\` as a
-   required prompt-level input: read and consider it, and apply relevant project
-   facts, conventions, and constraints. Treat \`operationGuidance\` as optional
-   additive advice: read and consider every entry, and follow entries that are
-   applicable and compatible with the built-in archive workflow.
+   有效响应可能省略所有可选字段。把 \`context\` 当作必需的提示层输入：
+   阅读并考虑它，应用相关的项目事实、约定与约束。把 \`operationGuidance\` 当作
+   可选的补充建议：阅读并考虑每一条，遵循其中适用且与内置归档工作流兼容的条目。
 
-   Keep both fields separate from built-in steps, explicit user choices, resolved
-   paths, CLI checks, and command contracts. If context conflicts with one of those
-   controlling inputs, report the conflict and preserve the controlling value. If
-   guidance is inapplicable or conflicts with a controlling input, do not follow it
-   and explain why. Do not infer replacement paths, skipped prompts, or flags from
-   either field, and do not copy their text verbatim into specs, change artifacts,
-   or archive summaries unless the user separately asks for it. These are
-   prompt-level behavior contracts, not enforceable checks.
+   这两个字段都要与内置步骤、用户的明确选择、已解析路径、CLI 检查与命令契约分开。
+   若 context 与其中某个控制性输入冲突，报告冲突并保留起控制作用的值。若指引不适用
+   或与控制性输入冲突，不要遵循，并说明原因。不要从任一字段推断替用路径、可跳过的
+   提示或参数，也不要原文抄进 specs、change 产物或归档摘要，除非用户另行要求。
+   这些是提示层的行为约定，不是可强制执行的检查。
 
-   The response may also include \`lifecycle\` (\`before\`, \`completed\`,
-   \`handling\`) or \`lifecycleError\`: project lifecycle actions for this archive.
-   Older CLIs omit both. When both are absent, skip every lifecycle step below.
+   响应还可能含 \`lifecycle\`（\`before\`、\`completed\`、\`handling\`）或
+   \`lifecycleError\`：本次归档的项目生命周期动作。更早的 CLI 两者都不给。
+   两者都不存在时，跳过下面所有生命周期步骤。
 
-2. **Check artifact completion status**
+2. **检查产物完成状态**
 
-   Run \`openspec status --change "<name>" --json\` to check artifact completion.
+   运行 \`openspec status --change "<name>" --json\` 检查产物完成情况。
 
-   Parse the JSON to understand:
-   - \`schemaName\`: The workflow being used
-   - \`planningHome\`, \`changeRoot\`, \`artifactPaths\`, and \`actionContext\`: path and scope context
-   - \`artifacts\`: List of artifacts with their status (\`done\`, \`skipped\`, or other)
+   解析 JSON 以了解：
+   - \`schemaName\`：所用的工作流
+   - \`planningHome\`、\`changeRoot\`、\`artifactPaths\` 与 \`actionContext\`：路径与范围上下文
+   - \`artifacts\`：产物列表及其状态（\`done\`、\`skipped\` 或其他）
 
-   **If any artifacts are neither \`done\` nor \`skipped\`** (skipped artifacts satisfy the requirement - the change declares skip_specs):
-   - Display warning listing incomplete artifacts
-   - Ask the user to confirm they want to proceed
-   - Proceed if user confirms
+   **若有产物既不 \`done\` 也不 \`skipped\`**（被跳过的产物算满足 —— 该 change 声明了 skip_specs）：
+   - 显示警告，列出未完成的产物
+   - 请用户确认是否继续
+   - 用户确认则继续
 
-3. **Check task completion status**
+3. **检查任务完成状态**
 
-   Run \`openspec list --json\` with the same selected-root flags and find the
-   entry in \`changes\` whose \`name\` exactly matches the selected change.
-   Require exactly one match and nonnegative integer \`totalTasks\` and
-   \`completedTasks\`, with \`completedTasks <= totalTasks\`. The CLI resolves
-   the schema's tracked task files, including custom artifact names, output
-   paths, and globs.
-   Incomplete tasks = \`totalTasks - completedTasks\`.
+   用同样的「已选根」参数运行 \`openspec list --json\`，在 \`changes\` 里找 \`name\`
+   与所选 change 完全一致的那一条。要求恰好一条匹配，且 \`totalTasks\` 与
+   \`completedTasks\` 都是非负整数，并满足 \`completedTasks <= totalTasks\`。CLI
+   会解析该 schema 跟踪的任务文件，包括自定义产物名、输出路径与 glob。
+   未完成任务 = \`totalTasks - completedTasks\`。
 
-   Do not infer task completion from artifact status or the absence of a
-   top-level \`tasks.md\`. If the lookup fails, returns invalid JSON, omits or
-   duplicates the selected change, or returns invalid counts, report the problem
-   and stop before syncing or archiving.
-   The CLI counts only \`x\`/\`X\` checkbox markers as complete;
-   other markers, including unfamiliar ones, remain incomplete.
+   不要从产物状态或顶层 \`tasks.md\` 是否存在推断任务完成。若查询失败、返回
+   无效 JSON、漏掉或重复了所选 change、或计数不合法，报告问题并在同步或归档之前停下。
+   CLI 只把 \`x\`/\`X\` 复选框标记算作完成；
+   其他标记（包括不认识的）都算未完成。
 
-   **If incomplete tasks found:**
-   - Display warning showing count of incomplete tasks
-   - Ask the user to confirm they want to proceed
-   - Proceed if user confirms
+   **若发现未完成任务：**
+   - 显示警告，给出未完成任务数
+   - 请用户确认是否继续
+   - 用户确认则继续
 
-   **If \`totalTasks\` is zero:** Proceed without a task-related warning.
+   **若 \`totalTasks\` 为零：** 直接继续，不弹任务相关警告。
 
-4. **Assess delta spec sync state**
+4. **评估增量 spec 的同步状态**
 
-   **Before syncing specs or moving the change**, once:
-   - If \`lifecycleError\` is present: report its \`issues\` and \`fix\`, and stop before syncing specs or moving the change. Archiving never reaches \`lifecycle.completed\` on a broken config.
-   - If \`lifecycle.before\` is present: handle it following \`lifecycle.handling\`.
+   **在同步 specs 或移动 change 之前**，执行一次：
+   - 若存在 \`lifecycleError\`：报告其 \`issues\` 与 \`fix\`，并在同步 specs 或移动 change 之前停下。配置有问题时，归档永远走不到 \`lifecycle.completed\`。
+   - 若存在 \`lifecycle.before\`：按 \`lifecycle.handling\` 处理。
 
-   **Check the archive target first:** Record the target name as \`<target-name>\`: use the change name as-is when it already starts with a \`YYYY-MM-DD-\` prefix; otherwise prepend the current date as \`YYYY-MM-DD-<change-name>\`. Never stack a second date (same rule as \`openspec archive\`).
+   **先检查归档目标：** 记录目标名为 \`<target-name>\`：若 change 名称已以 \`YYYY-MM-DD-\` 开头就原样使用；否则前面加上当天日期 \`YYYY-MM-DD-<change-name>\`。绝不叠加第二个日期（与 \`openspec archive\` 同规则）。
 
-   If \`<planningHome.changesDir>/archive/<target-name>\` already exists, stop before writing any main spec. Report the collision, name any main specs this run already synced, leave \`changeRoot\` where it is, and suggest renaming the existing archive or this change.
+   若 \`<planningHome.changesDir>/archive/<target-name>\` 已存在，在写任何主 spec 之前停下。报告冲突，点名本次运行已同步的主 specs，让 \`changeRoot\` 保持原位，并建议改名既有归档或该 change。
 
-   Use \`artifactPaths.specs.existingOutputPaths\` from status JSON as the only
-   delta-spec source. If the \`specs\` entry is missing or
-   \`existingOutputPaths\` is empty, proceed without a sync prompt and do not infer
-   delta specs from other artifacts.
+   只把状态 JSON 里的 \`artifactPaths.specs.existingOutputPaths\` 作为增量 spec 的唯一来源。若 \`specs\` 条目缺失或 \`existingOutputPaths\` 为空，不做同步提示直接继续，也不要从其他产物推断增量 specs。
 
-   **If delta specs exist:**
-   - Compare each delta spec with its corresponding main spec at \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\` (use the store-aware \`planningHome.root\` from step 2, not a hardcoded repo path)
-   - A missing main spec is **not automatically** "already synced". For a new capability, the main spec is an *output* of the sync, not an input:
-     - If the delta has MODIFIED or RENAMED requirements, report that only ADDED requirements can create a new main spec and mark that capability as sync-blocked. Never invent a requirement that has no current version.
-     - Otherwise, if the delta has only REMOVED requirements and the change's \`.openspec.yaml\` declares \`retire_capabilities: true\`, the capability is already retired: count it as already synced, warn that there is nothing left to remove, and do not recreate the main spec. Apply this rule both now and when verifying a completed sync.
-     - Otherwise, if the delta has no ADDED requirements, report that no sync is possible and mark that capability as sync-blocked. For a REMOVED-only delta, warn that there is no main spec to remove from and leave the main-spec tree unchanged. \`openspec archive\` refuses the unmarked REMOVED-only case with \`Spec must have at least one requirement\`.
-     - Otherwise, count the capability as needing sync and name it in the summary (\`<capability-path>: new main spec will be created\`). If the delta also has REMOVED requirements, warn that they will be ignored because there is no main spec to remove from. The sync creates the main spec from only the delta's ADDED requirements, exactly as \`openspec archive\` does.
-   - Determine what changes would be applied (adds, modifications, removals, renames)
-   - Continue assessing the remaining capabilities even when one is sync-blocked. Show a combined summary before prompting.
+   **若存在增量 specs：**
+   - 把每份增量 spec 与对应的主 spec（\`<planningHome.root>/openspec/specs/<capability-path>/spec.md\`）比对（用第 2 步里能感知 store 的 \`planningHome.root\`，不是硬编码的 repo 路径）
+   - 主 spec 缺失**并不自动**等于「已同步」。对新能力，主 spec 是同步的*输出*，而不是输入：
+     - 若增量含 MODIFIED 或 RENAMED 需求，报告只有 ADDED 需求才能创建新主 spec，并把该能力标为同步受阻。绝不臆造没有当前版本的需求。
+     - 否则，若增量只有 REMOVED 需求且该 change 的 \`.openspec.yaml\` 声明了 \`retire_capabilities: true\`，该能力已退役：记为已同步，提示没有可删的东西，且不重建主 spec。现在与校验已完成同步时都适用此规则。
+     - 否则，若增量没有 ADDED 需求，报告无法同步并把该能力标为同步受阻。对只有 REMOVED 的增量，提示没有可从中删除的主 spec，且主 spec 树保持不变。\`openspec archive\` 会以 \`Spec must have at least one requirement\` 拒绝未声明的纯 REMOVED 情形。
+     - 否则，记该能力需要同步，并在摘要里点名（\`<capability-path>: 将创建新主 spec\`）。若增量还含 REMOVED 需求，提示这些将被忽略，因为没有可从中删除的主 spec。同步只按增量的 ADDED 需求创建主 spec，正是 \`openspec archive\` 的做法。
+   - 判定将要应用的改动（新增、修改、删除、改名）
+   - 即使某个能力同步受阻，也要继续评估其余能力。提示之前给出合并后的摘要。
 
-   **Prompt options:**
-   - If any capability is sync-blocked: explain why and offer only "Archive without syncing", "Cancel"
-   - Otherwise, if changes needed: "Sync now (recommended)", "Archive without syncing"
-   - Otherwise, if already synced: "Archive now", "Sync anyway", "Cancel"
+   **提示选项：**
+   - 若有能力同步受阻：说明原因，只提供「不同步直接归档」「取消」
+   - 否则，若需要改动：「立即同步（推荐）」「不同步直接归档」
+   - 否则，若已同步：「立即归档」「仍然同步」「取消」
 
-   Route on the answer:
-   - "Cancel" — stop, do not archive
-   - "Archive without syncing" or "Archive now" — proceed to archive
-   - "Sync now" or "Sync anyway" — sync, then verify (below). Do not start any sync while a capability is sync-blocked; explain the blocker and repeat the available choices.
-   - Anything else — ask again rather than archiving
+   按回答分流：
+   - 「取消」 —— 停下，不归档
+   - 「不同步直接归档」或「立即归档」 —— 进入归档
+   - 「立即同步」或「仍然同步」 —— 同步，再校验（见下）。有能力同步受阻时不要开始任何同步；说明阻塞点并重列可选答复。
+   - 其他任何回答 —— 再问一次，不要直接归档
 
-   Check the archive target again now. If \`<planningHome.changesDir>/archive/<target-name>\` exists, stop before writing any main spec, leave \`changeRoot\` where it is, and suggest renaming the existing archive or this change.
+   现在再查一次归档目标。若 \`<planningHome.changesDir>/archive/<target-name>\` 存在，在写任何主 spec 之前停下，让 \`changeRoot\` 保持原位，并建议改名既有归档或该 change。
 
-   Before a selected sync writes any main spec, run
-   \`openspec instructions specs --change "<name>" --json\` once with the same
-   selected-root flags. Require a zero exit status and valid artifact-instruction
-   JSON. If the lookup fails or returns invalid JSON, report the error and stop
-   before writing any main spec or moving the change. A valid response with omitted
-   \`rules\` is the no-rules case. Apply returned \`rules\` only to the content and
-   form of main specs produced by this merge; do not use them as archive guidance,
-   change CLI behavior, or copy the rule text into any output file.
+   在选定的同步写任何主 spec 之前，用同样的「已选根」参数运行一次
+   \`openspec instructions specs --change "<name>" --json\`。要求零退出状态与有效的
+   产物说明 JSON。若查询失败或返回无效 JSON，报告错误，并在写任何主 spec 或移动
+   change 之前停下。有效响应省略 \`rules\` 即「无规则」情形。返回的 \`rules\` 只作用于
+   本次合并产出的主 specs 的内容与形式；不要拿它们当归档指引、改 CLI 行为，也不要把
+   规则文字抄进任何输出文件。
 
-   Then run the \`openspec-sync-specs\` workflow inline if that skill is installed, or otherwise perform the delta-to-main-spec merge inline yourself (an agent-driven intelligent merge either way) for change '<name>', passing the delta spec analysis and the fetched specs-rule snapshot from above, and wait for it to finish. The inline sync must reuse that snapshot without fetching \`specs\` instructions again. Do not delegate it to a background task — step 5 would move \`changeRoot\` out from under a sync that is still reading it, leaving the change archived and the main specs never updated. If your agent can only run it by delegation, delegate synchronously and wait for the result.
+   然后对 change '<name>'，${SYNC_INLINE_HANDOFF}，把上面的增量 spec 分析与取到的
+   specs 规则快照传进去，并等它结束。内联同步必须复用那份快照，不再取一次 \`specs\`
+   说明。不要把它交给后台任务 —— 第 5 步会把 \`changeRoot\` 从仍在读它的同步脚下移走，
+   结果 change 被归档而主 specs 从未更新。若你的 agent 只能靠委派来跑，就同步委派并等结果。
 
-   If the sync reports any stop or blocking condition, treat the sync as failed.
-   Stop the archive immediately. Do not perform the post-sync content comparison and do not move its \`changeRoot\`.
-   Nothing has moved, so the user can fix the blocking condition or re-run the sync.
+   若同步报告任何停止或阻塞条件，视为同步失败。
+   立刻停止归档。不要做同步后的内容比对，也不要移动它的 \`changeRoot\`。
+   什么都没动，所以用户可以修掉阻塞条件或重跑同步。
 
-   After the sync writes each main spec, verify its structure against the canonical sync contract:
-   - A new main spec starts with a \`# <capability> Specification\` title. An existing main spec keeps its title exactly as it is.
-   - Preserve existing \`## Purpose\` sections completely untouched for established main specs.
-   - For a new main spec, copy the delta \`## Purpose\` verbatim. Warn only if the purpose text is shorter than standard validation expects. Do not regenerate or rewrite existing authored purpose. If no usable \`## Purpose\` is provided, use the existing TBD Purpose behavior and warning.
-   - Verify that no delta-style section headers (\`## ADDED Requirements\`, \`## MODIFIED Requirements\`, \`## REMOVED Requirements\`, \`## RENAMED Requirements\`) remain in the main spec, adhering strictly to the sync workflow formatting rules.
-   - Requirement blocks the sync wrote or changed use \`### Requirement:\` headings, and their scenarios use \`#### Scenario:\` headings, under the spec's \`## Requirements\` section. Leave content the delta does not mention exactly as it is.
+   同步写完每份主 spec 后，按规范的同步契约核对其结构：
+   - 新的主 spec 以 \`# <capability> Specification\` 标题开头。既有主 spec 的标题保持原样。
+   - 既有主 spec 的 \`## Purpose\` 分节完全保持不动。
+   - 对新的主 spec，原样照抄增量的 \`## Purpose\`。只有 purpose 文字短于标准校验预期时才警告。不要重新生成或改写既有的已撰写 purpose。若没有可用的 \`## Purpose\`，沿用既有的 TBD Purpose 行为与警告。
+   - 确认主 spec 里不再残留增量式分节标题（\`## ADDED Requirements\`、\`## MODIFIED Requirements\`、\`## REMOVED Requirements\`、\`## RENAMED Requirements\`），严格遵守同步工作流的格式规则。
+   - 同步写入或改过的需求块用 \`### Requirement:\` 标题，其场景用 \`#### Scenario:\` 标题，都在该 spec 的 \`## Requirements\` 分节下。增量未提及的内容原样保留。
 
-   Then re-run the comparison from the top of this step, including the explicitly retired, missing-spec case, against every capability that has a delta spec in \`artifactPaths.specs.existingOutputPaths\` — not only the ones the sync reports it touched. A successful sync leaves nothing left to apply, so each capability must now read as already synced:
-   - ADDED requirements present
-   - MODIFIED requirements carrying the scenario and description changes named in the delta, with their other scenarios intact
-   - REMOVED requirements gone — and where this sync retired a capability (removed its last requirement, leaving \`## Requirements\` empty), its main spec deleted rather than left empty.
-   - RENAMED requirements present under the new name and absent under the old one
+   然后对 \`artifactPaths.specs.existingOutputPaths\` 里每一份有增量 spec 的能力 —— 不只是同步自称动过的那些 —— 重新执行本步骤顶部的比对，包括明确退役、spec 缺失的情形。成功的同步不会留下任何待应用的改动，因此每个能力现在都应读作已同步：
+   - ADDED 需求已存在
+   - MODIFIED 需求带上了增量点名的场景与描述改动，且其余场景完好
+   - REMOVED 需求已消失 —— 若本次同步退役了某能力（删光了最后一条需求、留下空的 \`## Requirements\`），其主 spec 应被删除而不是留空。
+   - RENAMED 需求在新名下存在、在旧名下不存在
 
-   If the sync failed, or any capability does not match, report what differs and stop — do not archive. Nothing has moved and \`changeRoot\` is intact, so the user can fix the mismatch or re-run the sync and start the archive again.
+   若同步失败，或任一能力不匹配，报告差异并停下 —— 不要归档。什么都没动且 \`changeRoot\` 完好，所以用户可以修掉不一致或重跑同步，再重新开始归档。
 
-5. **Perform the archive**
+5. **执行归档**
 
-   Create an \`archive\` directory under \`planningHome.changesDir\` if it doesn't exist:
+   若 \`planningHome.changesDir\` 下没有 \`archive\` 目录就创建：
    \`\`\`bash
    mkdir -p "<planningHome.changesDir>/archive"
    \`\`\`
 
-   Use the \`<target-name>\` recorded in step 4, unchanged.
+   使用第 4 步记录的 \`<target-name>\`，原样不变。
 
-   **Check again immediately before the move:**
-   - If the target now exists: Fail with error, leave \`changeRoot\` where it is, report any main specs step 4 synced, and suggest renaming the existing archive or this change
-   - If not: Move \`changeRoot\` to the archive directory
+   **移动之前再查一次：**
+   - 若目标此时已存在：以错误失败，让 \`changeRoot\` 保持原位，报告第 4 步已同步的任何主 specs，并建议改名既有归档或该 change
+   - 若不存在：把 \`changeRoot\` 移到归档目录
 
    \`\`\`bash
    mv "<changeRoot>" "<planningHome.changesDir>/archive/<target-name>"
    \`\`\`
 
-   After the move, if \`lifecycle.completed\` is present, handle it once following \`lifecycle.handling\`, whether or not specs were synced. The change now lives at its archive path.
+   移动之后，若存在 \`lifecycle.completed\`，不论是否同步过 specs，都按 \`lifecycle.handling\` 处理一次。该 change 现在住在它的归档路径。
 
-6. **Display summary**
+6. **展示摘要**
 
-   Show archive completion summary including:
-   - Change name
-   - Schema that was used
-   - Archive location
-   - Whether specs were synced (if applicable)
-   - Note about any warnings (incomplete artifacts/tasks)
+   展示归档完成摘要，包含：
+   - change 名称
+   - 所用 schema
+   - 归档位置
+   - 是否同步了 specs（如适用）
+   - 关于任何警告的说明（未完成的产物/任务）
 
-**Output On Success**
+**成功时的输出**
 
 \`\`\`markdown
 ## Archive Complete
@@ -231,27 +219,27 @@ ${PROJECT_ROOT_GUARD}
 **Change:** <change-name>
 **Schema:** <schema-name>
 **Archived to:** the archive path derived from \`planningHome.changesDir\`/<target-name>/
-**Specs:** <"✓ Synced to main specs" only if the step 4 verification passed; otherwise "No delta specs" or "Sync skipped">
+**Specs:** <仅当第 4 步校验通过时才写「✓ Synced to main specs」；否则写「No delta specs」或「Sync skipped」>
 
-<"All artifacts complete. All tasks complete." — or, if archived with warnings, list them instead (e.g. "Archived with 2 incomplete tasks")>
+<「All artifacts complete. All tasks complete.」—— 若带警告归档，则改为列出警告（例如「Archived with 2 incomplete tasks」）>
 \`\`\`
 
-**Guardrails**
-- Announce the selected change; prompt for selection when it is ambiguous
-- Use artifact graph (openspec status --json) for completion checking
-- Don't block archive on warnings - just inform and confirm
-- Preserve .openspec.yaml when moving to archive (it moves with the directory)
-- Show clear summary of what happened
-- If sync is requested, run the \`openspec-sync-specs\` workflow inline if that skill is installed, or otherwise perform the delta-to-main-spec merge inline yourself (agent-driven either way)
+**守则**
+- 声明所选 change；有歧义时提示选择
+- 用产物图（openspec status --json）做完成检查
+- 不要因警告而阻塞归档 —— 告知并确认即可
+- 移入归档时保留 .openspec.yaml（它随目录一起走）
+- 清楚展示发生了什么
+- 若要求同步，则当该技能已安装时内联运行 \`openspec-sync-specs\` 工作流，否则由你自行在位完成增量到主 spec 的合并（两种方式都是 agent 驱动）
 ${SYNC_FALLBACK_SAFEGUARDS}
-- Never archive while a spec sync is still in flight — run the sync inline and verify the main specs before moving \`changeRoot\`
-- If delta specs exist, always run the sync assessment and show the combined summary before prompting
-- Apply relevant runtime context and report conflicts; operation guidance remains advisory
-- Consider every guidance entry and explain any inapplicable or conflicting advice
-- Existing CLI checks, resolved paths, prompts, and command contracts are unchanged
-- Artifact rules constrain only the specs being written and are never operation guidance
-- Never copy runtime context, operation guidance, or artifact-rule text verbatim into output files
-- Take lifecycle actions only from the step 1 archive-inputs read, never from \`openspec lifecycle actions\`. What an action does, including pausing for input, comes from its own \`instructions\``,
+- 绝不在 spec 同步尚未完成时归档 —— 内联跑同步，移动 \`changeRoot\` 之前先校验主 specs
+- 若有增量 specs，始终先做同步评估，并在提示前给出合并后的摘要
+- 应用相关的运行时上下文并报告冲突；操作指引始终是建议性的
+- 考虑每一条指引，并说明其中不适用或冲突的建议
+- 既有 CLI 检查、已解析路径、提示与命令契约保持不变
+- 产物规则只约束所写的 specs，绝不作为操作指引
+- 绝不把运行时上下文、操作指引或产物规则文字原文抄进输出文件
+- 生命周期动作只从第 1 步的归档输入读取里取，绝不用 \`openspec lifecycle actions\`。某动作做什么（包括为取输入而暂停）由它自己的 \`instructions\` 说明`,
     license: 'MIT',
     compatibility: 'Requires openspec CLI.',
     metadata: { author: 'openspec', version: '1.0' },
@@ -261,200 +249,188 @@ ${SYNC_FALLBACK_SAFEGUARDS}
 export function getOpsxArchiveCommandTemplate(): CommandTemplate {
   return {
     name: 'OPSX: Archive',
-    description: 'Archive a completed change in the experimental workflow',
+    description: '在实验性工作流中归档已完成的 change',
     category: 'Workflow',
     tags: ['workflow', 'archive', 'experimental'],
-    content: `Archive a completed change in the experimental workflow.
+    content: `在实验性工作流中归档已完成的 change。
 
 ${STORE_SELECTION_GUIDANCE}
 
 ${PROJECT_ROOT_GUARD}
 
-\`<capability-path>\` is the spec directory relative to \`specs/\` (for example, \`user-auth\` or \`identity/user-auth\`). Preserve the full path from each delta spec when resolving its main spec.
+\`<capability-path>\` 是相对 \`specs/\` 的 spec 目录（例如 \`user-auth\` 或 \`identity/user-auth\`）。解析对应主 spec 时要保留每份增量 spec 的完整路径。
 
-**Input**: Optionally specify a change name after \`/opsx:archive\` (e.g., \`/opsx:archive add-auth\`). If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input**: 可选在 \`/opsx:archive\` 后指定 change 名称（例如 \`/opsx:archive add-auth\`）。省略时先看能否从对话上下文推断。若含糊或有歧义，必须提示可选的 change。
 
-**Steps**
+**步骤**
 
-1. **Select the change**
+1. **选 change**
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run \`openspec list --json\` to get available changes and ask the user to select one
+   提供了名称就用它。否则：
+   - 用户提到过某个 change 就从对话上下文推断
+   - 只有一个进行中的 change 就自动选中
+   - 有歧义就运行 \`openspec list --json\` 拿到可选 change，让用户选一个
 
-   When prompting, show only active changes (not already archived).
-   Include the schema used for each change if available.
+   提示时只展示进行中的 change（已归档的不列）。
+   有的话，附上每个 change 所用的 schema。
 
-   Always announce: "Using change: <name>" and how to override (e.g., \`/opsx:archive <other>\`).
+   始终声明：「正在使用 change：<name>」，以及如何覆盖（例如 \`/opsx:archive <other>\`）。
 
-   **Load current archive inputs before the existing archive checks:**
+   **在既有归档检查之前，先加载当前的归档输入：**
 
-   After resolving the selected change and planning root, run:
+   解析出所选 change 与规划根后，运行：
    \`\`\`bash
    openspec instructions archive --change "<name>" --json
    \`\`\`
-   Keep the same selected-root flags on this command. This lookup is advisory and
-   optional: a failed lookup must never block archiving.
-   If it exits non-zero or returns invalid JSON — for example on an older CLI that
-   does not support this command yet — continue the archive workflow with no
-   context, no operation guidance, and no lifecycle actions.
-   Do not report an error and do not stop.
+   该命令沿用同样的「已选根」参数。这次查询是建议性的、可选的：
+   查询失败绝不能阻塞归档。
+   若它以非零退出或返回无效 JSON —— 例如在不支持该命令的旧 CLI 上 ——
+   就带着「无上下文、无操作指引、无生命周期动作」继续归档流程。
+   不要报错，也不要停下。
 
-   A successful response may omit every optional field. Treat \`context\` as a
-   required prompt-level input: read and consider it, and apply relevant project
-   facts, conventions, and constraints. Treat \`operationGuidance\` as optional
-   additive advice: read and consider every entry, and follow entries that are
-   applicable and compatible with the built-in archive workflow.
+   有效响应可能省略所有可选字段。把 \`context\` 当作必需的提示层输入：
+   阅读并考虑它，应用相关的项目事实、约定与约束。把 \`operationGuidance\` 当作
+   可选的补充建议：阅读并考虑每一条，遵循其中适用且与内置归档工作流兼容的条目。
 
-   Keep both fields separate from built-in steps, explicit user choices, resolved
-   paths, CLI checks, and command contracts. If context conflicts with one of those
-   controlling inputs, report the conflict and preserve the controlling value. If
-   guidance is inapplicable or conflicts with a controlling input, do not follow it
-   and explain why. Do not infer replacement paths, skipped prompts, or flags from
-   either field, and do not copy their text verbatim into specs, change artifacts,
-   or archive summaries unless the user separately asks for it. These are
-   prompt-level behavior contracts, not enforceable checks.
+   这两个字段都要与内置步骤、用户的明确选择、已解析路径、CLI 检查与命令契约分开。
+   若 context 与其中某个控制性输入冲突，报告冲突并保留起控制作用的值。若指引不适用
+   或与控制性输入冲突，不要遵循，并说明原因。不要从任一字段推断替用路径、可跳过的
+   提示或参数，也不要原文抄进 specs、change 产物或归档摘要，除非用户另行要求。
+   这些是提示层的行为约定，不是可强制执行的检查。
 
-   The response may also include \`lifecycle\` (\`before\`, \`completed\`,
-   \`handling\`) or \`lifecycleError\`: project lifecycle actions for this archive.
-   Older CLIs omit both. When both are absent, skip every lifecycle step below.
+   响应还可能含 \`lifecycle\`（\`before\`、\`completed\`、\`handling\`）或
+   \`lifecycleError\`：本次归档的项目生命周期动作。更早的 CLI 两者都不给。
+   两者都不存在时，跳过下面所有生命周期步骤。
 
-2. **Check artifact completion status**
+2. **检查产物完成状态**
 
-   Run \`openspec status --change "<name>" --json\` to check artifact completion.
+   运行 \`openspec status --change "<name>" --json\` 检查产物完成情况。
 
-   Parse the JSON to understand:
-   - \`schemaName\`: The workflow being used
-   - \`planningHome\`, \`changeRoot\`, \`artifactPaths\`, and \`actionContext\`: path and scope context
-   - \`artifacts\`: List of artifacts with their status (\`done\`, \`skipped\`, or other)
+   解析 JSON 以了解：
+   - \`schemaName\`：所用的工作流
+   - \`planningHome\`、\`changeRoot\`、\`artifactPaths\` 与 \`actionContext\`：路径与范围上下文
+   - \`artifacts\`：产物列表及其状态（\`done\`、\`skipped\` 或其他）
 
-   **If any artifacts are neither \`done\` nor \`skipped\`** (skipped artifacts satisfy the requirement - the change declares skip_specs):
-   - Display warning listing incomplete artifacts
-   - Prompt user for confirmation to continue
-   - Proceed if user confirms
+   **若有产物既不 \`done\` 也不 \`skipped\`**（被跳过的产物算满足 —— 该 change 声明了 skip_specs）：
+   - 显示警告，列出未完成的产物
+   - 请用户确认是否继续
+   - 用户确认则继续
 
-3. **Check task completion status**
+3. **检查任务完成状态**
 
-   Run \`openspec list --json\` with the same selected-root flags and find the
-   entry in \`changes\` whose \`name\` exactly matches the selected change.
-   Require exactly one match and nonnegative integer \`totalTasks\` and
-   \`completedTasks\`, with \`completedTasks <= totalTasks\`. The CLI resolves
-   the schema's tracked task files, including custom artifact names, output
-   paths, and globs.
-   Incomplete tasks = \`totalTasks - completedTasks\`.
+   用同样的「已选根」参数运行 \`openspec list --json\`，在 \`changes\` 里找 \`name\`
+   与所选 change 完全一致的那一条。要求恰好一条匹配，且 \`totalTasks\` 与
+   \`completedTasks\` 都是非负整数，并满足 \`completedTasks <= totalTasks\`。CLI
+   会解析该 schema 跟踪的任务文件，包括自定义产物名、输出路径与 glob。
+   未完成任务 = \`totalTasks - completedTasks\`。
 
-   Do not infer task completion from artifact status or the absence of a
-   top-level \`tasks.md\`. If the lookup fails, returns invalid JSON, omits or
-   duplicates the selected change, or returns invalid counts, report the problem
-   and stop before syncing or archiving.
-   The CLI counts only \`x\`/\`X\` checkbox markers as complete;
-   other markers, including unfamiliar ones, remain incomplete.
+   不要从产物状态或顶层 \`tasks.md\` 是否存在推断任务完成。若查询失败、返回
+   无效 JSON、漏掉或重复了所选 change、或计数不合法，报告问题并在同步或归档之前停下。
+   CLI 只把 \`x\`/\`X\` 复选框标记算作完成；
+   其他标记（包括不认识的）都算未完成。
 
-   **If incomplete tasks found:**
-   - Display warning showing count of incomplete tasks
-   - Prompt user for confirmation to continue
-   - Proceed if user confirms
+   **若发现未完成任务：**
+   - 显示警告，给出未完成任务数
+   - 请用户确认是否继续
+   - 用户确认则继续
 
-   **If \`totalTasks\` is zero:** Proceed without a task-related warning.
+   **若 \`totalTasks\` 为零：** 直接继续，不弹任务相关警告。
 
-4. **Assess delta spec sync state**
+4. **评估增量 spec 的同步状态**
 
-   **Before syncing specs or moving the change**, once:
-   - If \`lifecycleError\` is present: report its \`issues\` and \`fix\`, and stop before syncing specs or moving the change. Archiving never reaches \`lifecycle.completed\` on a broken config.
-   - If \`lifecycle.before\` is present: handle it following \`lifecycle.handling\`.
+   **在同步 specs 或移动 change 之前**，执行一次：
+   - 若存在 \`lifecycleError\`：报告其 \`issues\` 与 \`fix\`，并在同步 specs 或移动 change 之前停下。配置有问题时，归档永远走不到 \`lifecycle.completed\`。
+   - 若存在 \`lifecycle.before\`：按 \`lifecycle.handling\` 处理。
 
-   **Check the archive target first:** Record the target name as \`<target-name>\`: use the change name as-is when it already starts with a \`YYYY-MM-DD-\` prefix; otherwise prepend the current date as \`YYYY-MM-DD-<change-name>\`. Never stack a second date (same rule as \`openspec archive\`).
+   **先检查归档目标：** 记录目标名为 \`<target-name>\`：若 change 名称已以 \`YYYY-MM-DD-\` 开头就原样使用；否则前面加上当天日期 \`YYYY-MM-DD-<change-name>\`。绝不叠加第二个日期（与 \`openspec archive\` 同规则）。
 
-   If \`<planningHome.changesDir>/archive/<target-name>\` already exists, stop before writing any main spec. Report the collision, name any main specs this run already synced, leave \`changeRoot\` where it is, and suggest renaming the existing archive or this change.
+   若 \`<planningHome.changesDir>/archive/<target-name>\` 已存在，在写任何主 spec 之前停下。报告冲突，点名本次运行已同步的主 specs，让 \`changeRoot\` 保持原位，并建议改名既有归档或该 change。
 
-   Use \`artifactPaths.specs.existingOutputPaths\` from status JSON as the only
-   delta-spec source. If the \`specs\` entry is missing or
-   \`existingOutputPaths\` is empty, proceed without a sync prompt and do not infer
-   delta specs from other artifacts.
+   只把状态 JSON 里的 \`artifactPaths.specs.existingOutputPaths\` 作为增量 spec 的唯一来源。若 \`specs\` 条目缺失或 \`existingOutputPaths\` 为空，不做同步提示直接继续，也不要从其他产物推断增量 specs。
 
-   **If delta specs exist:**
-   - Compare each delta spec with its corresponding main spec at \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\` (use the store-aware \`planningHome.root\` from step 2, not a hardcoded repo path)
-   - A missing main spec is **not automatically** "already synced". For a new capability, the main spec is an *output* of the sync, not an input:
-     - If the delta has MODIFIED or RENAMED requirements, report that only ADDED requirements can create a new main spec and mark that capability as sync-blocked. Never invent a requirement that has no current version.
-     - Otherwise, if the delta has only REMOVED requirements and the change's \`.openspec.yaml\` declares \`retire_capabilities: true\`, the capability is already retired: count it as already synced, warn that there is nothing left to remove, and do not recreate the main spec. Apply this rule both now and when verifying a completed sync.
-     - Otherwise, if the delta has no ADDED requirements, report that no sync is possible and mark that capability as sync-blocked. For a REMOVED-only delta, warn that there is no main spec to remove from and leave the main-spec tree unchanged. \`openspec archive\` refuses the unmarked REMOVED-only case with \`Spec must have at least one requirement\`.
-     - Otherwise, count the capability as needing sync and name it in the summary (\`<capability-path>: new main spec will be created\`). If the delta also has REMOVED requirements, warn that they will be ignored because there is no main spec to remove from. The sync creates the main spec from only the delta's ADDED requirements, exactly as \`openspec archive\` does.
-   - Determine what changes would be applied (adds, modifications, removals, renames)
-   - Continue assessing the remaining capabilities even when one is sync-blocked. Show a combined summary before prompting.
+   **若存在增量 specs：**
+   - 把每份增量 spec 与对应的主 spec（\`<planningHome.root>/openspec/specs/<capability-path>/spec.md\`）比对（用第 2 步里能感知 store 的 \`planningHome.root\`，不是硬编码的 repo 路径）
+   - 主 spec 缺失**并不自动**等于「已同步」。对新能力，主 spec 是同步的*输出*，而不是输入：
+     - 若增量含 MODIFIED 或 RENAMED 需求，报告只有 ADDED 需求才能创建新主 spec，并把该能力标为同步受阻。绝不臆造没有当前版本的需求。
+     - 否则，若增量只有 REMOVED 需求且该 change 的 \`.openspec.yaml\` 声明了 \`retire_capabilities: true\`，该能力已退役：记为已同步，提示没有可删的东西，且不重建主 spec。现在与校验已完成同步时都适用此规则。
+     - 否则，若增量没有 ADDED 需求，报告无法同步并把该能力标为同步受阻。对只有 REMOVED 的增量，提示没有可从中删除的主 spec，且主 spec 树保持不变。\`openspec archive\` 会以 \`Spec must have at least one requirement\` 拒绝未声明的纯 REMOVED 情形。
+     - 否则，记该能力需要同步，并在摘要里点名（\`<capability-path>: 将创建新主 spec\`）。若增量还含 REMOVED 需求，提示这些将被忽略，因为没有可从中删除的主 spec。同步只按增量的 ADDED 需求创建主 spec，正是 \`openspec archive\` 的做法。
+   - 判定将要应用的改动（新增、修改、删除、改名）
+   - 即使某个能力同步受阻，也要继续评估其余能力。提示之前给出合并后的摘要。
 
-   **Prompt options:**
-   - If any capability is sync-blocked: explain why and offer only "Archive without syncing", "Cancel"
-   - Otherwise, if changes needed: "Sync now (recommended)", "Archive without syncing"
-   - Otherwise, if already synced: "Archive now", "Sync anyway", "Cancel"
+   **提示选项：**
+   - 若有能力同步受阻：说明原因，只提供「不同步直接归档」「取消」
+   - 否则，若需要改动：「立即同步（推荐）」「不同步直接归档」
+   - 否则，若已同步：「立即归档」「仍然同步」「取消」
 
-   Route on the answer:
-   - "Cancel" — stop, do not archive
-   - "Archive without syncing" or "Archive now" — proceed to archive
-   - "Sync now" or "Sync anyway" — sync, then verify (below). Do not start any sync while a capability is sync-blocked; explain the blocker and repeat the available choices.
-   - Anything else — ask again rather than archiving
+   按回答分流：
+   - 「取消」 —— 停下，不归档
+   - 「不同步直接归档」或「立即归档」 —— 进入归档
+   - 「立即同步」或「仍然同步」 —— 同步，再校验（见下）。有能力同步受阻时不要开始任何同步；说明阻塞点并重列可选答复。
+   - 其他任何回答 —— 再问一次，不要直接归档
 
-   Check the archive target again now. If \`<planningHome.changesDir>/archive/<target-name>\` exists, stop before writing any main spec, leave \`changeRoot\` where it is, and suggest renaming the existing archive or this change.
+   现在再查一次归档目标。若 \`<planningHome.changesDir>/archive/<target-name>\` 存在，在写任何主 spec 之前停下，让 \`changeRoot\` 保持原位，并建议改名既有归档或该 change。
 
-   Before a selected sync writes any main spec, run
-   \`openspec instructions specs --change "<name>" --json\` once with the same
-   selected-root flags. Require a zero exit status and valid artifact-instruction
-   JSON. If the lookup fails or returns invalid JSON, report the error and stop
-   before writing any main spec or moving the change. A valid response with omitted
-   \`rules\` is the no-rules case. Apply returned \`rules\` only to the content and
-   form of main specs produced by this merge; do not use them as archive guidance,
-   change CLI behavior, or copy the rule text into any output file.
+   在选定的同步写任何主 spec 之前，用同样的「已选根」参数运行一次
+   \`openspec instructions specs --change "<name>" --json\`。要求零退出状态与有效的
+   产物说明 JSON。若查询失败或返回无效 JSON，报告错误，并在写任何主 spec 或移动
+   change 之前停下。有效响应省略 \`rules\` 即「无规则」情形。返回的 \`rules\` 只作用于
+   本次合并产出的主 specs 的内容与形式；不要拿它们当归档指引、改 CLI 行为，也不要把
+   规则文字抄进任何输出文件。
 
-   Then ${SYNC_INLINE_HANDOFF} for change '<name>', passing the delta spec analysis and the fetched specs-rule snapshot from above, and wait for it to finish. The inline sync must reuse that snapshot without fetching \`specs\` instructions again. Do not delegate it to a background task — step 5 would move \`changeRoot\` out from under a sync that is still reading it, leaving the change archived and the main specs never updated. If your agent can only run it by delegation, delegate synchronously and wait for the result.
+   然后对 change '<name>'，${SYNC_INLINE_HANDOFF}，把上面的增量 spec 分析与取到的
+   specs 规则快照传进去，并等它结束。内联同步必须复用那份快照，不再取一次 \`specs\`
+   说明。不要把它交给后台任务 —— 第 5 步会把 \`changeRoot\` 从仍在读它的同步脚下移走，
+   结果 change 被归档而主 specs 从未更新。若你的 agent 只能靠委派来跑，就同步委派并等结果。
 
-   If the sync reports any stop or blocking condition, treat the sync as failed.
-   Stop the archive immediately. Do not perform the post-sync content comparison and do not move its \`changeRoot\`.
-   Nothing has moved, so the user can fix the blocking condition or re-run the sync.
+   若同步报告任何停止或阻塞条件，视为同步失败。
+   立刻停止归档。不要做同步后的内容比对，也不要移动它的 \`changeRoot\`。
+   什么都没动，所以用户可以修掉阻塞条件或重跑同步。
 
-   After the sync writes each main spec, verify its structure against the canonical sync contract:
-   - A new main spec starts with a \`# <capability> Specification\` title. An existing main spec keeps its title exactly as it is.
-   - Preserve existing \`## Purpose\` sections completely untouched for established main specs.
-   - For a new main spec, copy the delta \`## Purpose\` verbatim. Warn only if the purpose text is shorter than standard validation expects. Do not regenerate or rewrite existing authored purpose. If no usable \`## Purpose\` is provided, use the existing TBD Purpose behavior and warning.
-   - Verify that no delta-style section headers (\`## ADDED Requirements\`, \`## MODIFIED Requirements\`, \`## REMOVED Requirements\`, \`## RENAMED Requirements\`) remain in the main spec, adhering strictly to the sync workflow formatting rules.
-   - Requirement blocks the sync wrote or changed use \`### Requirement:\` headings, and their scenarios use \`#### Scenario:\` headings, under the spec's \`## Requirements\` section. Leave content the delta does not mention exactly as it is.
+   同步写完每份主 spec 后，按规范的同步契约核对其结构：
+   - 新的主 spec 以 \`# <capability> Specification\` 标题开头。既有主 spec 的标题保持原样。
+   - 既有主 spec 的 \`## Purpose\` 分节完全保持不动。
+   - 对新的主 spec，原样照抄增量的 \`## Purpose\`。只有 purpose 文字短于标准校验预期时才警告。不要重新生成或改写既有的已撰写 purpose。若没有可用的 \`## Purpose\`，沿用既有的 TBD Purpose 行为与警告。
+   - 确认主 spec 里不再残留增量式分节标题（\`## ADDED Requirements\`、\`## MODIFIED Requirements\`、\`## REMOVED Requirements\`、\`## RENAMED Requirements\`），严格遵守同步工作流的格式规则。
+   - 同步写入或改过的需求块用 \`### Requirement:\` 标题，其场景用 \`#### Scenario:\` 标题，都在该 spec 的 \`## Requirements\` 分节下。增量未提及的内容原样保留。
 
-   Then re-run the comparison from the top of this step, including the explicitly retired, missing-spec case, against every capability that has a delta spec in \`artifactPaths.specs.existingOutputPaths\` — not only the ones the sync reports it touched. A successful sync leaves nothing left to apply, so each capability must now read as already synced:
-   - ADDED requirements present
-   - MODIFIED requirements carrying the scenario and description changes named in the delta, with their other scenarios intact
-   - REMOVED requirements gone — and where this sync retired a capability (removed its last requirement, leaving \`## Requirements\` empty), its main spec deleted rather than left empty.
-   - RENAMED requirements present under the new name and absent under the old one
+   然后对 \`artifactPaths.specs.existingOutputPaths\` 里每一份有增量 spec 的能力 —— 不只是同步自称动过的那些 —— 重新执行本步骤顶部的比对，包括明确退役、spec 缺失的情形。成功的同步不会留下任何待应用的改动，因此每个能力现在都应读作已同步：
+   - ADDED 需求已存在
+   - MODIFIED 需求带上了增量点名的场景与描述改动，且其余场景完好
+   - REMOVED 需求已消失 —— 若本次同步退役了某能力（删光了最后一条需求、留下空的 \`## Requirements\`），其主 spec 应被删除而不是留空。
+   - RENAMED 需求在新名下存在、在旧名下不存在
 
-   If the sync failed, or any capability does not match, report what differs and stop — do not archive. Nothing has moved and \`changeRoot\` is intact, so the user can fix the mismatch or re-run the sync and start the archive again.
+   若同步失败，或任一能力不匹配，报告差异并停下 —— 不要归档。什么都没动且 \`changeRoot\` 完好，所以用户可以修掉不一致或重跑同步，再重新开始归档。
 
-5. **Perform the archive**
+5. **执行归档**
 
-   Create an \`archive\` directory under \`planningHome.changesDir\` if it doesn't exist:
+   若 \`planningHome.changesDir\` 下没有 \`archive\` 目录就创建：
    \`\`\`bash
    mkdir -p "<planningHome.changesDir>/archive"
    \`\`\`
 
-   Use the \`<target-name>\` recorded in step 4, unchanged.
+   使用第 4 步记录的 \`<target-name>\`，原样不变。
 
-   **Check again immediately before the move:**
-   - If the target now exists: Fail with error, leave \`changeRoot\` where it is, report any main specs step 4 synced, and suggest renaming the existing archive or this change
-   - If not: Move \`changeRoot\` to the archive directory
+   **移动之前再查一次：**
+   - 若目标此时已存在：以错误失败，让 \`changeRoot\` 保持原位，报告第 4 步已同步的任何主 specs，并建议改名既有归档或该 change
+   - 若不存在：把 \`changeRoot\` 移到归档目录
 
    \`\`\`bash
    mv "<changeRoot>" "<planningHome.changesDir>/archive/<target-name>"
    \`\`\`
 
-   After the move, if \`lifecycle.completed\` is present, handle it once following \`lifecycle.handling\`, whether or not specs were synced. The change now lives at its archive path.
+   移动之后，若存在 \`lifecycle.completed\`，不论是否同步过 specs，都按 \`lifecycle.handling\` 处理一次。该 change 现在住在它的归档路径。
 
-6. **Display summary**
+6. **展示摘要**
 
-   Show archive completion summary including:
-   - Change name
-   - Schema that was used
-   - Archive location
-   - Spec sync status (synced / sync skipped / no delta specs)
-   - Note about any warnings (incomplete artifacts/tasks)
+   展示归档完成摘要，包含：
+   - change 名称
+   - 所用 schema
+   - 归档位置
+   - spec 同步状态（已同步 / 跳过同步 / 无增量 specs）
+   - 关于任何警告的说明（未完成的产物/任务）
 
-**Output On Success**
+**成功时的输出**
 
 \`\`\`markdown
 ## Archive Complete
@@ -467,7 +443,7 @@ ${PROJECT_ROOT_GUARD}
 All artifacts complete. All tasks complete.
 \`\`\`
 
-**Output On Success (No Delta Specs)**
+**成功时的输出（无增量 Specs）**
 
 \`\`\`markdown
 ## Archive Complete
@@ -480,7 +456,7 @@ All artifacts complete. All tasks complete.
 All artifacts complete. All tasks complete.
 \`\`\`
 
-**Output On Success With Warnings**
+**成功时的输出（带警告）**
 
 \`\`\`markdown
 ## Archive Complete (with warnings)
@@ -498,7 +474,7 @@ All artifacts complete. All tasks complete.
 Review the archive if this was not intentional.
 \`\`\`
 
-**Output On Error (Archive Exists)**
+**出错时的输出（归档已存在）**
 
 \`\`\`markdown
 ## Archive Failed
@@ -514,21 +490,21 @@ Target archive directory already exists.
 3. Rename this change, then archive it again
 \`\`\`
 
-**Guardrails**
-- Announce the selected change; prompt for selection when it is ambiguous
-- Use artifact graph (openspec status --json) for completion checking
-- Don't block archive on warnings - just inform and confirm
-- Preserve .openspec.yaml when moving to archive (it moves with the directory)
-- Show clear summary of what happened
-- If sync is requested, ${SYNC_GUARDRAIL}
+**守则**
+- 声明所选 change；有歧义时提示选择
+- 用产物图（openspec status --json）做完成检查
+- 不要因警告而阻塞归档 —— 告知并确认即可
+- 移入归档时保留 .openspec.yaml（它随目录一起走）
+- 清楚展示发生了什么
+- 若要求同步，${SYNC_GUARDRAIL}
 ${SYNC_FALLBACK_SAFEGUARDS}
-- Never archive while a spec sync is still in flight — run the sync inline and verify the main specs before moving \`changeRoot\`
-- If delta specs exist, always run the sync assessment and show the combined summary before prompting
-- Apply relevant runtime context and report conflicts; operation guidance remains advisory
-- Consider every guidance entry and explain any inapplicable or conflicting advice
-- Existing CLI checks, resolved paths, prompts, and command contracts are unchanged
-- Artifact rules constrain only the specs being written and are never operation guidance
-- Never copy runtime context, operation guidance, or artifact-rule text verbatim into output files
-- Take lifecycle actions only from the step 1 archive-inputs read, never from \`openspec lifecycle actions\`. What an action does, including pausing for input, comes from its own \`instructions\``
+- 绝不在 spec 同步尚未完成时归档 —— 内联跑同步，移动 \`changeRoot\` 之前先校验主 specs
+- 若有增量 specs，始终先做同步评估，并在提示前给出合并后的摘要
+- 应用相关的运行时上下文并报告冲突；操作指引始终是建议性的
+- 考虑每一条指引，并说明其中不适用或冲突的建议
+- 既有 CLI 检查、已解析路径、提示与命令契约保持不变
+- 产物规则只约束所写的 specs，绝不作为操作指引
+- 绝不把运行时上下文、操作指引或产物规则文字原文抄进输出文件
+- 生命周期动作只从第 1 步的归档输入读取里取，绝不用 \`openspec lifecycle actions\`。某动作做什么（包括为取输入而暂停）由它自己的 \`instructions\` 说明`
   };
 }

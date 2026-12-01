@@ -9,90 +9,90 @@ import { STORE_SELECTION_GUIDANCE } from './store-selection.js';
 import { PROJECT_ROOT_GUARD } from './project-root.js';
 
 const FIRST_ARTIFACT_PROMPT =
-  'Describe what this change should do and I’ll draft the first artifact.';
+  '说说这个 change 该做什么，我来起草第一个产物。';
 
 const EXISTING_CHANGE_HINT =
-  'ask whether to resume that change or start one with a different name';
+  '问用户是接着那个 change 做，还是换个名字另起一个';
 
 export function getNewChangeSkillTemplate(): SkillTemplate {
   return {
     name: 'openspec-new-change',
-    description: 'Start a new OpenSpec change using the experimental artifact workflow. Use when the user wants to create a new feature, fix, or modification with a structured step-by-step approach. Also use when the user says "openspec new change" or "opsx new".',
-    instructions: `Start a new change using the experimental artifact-driven approach.
+    description: '用实验性的产物工作流起一个新的 OpenSpec change。当用户想以一步步的结构化方式新增功能、修 bug 或做改动时使用。用户说「openspec new change」或「opsx new」时也使用。',
+    instructions: `用实验性的产物驱动方式起一个新的 change。
 
 ${STORE_SELECTION_GUIDANCE}
 
 ${PROJECT_ROOT_GUARD}
 
-**Input**: The user's request should include a change name (kebab-case) OR a description of what they want to build.
+**Input**: 用户的请求应包含 change 名称（kebab-case）或对要建内容的描述。
 
-**Steps**
+**步骤**
 
-1. **If no clear input provided, ask what they want to build**
+1. **未提供明确输入时，问他们要建什么**
 
-   Ask the user (open-ended, no preset options):
-   > "What change do you want to work on? Describe what you want to build or fix."
+   向用户提问（开放式，不给预设选项）：
+   > 「你想做哪个 change？说说你要建什么或修什么。」
 
-   From their description, derive a kebab-case name (e.g., "add user authentication" → \`add-user-auth\`).
+   从描述里推出 kebab-case 名称（例如「加用户登录」→ \`add-user-auth\`）。
 
-   **IMPORTANT**: Do NOT proceed without understanding what the user wants to build.
+   **重要**：没弄清用户要建什么之前，不要继续。
 
-2. **Determine the workflow schema**
+2. **确定工作流 schema**
 
-   Use the default schema (omit \`--schema\`) unless the user explicitly requests a different workflow.
+   除非用户明确要求别的工作流，否则用默认 schema（省略 \`--schema\`）。
 
-   **Use a different schema only if the user mentions:**
-   - A specific schema name → use \`--schema <name>\`
-   - "show workflows" or "what workflows" → run \`openspec schemas --json\` and let them choose
+   **仅在用户提到以下内容时才换 schema：**
+   - 具体的 schema 名称 → 用 \`--schema <name>\`
+   - 「显示工作流」或「有哪些工作流」 → 运行 \`openspec schemas --json\` 让他们选
 
-   **Otherwise**: Omit \`--schema\` to use the default.
+   **其他情况**：省略 \`--schema\`，用默认值。
 
-3. **Create the change directory**
+3. **创建 change 目录**
 
-   First run \`openspec instructions create --json\` (with \`--store "<store-id>"\` when a store is selected). This is the **Project check** above: run it instead of \`openspec list --json\` and read its \`root\` and \`status\` the same way. If the JSON has no \`root\` field, the CLI predates \`instructions create\`: run the **Project check** with \`openspec list --json\` as written and continue without lifecycle actions.
+   先运行 \`openspec instructions create --json\`（选中 store 时带 \`--store "<store-id>"\`）。这就是上面的**项目检查**：用它代替 \`openspec list --json\`，同样读它的 \`root\` 与 \`status\`。若 JSON 里没有 \`root\` 字段，说明 CLI 早于 \`instructions create\`：按原文用 \`openspec list --json\` 做**项目检查**，并不做生命周期动作继续往下。
 
-   The response may include \`lifecycle\` (\`before\`, \`handling\`) or \`lifecycleError\`. Older CLIs omit both. Then, once:
-   - If \`lifecycleError\` is present: report its \`issues\` and \`fix\`, and stop without creating any files.
-   - If \`lifecycle.before\` is present: handle it following \`lifecycle.handling\`.
+   响应可能含 \`lifecycle\`（\`before\`、\`handling\`）或 \`lifecycleError\`。更早的 CLI 两者都不给。随后执行一次：
+   - 若有 \`lifecycleError\`：报告它的 \`issues\` 与 \`fix\`，并停下，不创建任何文件。
+   - 若有 \`lifecycle.before\`：按 \`lifecycle.handling\` 处理。
 
    \`\`\`bash
    openspec new change "<name>"
    \`\`\`
-   Add \`--schema <name>\` only if the user requested a specific workflow.
-   This creates a scaffolded change in the planning home resolved by the CLI.
+   仅在用户要求特定工作流时才加 \`--schema <name>\`。
+   这会在 CLI 解析出的规划位置创建一个脚手架化的 change。
 
-4. **Show the artifact status**
+4. **显示产物状态**
    \`\`\`bash
    openspec status --change "<name>" --json
    \`\`\`
-   Use the returned \`planningHome\`, \`changeRoot\`, \`artifactPaths\`, and \`nextSteps\` instead of assuming repo-local paths.
+   使用返回的 \`planningHome\`、\`changeRoot\`、\`artifactPaths\` 与 \`nextSteps\`，不要假设是 repo 内相对路径。
 
-5. **Get instructions for the first artifact**
-   The first artifact depends on the schema (e.g., \`proposal\` for spec-driven).
-   Check the status output to find the first artifact with status "ready".
+5. **取第一个产物的说明**
+   第一个产物取决于 schema（例如 spec-driven 是 \`proposal\`）。
+   查状态输出，找到状态为 "ready" 的第一个产物。
    \`\`\`bash
    openspec instructions <first-artifact-id> --change "<name>"
    \`\`\`
-   This outputs the template and context for creating the first artifact.
+   它会输出创建第一个产物所需的模板与上下文。
 
-6. **STOP and wait for user direction**
+6. **停下，等用户指示**
 
-**Output**
+**输出**
 
-After completing the steps, summarize:
-- Change name and location
-- Schema/workflow being used and its artifact sequence
-- Current status (0/N artifacts complete)
-- The template for the first artifact
-- Prompt: "Ready to create the first artifact? Just describe what this change is about and I'll draft it, or ask me to continue."
+完成上述步骤后，归纳：
+- change 名称与位置
+- 所用的 schema/工作流及其产物顺序
+- 当前状态（0/N 个产物已完成）
+- 第一个产物的模板
+- 提示语：「准备好写第一个产物了吗？说说这个 change 是做什么的，我来起草；也可以让我继续。」
 
-**Guardrails**
-- Do NOT create any artifacts yet - just show the instructions
-- Do NOT advance beyond showing the first artifact template
-- If the name is invalid (not kebab-case), ask for a valid name
-- If a change with that name already exists, suggest continuing that change instead
-- Pass --schema if using a non-default workflow
-- Take lifecycle actions only from the step 3 read, never from \`openspec lifecycle actions\`. What an action does, including pausing for input, comes from its own \`instructions\``,
+**守则**
+- 暂不创建任何产物 —— 只展示说明
+- 不要越过「展示第一个产物模板」这一步
+- 名称不合法（不是 kebab-case）就要求给一个合法名称
+- 若同名 change 已存在，${EXISTING_CHANGE_HINT}
+- 使用非默认工作流时传 --schema
+- 生命周期动作只从第 3 步的读取结果里取，绝不用 \`openspec lifecycle actions\`。某动作做什么（包括为取输入而暂停）由它自己的 \`instructions\` 说明`,
     license: 'MIT',
     compatibility: 'Requires openspec CLI.',
     metadata: { author: 'openspec', version: '1.0' },
@@ -102,82 +102,82 @@ After completing the steps, summarize:
 export function getOpsxNewCommandTemplate(): CommandTemplate {
   return {
     name: 'OPSX: New',
-    description: 'Start a new change using the experimental artifact workflow (OPSX)',
+    description: '用实验性的产物工作流（OPSX）起一个新的 change',
     category: 'Workflow',
     tags: ['workflow', 'artifacts', 'experimental'],
-    content: `Start a new change using the experimental artifact-driven approach.
+    content: `用实验性的产物驱动方式起一个新的 change。
 
 ${STORE_SELECTION_GUIDANCE}
 
 ${PROJECT_ROOT_GUARD}
 
-**Input**: The argument after \`/opsx:new\` is the change name (kebab-case), OR a description of what the user wants to build.
+**Input**: \`/opsx:new\` 后面的参数是 change 名称（kebab-case），或对要建内容的描述。
 
-**Steps**
+**步骤**
 
-1. **If no input provided, ask what they want to build**
+1. **未提供输入时，问他们要建什么**
 
-   Ask the user (open-ended, no preset options):
-   > "What change do you want to work on? Describe what you want to build or fix."
+   向用户提问（开放式，不给预设选项）：
+   > 「你想做哪个 change？说说你要建什么或修什么。」
 
-   From their description, derive a kebab-case name (e.g., "add user authentication" → \`add-user-auth\`).
+   从描述里推出 kebab-case 名称（例如「加用户登录」→ \`add-user-auth\`）。
 
-   **IMPORTANT**: Do NOT proceed without understanding what the user wants to build.
+   **重要**：没弄清用户要建什么之前，不要继续。
 
-2. **Determine the workflow schema**
+2. **确定工作流 schema**
 
-   Use the default schema (omit \`--schema\`) unless the user explicitly requests a different workflow.
+   除非用户明确要求别的工作流，否则用默认 schema（省略 \`--schema\`）。
 
-   **Use a different schema only if the user mentions:**
-   - A specific schema name → use \`--schema <name>\`
-   - "show workflows" or "what workflows" → run \`openspec schemas --json\` and let them choose
+   **仅在用户提到以下内容时才换 schema：**
+   - 具体的 schema 名称 → 用 \`--schema <name>\`
+   - 「显示工作流」或「有哪些工作流」 → 运行 \`openspec schemas --json\` 让他们选
 
-   **Otherwise**: Omit \`--schema\` to use the default.
+   **其他情况**：省略 \`--schema\`，用默认值。
 
-3. **Create the change directory**
+3. **创建 change 目录**
 
-   First run \`openspec instructions create --json\` (with \`--store "<store-id>"\` when a store is selected). This is the **Project check** above: run it instead of \`openspec list --json\` and read its \`root\` and \`status\` the same way. If the JSON has no \`root\` field, the CLI predates \`instructions create\`: run the **Project check** with \`openspec list --json\` as written and continue without lifecycle actions.
+   先运行 \`openspec instructions create --json\`（选中 store 时带 \`--store "<store-id>"\`）。这就是上面的**项目检查**：用它代替 \`openspec list --json\`，同样读它的 \`root\` 与 \`status\`。若 JSON 里没有 \`root\` 字段，说明 CLI 早于 \`instructions create\`：按原文用 \`openspec list --json\` 做**项目检查**，并不做生命周期动作继续往下。
 
-   The response may include \`lifecycle\` (\`before\`, \`handling\`) or \`lifecycleError\`. Older CLIs omit both. Then, once:
-   - If \`lifecycleError\` is present: report its \`issues\` and \`fix\`, and stop without creating any files.
-   - If \`lifecycle.before\` is present: handle it following \`lifecycle.handling\`.
+   响应可能含 \`lifecycle\`（\`before\`、\`handling\`）或 \`lifecycleError\`。更早的 CLI 两者都不给。随后执行一次：
+   - 若有 \`lifecycleError\`：报告它的 \`issues\` 与 \`fix\`，并停下，不创建任何文件。
+   - 若有 \`lifecycle.before\`：按 \`lifecycle.handling\` 处理。
 
    \`\`\`bash
    openspec new change "<name>"
    \`\`\`
-   Add \`--schema <name>\` only if the user requested a specific workflow.
-   This creates a scaffolded change in the planning home resolved by the CLI.
+   仅在用户要求特定工作流时才加 \`--schema <name>\`。
+   这会在 CLI 解析出的规划位置创建一个脚手架化的 change。
 
-4. **Show the artifact status**
+4. **显示产物状态**
    \`\`\`bash
    openspec status --change "<name>" --json
    \`\`\`
-   Use the returned \`planningHome\`, \`changeRoot\`, \`artifactPaths\`, and \`nextSteps\` instead of assuming repo-local paths.
+   使用返回的 \`planningHome\`、\`changeRoot\`、\`artifactPaths\` 与 \`nextSteps\`，不要假设是 repo 内相对路径。
 
-5. **Get instructions for the first artifact**
-   The first artifact depends on the schema. Check the status output to find the first artifact with status "ready".
+5. **取第一个产物的说明**
+   第一个产物取决于 schema。查状态输出，找到状态为 "ready" 的第一个产物。
    \`\`\`bash
    openspec instructions <first-artifact-id> --change "<name>"
    \`\`\`
-   This outputs the template and context for creating the first artifact.
+   它会输出创建第一个产物所需的模板与上下文。
 
-6. **STOP and wait for user direction**
+6. **停下，等用户指示**
 
-**Output**
+**输出**
 
-After completing the steps, summarize:
-- Change name and location
-- Schema/workflow being used and its artifact sequence
-- Current status (0/N artifacts complete)
-- The template for the first artifact
-- Prompt: "Ready to create the first artifact? ${FIRST_ARTIFACT_PROMPT}"
+完成上述步骤后，归纳：
+- change 名称与位置
+- 所用的 schema/工作流及其产物顺序
+- 当前状态（0/N 个产物已完成）
+- 第一个产物的模板
+- 提示语：「准备好写第一个产物了吗？${FIRST_ARTIFACT_PROMPT}」
 
-**Guardrails**
-- Do NOT create any artifacts yet - just show the instructions
-- Do NOT advance beyond showing the first artifact template
-- If the name is invalid (not kebab-case), ask for a valid name
-- If a change with that name already exists, ${EXISTING_CHANGE_HINT}
-- Pass --schema if using a non-default workflow
-- Take lifecycle actions only from the step 3 read, never from \`openspec lifecycle actions\`. What an action does, including pausing for input, comes from its own \`instructions\``
+**守则**
+- 暂不创建任何产物 —— 只展示说明
+- 不要越过「展示第一个产物模板」这一步
+- 名称不合法（不是 kebab-case）就要求给一个合法名称
+- 若同名 change 已存在，${EXISTING_CHANGE_HINT}
+- 使用非默认工作流时传 --schema
+- 生命周期动作只从第 3 步的读取结果里取，绝不用 \`openspec lifecycle actions\`。某动作做什么（包括为取输入而暂停）由它自己的 \`instructions\` 说明`
   };
 }

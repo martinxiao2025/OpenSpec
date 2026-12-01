@@ -1,49 +1,49 @@
-# Full drafting process (opt-in)
+# 完整起草流程（可选开启）
 
-The evidence-first, checkpointed way to draft a page. Use this only when the user asks for the deep process; the default mode is SKILL.md alone.
+证据先行、带检查点的页面起草方式。只在用户要求走深度流程时使用；默认模式单靠 SKILL.md 即可。
 
-## Orient (every session, before any writing)
+## 定向（每次会话，动笔之前）
 
-1. Read the README at the root of the docs tree you're writing in. Where it states invariants or a page map, it wins over this skill.
-2. Read the target page top to bottom, plus anything its comments cite.
-3. Read the sibling pages this page links to or overlaps with, enough to know what must stay a link rather than become an explanation.
-4. Write down the page's job in one line: who arrives, trying to do what, and what they leave able to do. If the page carries a job statement (docs-lab pages use a `>` blockquote under the title), test against it. If the unit you're about to write doesn't serve that job, stop and raise it instead of drafting around it.
+1. 读你所写文档树根部的 README。它声明的不变量或页面地图优先于本技能。
+2. 从头到尾读目标页面，以及它的注释里引用的任何内容。
+3. 读本页链出或与之重叠的兄弟页面，足以判断哪些必须保持为链接、而不能变成解释。
+4. 用一行写下本页的职责：谁到来、想做什么、离开时能做什么。若本页带职责说明（docs-lab 页面在标题下用 `>` 引用块），就用它来检验。你即将写的单元若不服务于该职责，停下并提出，而不是绕着它起草。
 
-## Work in small units
+## 小单元作业
 
-- The default unit is one `##` section. A page is several sittings, not one.
-- For revisions to existing prose, the unit is the requested change, however many headings it touches.
-- Draft the next unit only after the user has reviewed the current one. When the user asks for fixes, fix only that; don't smuggle in the next unit.
+- 默认单元是一个 `##` 小节。一个页面要分几次坐下来写，而不是一次写完。
+- 修订既有正文时，单元就是用户请求的那处改动，无论它牵涉几个标题。
+- 只有在用户评审过当前单元之后，才起草下一个单元。用户要求修什么就只修什么；不要把下一个单元偷偷塞进来。
 
-## Evidence before prose
+## 先证据，后正文
 
-Before drafting a unit, know where its claims come from.
+起草一个单元之前，先弄清它的论断来自哪里。
 
-- Run the terminal commands the unit will show when they're cheap: read-only commands anywhere, anything that mutates state in a scratch directory or not at all. Paste real output; trim it, never retouch it.
-- Check names against source: flags, paths, config keys, and defaults come from `src/` and the CLI's own help, not from older docs. When docs and source disagree, source wins; note the conflict for the user.
-- Never bridge a gap with a plausible-sounding sentence. A claim you couldn't check gets flagged at the checkpoint, not silently shipped. Don't let one expensive check stall the draft.
+- 该单元要展示的终端命令，能在低成本下跑就跑：只读命令在任何地方都可跑，会改状态的只在临时目录里跑或干脆不跑。粘贴真实输出；可裁剪，绝不修饰。
+- 名称对照源码：旗标、路径、配置键和默认值来自 `src/` 和 CLI 自身的帮助输出，不是来自旧文档。文档与源码冲突时以源码为准；把冲突告诉用户。
+- 绝不用一句听起来合理的话去填缝。无法核实的论断在检查点处标出，绝不悄悄发货。不要让一项昂贵的检查拖住整份草稿。
 
-## Strip the slop
+## 去掉水分
 
-Invoke the `no-ai-slop` skill on the drafted unit and apply its edit pass. Docs prose gets no exemption: the patterns it names read as machine-written to exactly the audience these docs must win over.
+对起草好的单元调用 `no-ai-slop` 技能，并执行它的修改通读。文档正文没有豁免：它点名的那些模式，在这些文档必须争取的读者眼里，就是机器写的。
 
-## Does it do the job?
+## 它把活干成了吗？
 
-Reread the unit cold, as the reader the job line names, arriving with their actual problem. Answer three questions:
+冷读这个单元，把自己当成职责那一行点名的读者，带着他们真实的问题到来。回答三个问题：
 
-1. Can they act? Every step is runnable as written, and nothing depends on knowledge the page hasn't given or linked.
-2. Do they know it worked? Where success could be in doubt, the unit shows something visible: output, a file, what the agent does next. Where the outcome is obvious, no success line is owed.
-3. What can they do now that they couldn't before? If the honest answer is "they read some context", the unit is explaining instead of solving; cut it back to what serves the job or raise it with the user.
+1. 他们能动手吗？每一步都能照写直接执行，且不依赖页面没给、也没链出的知识。
+2. 他们知道成了吗？成功可能存疑的地方，该单元展示了可见的东西：输出、某个文件、agent 接下来做什么。结果显而易见的地方，不必硬加一句成功。
+3. 他们现在能做什么以前做不到的事？如果诚实答案是「他们读了一些背景」，那这个单元在解释而非解决；删回到服务职责的部分，或者向用户提出。
 
-A unit that fails here gets fixed before the checkpoint, not annotated.
+在这里失败的单元要在检查点之前修好，而不是加个注脚。
 
-## Checkpoint
+## 检查点
 
-End the unit by showing the user:
+结束一个单元时，向用户展示：
 
-- the file path and the unit written;
-- the page's job in one line, and what this unit lets the reader do toward it;
-- which claims you checked and how (commands run, files read);
-- any claim still unchecked.
+- 文件路径和写出的单元；
+- 用一行说明本页职责，以及本单元让读者朝它前进能做什么；
+- 你核实了哪些论断、怎么核实的（跑了哪些命令、读了哪些文件）；
+- 仍未核实的论断。
 
-Then stop. The next unit starts when the user says so.
+然后停。下一个单元等用户发话再开始。

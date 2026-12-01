@@ -1,4 +1,4 @@
 interface:
-  display_name: "Release OpenSpec"
-  short_description: "Audit, prepare, publish, and finalize releases"
-  default_prompt: "Use $release-openspec to audit the current release state and take the next safe release step."
+  display_name: "发布 OpenSpec"
+  short_description: "审计、准备、发布并收尾 OpenSpec 版本"
+  default_prompt: "使用 $release-openspec 审计当前发布状态，并执行下一步安全的发布动作。"

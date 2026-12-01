@@ -2,20 +2,20 @@
 
 ## Context
 
-<!-- Current state and constraints that shape the approach. See proposal.md for motivation - don't restate it -->
+<!-- 塑造该路径的现状与约束。动机见 proposal.md —— 不要重述 -->
 
 ## Goals / Non-Goals
 
 **Goals:**
-<!-- What this design aims to achieve -->
+<!-- 本设计想达成什么 -->
 
 **Non-Goals:**
-<!-- What is explicitly out of scope -->
+<!-- 明确不在范围内的是什么 -->
 
 ## Decisions
 
-<!-- Key design decisions with rationale and alternatives considered -->
+<!-- 关键设计决策、理由，以及考虑过的替代方案 -->
 
 ## Risks / Trade-offs
 
-<!-- Known risks and trade-offs -->
+<!-- 已知风险与权衡 -->

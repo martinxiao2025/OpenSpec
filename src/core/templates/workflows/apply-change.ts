@@ -9,11 +9,11 @@ import { STORE_SELECTION_GUIDANCE } from './store-selection.js';
 import { PROJECT_ROOT_GUARD } from './project-root.js';
 
 const BLOCKED_STATE_HANDOFF =
-  'show the missing artifacts and the recovery step from the CLI’s `instruction` field. Keep the selected store on any follow-up command.';
+  '把缺失的产物和 CLI \`instruction\` 字段里给出的恢复步骤展示出来。后续命令继续带上已选中的 store。';
 
 /** The archive handoff shown once every task is done. */
 const ARCHIVE_HANDOFF =
-  'Review the completed work, then ask to archive this change.';
+  '回顾已完成的工作，然后提议归档这个 change。';
 
 /**
  * The apply workflow instructions, authored once and rendered by both the
@@ -25,207 +25,202 @@ const ARCHIVE_HANDOFF =
  * wording, add a parameter here and pass it from that surface's template.
  */
 export function getApplyInstructions(): string {
-  return `Implement tasks from an OpenSpec change.
+  return `实施 OpenSpec change 中的任务。
 
 ${STORE_SELECTION_GUIDANCE}
 
 ${PROJECT_ROOT_GUARD}
 
-**Input**: Optionally specify a change name (e.g., \`/opsx:apply add-auth\`). If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input**: 可选指定 change 名称（例如 \`/opsx:apply add-auth\`）。省略时先看能否从对话上下文推断。若含糊或有歧义，必须提示可选的 change。
 
-**Steps**
+**步骤**
 
-1. **Select the change**
+1. **选 change**
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run \`openspec list --json\` to get available changes and ask the user to select one
+   提供了名称就用它。否则：
+   - 用户提到过某个 change 就从对话上下文推断
+   - 只有一个进行中的 change 就自动选中
+   - 有歧义就运行 \`openspec list --json\` 拿到可选 change，让用户选一个
 
-   Always announce: "Using change: <name>" and how to override (e.g., \`/opsx:apply <other>\`).
+   始终声明：「正在使用 change：<name>」，以及如何覆盖（例如 \`/opsx:apply <other>\`）。
 
-2. **Check status to understand the schema**
+2. **查状态以了解 schema**
    \`\`\`bash
    openspec status --change "<name>" --json
    \`\`\`
-   Parse the JSON to understand:
-   - \`schemaName\`: The workflow being used (e.g., "spec-driven")
-   - \`planningHome\`, \`changeRoot\`, and \`actionContext\`: planning scope and edit constraints
-   - Which artifact contains the tasks (typically "tasks" for spec-driven, check status for others)
+   解析 JSON 以了解：
+   - \`schemaName\`：所用的工作流（例如 "spec-driven"）
+   - \`planningHome\`、\`changeRoot\`、\`actionContext\`：规划范围与编辑约束
+   - 哪个产物里有任务（spec-driven 通常是 "tasks"，其他 schema 查状态）
 
-3. **Get apply instructions**
+3. **取 apply 说明**
 
    \`\`\`bash
    openspec instructions apply --change "<name>" --json
    \`\`\`
 
-   This returns:
-   - \`contextFiles\`: artifact ID -> array of concrete file paths (varies by schema - could be proposal/specs/design/tasks or spec/tests/implementation/docs)
-   - Progress (total, complete, remaining)
-   - Task list with status, source path, and source line
-   - Dynamic instruction based on current state
-   - Optional \`context\`: current required project instruction input from the selected root
-   - Optional \`operationGuidance\`: current advisory guidance for apply
-   - \`missingArtifacts\` (when present): required artifact ids with no output
-   - Optional \`lifecycle\` (\`before\`, \`completed\`, \`handling\`) or \`lifecycleError\`: project lifecycle actions for this run. Older CLIs omit both. When both are absent, skip every lifecycle step below.
+   它返回：
+   - \`contextFiles\`：产物 ID -> 具体文件路径数组（随 schema 变化 —— 可能是 proposal/specs/design/tasks，也可能是 spec/tests/implementation/docs）
+   - 进度（总数、已完成、剩余）
+   - 任务列表，含状态、来源路径与来源行号
+   - 基于当前状态的动态说明
+   - 可选 \`context\`：所选根下当前必需的项目说明输入
+   - 可选 \`operationGuidance\`：apply 的当前建议性指引
+   - \`missingArtifacts\`（存在时）：没有产出的必需产物 id
+   - 可选 \`lifecycle\`（\`before\`、\`completed\`、\`handling\`）或 \`lifecycleError\`：本次运行的项目生命周期动作。更早的 CLI 两者都不给。两者都不存在时，跳过下面所有生命周期步骤。
 
-   **Handle states:**
-   - If \`state: "blocked"\`: show the message and pause implementation. Skip lifecycle actions.
-     - If \`missingArtifacts\` is non-empty: ${BLOCKED_STATE_HANDOFF}
-     - Otherwise, follow the CLI instruction to create or repair the schema-configured tracking file from existing planning artifacts. Do not assume another artifact is ready or start implementation while blocked.
-   - If \`state: "all_done"\`: report that all tracked tasks are complete and suggest review or verification as appropriate before archiving. Skip \`lifecycle.before\`. If \`lifecycle.completed\` is present, read every \`contextFiles\` path first, then handle it following \`lifecycle.handling\`. If \`lifecycleError\` is present, report it and finish.
-   - Otherwise: proceed to implementation
+   **处理状态：**
+   - 若 \`state: "blocked"\`：展示消息并暂停实施。跳过生命周期动作。
+     - 若 \`missingArtifacts\` 非空：${BLOCKED_STATE_HANDOFF}
+     - 否则按 CLI 说明，从既有规划产物创建或修好 schema 配置的跟踪文件。受阻期间不要假设其他产物已就绪，也不要开始实施。
+   - 若 \`state: "all_done"\`：报告所有被跟踪任务均已完成，并建议归档前视情况做回顾或校验。跳过 \`lifecycle.before\`。若存在 \`lifecycle.completed\`，先读完每个 \`contextFiles\` 路径，再按 \`lifecycle.handling\` 处理。若存在 \`lifecycleError\`，报告它并结束。
+   - 其他情况：进入实施
 
-   Treat \`context\` as a required prompt-level input. Read and consider it, and
-   apply relevant project facts, conventions, and constraints while implementing.
-   Treat \`operationGuidance\` as optional additive advice. Read and consider every
-   entry, and follow entries that are applicable and compatible with the built-in
-   workflow.
+   把 \`context\` 视为必需的提示层输入。阅读并考虑它，在实施时应用
+   相关的项目事实、约定与约束。把 \`operationGuidance\` 视为可选的补充建议。
+   阅读并考虑每一条，遵循其中适用且与内置工作流兼容的条目。
 
-   Keep both fields separate from CLI-returned state, missing artifacts, tasks,
-   progress, \`contextFiles\`, and the built-in \`instruction\`. They are not
-   evidence of task completion, do not replace the built-in instruction, and do
-   not permit bypassing a blocked state. If context conflicts with the built-in
-   instruction, an explicit user choice, or a CLI-controlled value, report the
-   conflict and preserve the controlling value. If guidance is inapplicable or
-   conflicts with those controlling inputs, do not follow it and explain why.
-   These are prompt-level behavior contracts, not enforceable checks.
+   这两个字段都要与 CLI 返回的状态、缺失产物、任务、进度、\`contextFiles\` 以及内置
+   \`instruction\` 分开。它们不是任务完成的证据，不替代内置说明，也不允许绕过
+   受阻状态。若 context 与内置说明、用户的明确选择或 CLI 控制的值冲突，报告冲突
+   并保留起控制作用的值。若指引不适用或与这些控制性输入冲突，不要遵循，并说明原因。
+   这些是提示层的行为约定，不是可强制执行的检查。
 
-4. **Read context files**
+4. **读上下文文件**
 
-   Read every file path listed under \`contextFiles\` from the apply instructions output.
-   The files depend on the schema being used:
-   - **spec-driven**: proposal, specs, design, tasks
-   - Other schemas: follow the contextFiles from CLI output
+   读完 apply 说明输出里 \`contextFiles\` 下的每个文件路径。
+   文件取决于所用 schema：
+   - **spec-driven**：proposal、specs、design、tasks
+   - 其他 schema：遵循 CLI 输出里的 contextFiles
 
-   Do not copy \`context\` or \`operationGuidance\` verbatim into implementation
-   files or planning artifacts unless the user separately asks for that content.
+   除非用户另行要求，不要把 \`context\` 或 \`operationGuidance\` 原文抄进实施文件
+   或规划产物。
 
-   When ready to implement, once per start or resume and before any edits:
-   - If \`lifecycleError\` is present: report its \`issues\` and \`fix\`, and stop before editing anything.
-   - If \`lifecycle.before\` is present: handle it following \`lifecycle.handling\`.
+   准备实施时，每次开始或恢复、且在任何编辑之前，执行一次：
+   - 若存在 \`lifecycleError\`：报告其 \`issues\` 与 \`fix\`，并在动任何东西之前停下。
+   - 若存在 \`lifecycle.before\`：按 \`lifecycle.handling\` 处理。
 
-5. **Show current progress**
+5. **展示当前进度**
 
-   Display:
-   - Schema being used
-   - Progress: "N/M tasks complete"
-   - Remaining tasks overview
-   - Dynamic instruction from CLI
+   显示：
+   - 所用 schema
+   - 进度：「N/M 个任务已完成」
+   - 剩余任务概览
+   - CLI 给出的动态说明
 
-6. **Implement tasks (loop until done or blocked)**
+6. **实施任务（循环到完成或受阻）**
 
-   For each pending task:
-   - Show which task is being worked on
-   - Make the code changes required
-   - Keep changes minimal and focused
-   - Before editing, confirm the checkbox at the returned \`sourcePath\` and \`line\` still matches the task description; if it does not, rerun the apply instructions and use the refreshed location
-   - Mark the task complete at its returned \`sourcePath\` and \`line\`: \`- [ ]\` → \`- [x]\`
-   - Rerun the apply instructions and confirm that task is now done and progress changed
-   - Continue to next task
+   对每个待办任务：
+   - 说明正在做哪个任务
+   - 做所需的代码改动
+   - 保持改动最小且有聚焦
+   - 编辑前确认返回的 \`sourcePath\` 与 \`line\` 处复选框仍与任务描述一致；不一致就重跑 apply 说明并用刷新后的位置
+   - 在返回的 \`sourcePath\` 与 \`line\` 处把任务标记完成：\`- [ ]\` → \`- [x]\`
+   - 重跑 apply 说明，确认该任务确已完成且进度已变
+   - 继续下一个任务
 
-   Ignore \`lifecycle\` and \`lifecycleError\` on these reruns. Lifecycle actions come only from the Step 3 read.
+   这些重跑中忽略 \`lifecycle\` 与 \`lifecycleError\`。生命周期动作只来自第 3 步的读取。
 
-   **Pause if:**
-   - Task is unclear → ask for clarification
-   - Implementation reveals a design issue → suggest updating artifacts
-   - A task needs work beyond what the spec and tasks describe, or you are tempted to drop, narrow, defer, or accept exceptions to specified behavior to make it fit → surface the added scope and ask; do not absorb it silently
-   - Error or blocker encountered → report and wait for guidance
-   - User interrupts
+   **遇到以下情况暂停：**
+   - 任务不清楚 → 请求澄清
+   - 实施中暴露出设计问题 → 建议更新产物
+   - 任务所需的工作超出 spec 与 tasks 所述，或你动了念头要靠删减、收窄、推迟或对既定行为接受例外来让它凑合 → 把新增范围摆出来并询问；不要默默吸收
+   - 出现错误或阻碍 → 报告并等指示
+   - 用户打断
 
-7. **On completion or pause, show status**
+7. **完成或暂停时展示状态**
 
-   Display:
-   - Tasks completed this session
-   - Overall progress: "N/M tasks complete"
-   - If all done (the latest apply response has \`state: "all_done"\` on tracked schemas, or implementation finished without pausing on schemas without task tracking): report completion and suggest review or verification as appropriate before archiving. Then, if \`lifecycle.completed\` from Step 3 is present, handle it once following \`lifecycle.handling\`. If \`lifecycleError\` is present, report it and finish.
-   - If paused: explain why and wait for guidance. Do not handle \`lifecycle.completed\`.
+   显示：
+   - 本次会话完成的任务
+   - 总体进度：「N/M 个任务已完成」
+   - 若全部完成（在跟踪任务的 schema 上，最新 apply 响应为 \`state: "all_done"\`；在不跟踪任务的 schema 上，实施完成且未暂停）：报告完成，并建议归档前视情况做回顾或校验。随后若第 3 步的 \`lifecycle.completed\` 存在，按 \`lifecycle.handling\` 处理一次。若存在 \`lifecycleError\`，报告它并结束。
+   - 若暂停：说明原因并等指示。不要处理 \`lifecycle.completed\`。
 
-**Output During Implementation**
+**实施过程中的输出**
 
 \`\`\`
-## Implementing: <change-name> (schema: <schema-name>)
+## 实施中：<change-name>（schema: <schema-name>）
 
-Working on task 3/7: <task description>
-[...implementation happening...]
-✓ Task complete
+正在做任务 3/7：<task description>
+[...实施过程...]
+✓ 任务完成
 
-Working on task 4/7: <task description>
-[...implementation happening...]
-✓ Task complete
+正在做任务 4/7：<task description>
+[...实施过程...]
+✓ 任务完成
 \`\`\`
 
-**Output On Completion**
+**完成时的输出**
 
 \`\`\`
-## Implementation Complete
+## 实施完成
 
-**Change:** <change-name>
-**Schema:** <schema-name>
-**Progress:** 7/7 tasks complete ✓
+**Change：** <change-name>
+**Schema：** <schema-name>
+**进度：** 7/7 个任务已完成 ✓
 
-### Completed This Session
-- [x] Task 1
-- [x] Task 2
+### 本次会话完成
+- [x] 任务 1
+- [x] 任务 2
 ...
 
-All tracked tasks are complete. Review or verify the change as appropriate
-before archiving. ${ARCHIVE_HANDOFF}
+所有被跟踪任务已完成。归档前请视情况回顾或校验这个 change。
+${ARCHIVE_HANDOFF}
 \`\`\`
 
-**Output On Pause (Issue Encountered)**
+**暂停时的输出（遇到问题）**
 
 \`\`\`
-## Implementation Paused
+## 实施已暂停
 
-**Change:** <change-name>
-**Schema:** <schema-name>
-**Progress:** 4/7 tasks complete
+**Change：** <change-name>
+**Schema：** <schema-name>
+**进度：** 4/7 个任务已完成
 
-### Issue Encountered
-<description of the issue>
+### 遇到的问题
+<问题描述>
 
-**Options:**
+**选项：**
 1. <option 1>
 2. <option 2>
-3. Other approach
+3. 其他思路
 
-What would you like to do?
+你想怎么做？
 \`\`\`
 
-**Guardrails**
-- Keep going through tasks until done or blocked
-- Always read context files before starting (from the apply instructions output)
-- If task is ambiguous, pause and ask before implementing
-- If implementation reveals issues, pause and suggest artifact updates
-- Keep code changes minimal and scoped to each task
-- Update task checkbox immediately after completing each task
-- Pause on errors, blockers, or unclear requirements - don't guess
-- When a task needs work beyond what the spec describes, surface the added scope and pause - never silently narrow, defer, or simplify away specified behavior
-- Only mark a task \`- [x]\` when its specified behavior is fully implemented, not when it is partially done or deferred
-- Use contextFiles from CLI output, don't assume specific file names
-- Use each task's sourcePath and line to update its exact checkbox
-- Do not use context or operation guidance as proof that a task is complete
-- Apply relevant project context; report conflicts with controlling workflow inputs
-- Consider every guidance entry; explain any inapplicable or conflicting advice
-- Do not copy runtime context or operation guidance into implementation files or planning artifacts
-- Preserve CLI-controlled blocked/ready/all-done behavior and completion criteria
-- Take lifecycle actions only from the Step 3 read, never from \`openspec lifecycle actions\`
-- Handle \`lifecycle.before\` once before edits and \`lifecycle.completed\` once when Apply finishes implementing (\`state: "all_done"\` on tracked schemas, or after finishing without pausing on schemas without task tracking), never when blocked or paused
-- What an action does, including pausing for input, comes from its own \`instructions\`
+**守则**
+- 一路做任务，直到完成或受阻
+- 开始前始终读上下文文件（来自 apply 说明输出）
+- 任务含糊就先暂停、问清楚再实施
+- 实施暴露问题就暂停并建议更新产物
+- 代码改动保持最小，且限定在每个任务范围内
+- 每完成一个任务立刻更新其复选框
+- 出错、受阻或需求不清就暂停 —— 不要猜
+- 任务所需工作超出 spec 所述时，摆出新增范围并暂停 —— 绝不默默收窄、推迟或简化掉既定行为
+- 只有既定行为被完整实现后才标 \`- [x]\`，部分完成或推迟都不算
+- 用 CLI 输出里的 contextFiles，不要假设文件名
+- 用每个任务的 sourcePath 与 line 更新它精确的复选框
+- 不要把 context 或操作指引当成任务完成的证据
+- 应用相关的项目上下文；与控制性工作流输入冲突时报告冲突
+- 考虑每一条指引；不适用的或相互冲突的，说明原因
+- 不要把运行时上下文或操作指引抄进实施文件或规划产物
+- 保留 CLI 控制的 blocked/ready/all-done 行为与完成判定
+- 生命周期动作只从第 3 步的读取结果里取，绝不用 \`openspec lifecycle actions\`
+- \`lifecycle.before\` 在编辑前处理一次；\`lifecycle.completed\` 在 Apply 实施结束时处理一次（在跟踪任务的 schema 上为 \`state: "all_done"\`，或不跟踪任务的 schema 上完成且未暂停时），受阻或暂停时绝不处理
+- 某动作做什么（包括为取输入而暂停）由它自己的 \`instructions\` 说明
 
-**Fluid Workflow Integration**
+**与流体工作流的结合**
 
-This skill supports the "actions on a change" model:
+本技能支持「对 change 随时动手」的模型：
 
-- **Can be invoked anytime**: Before all artifacts are done (if tasks exist), after partial implementation, interleaved with other actions
-- **Allows artifact updates**: If implementation reveals design issues, suggest updating artifacts - not phase-locked, work fluidly`;
+- **随时可调用**：所有产物完成之前（若任务已存在）、部分实施之后、与其他动作交错进行
+- **允许更新产物**：实施暴露设计问题时，建议更新产物 —— 不锁阶段，灵活推进`;
 }
 
 export function getApplyChangeSkillTemplate(): SkillTemplate {
   return {
     name: 'openspec-apply-change',
-    description: 'Implement tasks from an OpenSpec change. Use when the user wants to start implementing, continue implementation, or work through tasks. Also use when the user says "openspec apply", "opsx apply", or "openspec implement".',
+    description: '实施 OpenSpec change 中的任务。当用户想开始实施、继续实施或逐项推进任务时使用。用户说「openspec apply」「opsx apply」或「openspec implement」时也使用。',
     instructions: getApplyInstructions(),
     license: 'MIT',
     compatibility: 'Requires openspec CLI.',
@@ -236,7 +231,7 @@ export function getApplyChangeSkillTemplate(): SkillTemplate {
 export function getOpsxApplyCommandTemplate(): CommandTemplate {
   return {
     name: 'OPSX: Apply',
-    description: 'Implement tasks from an OpenSpec change (Experimental)',
+    description: '实施 OpenSpec change 中的任务（实验性）',
     category: 'Workflow',
     tags: ['workflow', 'artifacts', 'experimental'],
     content: getApplyInstructions(),

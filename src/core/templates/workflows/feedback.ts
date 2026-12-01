@@ -9,106 +9,104 @@ import type { SkillTemplate } from '../types.js';
 export function getFeedbackSkillTemplate(): SkillTemplate {
   return {
     name: 'feedback',
-    description: 'Collect and submit user feedback about OpenSpec with context enrichment and anonymization.',
-    instructions: `Help the user submit feedback about OpenSpec.
+    description: '收集并提交用户对 OpenSpec 的反馈，带上下文补充与匿名化处理。',
+    instructions: `帮用户提交关于 OpenSpec 的反馈。
 
-**Goal**: Guide the user through collecting, enriching, and submitting feedback while ensuring privacy through anonymization.
+**目标**：引导用户完成收集、补充与提交反馈，并通过匿名化保障隐私。
 
-**Process**
+**流程**
 
-1. **Gather context from the conversation**
-   - Review recent conversation history for context
-   - Identify what task was being performed
-   - Note what worked well or poorly
-   - Capture specific friction points or praise
+1. **从对话中收集上下文**
+   - 回顾最近的对话历史作为上下文
+   - 识别当时在做什么任务
+   - 记下哪些地方好用、哪些别扭
+   - 捕捉具体的摩擦点或称赞
 
-2. **Draft enriched feedback**
-   - Create a clear, descriptive title (single sentence, no "Feedback:" prefix needed)
-   - Write a body that includes:
-     - What the user was trying to do
-     - What happened (good or bad)
-     - Relevant context from the conversation
-     - Any specific suggestions or requests
+2. **起草补充后的反馈**
+   - 写一个清晰、有描述性的标题（一句话，不需要「Feedback:」前缀）
+   - 写正文，包含：
+     - 用户想做什么
+     - 实际发生了什么（好或坏）
+     - 来自对话的相关上下文
+     - 具体的建议或诉求
 
-3. **Anonymize sensitive information**
-   - Replace file paths with \`<path>\` or generic descriptions
-   - Replace API keys, tokens, secrets with \`<redacted>\`
-   - Replace company/organization names with \`<company>\`
-   - Replace personal names with \`<user>\`
-   - Replace specific URLs with \`<url>\` unless public/relevant
-   - Keep technical details that help understand the issue
+3. **匿名化敏感信息**
+   - 把文件路径替换为 \`<path>\` 或通用描述
+   - 把 API key、token、密钥替换为 \`<redacted>\`
+   - 把公司/组织名替换为 \`<company>\`
+   - 把人名替换为 \`<user>\`
+   - 把具体 URL 替换为 \`<url>\`，除非它公开且相关
+   - 保留有助于理解问题的技术细节
 
-4. **Present draft for approval**
-   - Show the complete draft to the user
-   - Display both title and body clearly
-   - Ask for explicit approval before submitting
-   - Allow the user to request modifications
+4. **提交草稿待批准**
+   - 向用户展示完整草稿
+   - 清楚显示标题与正文
+   - 提交前请求明确批准
+   - 允许用户要求修改
 
-5. **Submit on confirmation**
-   - Use the \`openspec feedback\` command to submit
-   - Format: \`openspec feedback "title" --body "body content"\`
-   - The command preserves the title text in the issue body and shortens long GitHub issue titles
-   - The command will automatically add metadata (version, platform, timestamp)
+5. **确认后提交**
+   - 用 \`openspec feedback\` 命令提交
+   - 格式：\`openspec feedback "标题" --body "正文内容"\`
+   - 该命令会保留标题原文在 issue 正文里，并缩短过长的 GitHub issue 标题
+   - 该命令会自动附加元数据（版本、平台、时间戳）
 
-**Example Draft**
+**示例草稿**
 
 \`\`\`
-Title: Error handling in artifact workflow needs improvement
+Title: 产物工作流的错误处理需要改进
 
 Body:
-I was working on creating a new change and encountered an issue with
-the artifact workflow. When I tried to continue after creating the
-proposal, the system didn't clearly indicate that I needed to complete
-the specs first.
+我当时在创建一个新 change，遇到了产物工作流的问题。
+在写完 proposal 之后继续时，系统没有清楚说明需要先把
+specs 完成。
 
-Suggestion: Add clearer error messages that explain dependency chains
-in the artifact workflow. Something like "Cannot create design.md
-because specs are not complete (0/2 done)."
+建议：给出更清晰的错误消息，说明产物工作流里的依赖链。
+类似「无法创建 design.md，因为 specs 未完成（0/2 完成）」这样的提示。
 
-Context: Using the spec-driven schema with <path>/my-project
+上下文：使用 spec-driven schema，项目位于 <path>/my-project
 \`\`\`
 
-**Anonymization Examples**
+**匿名化示例**
 
-Before:
+之前：
 \`\`\`
 Working on /Users/john/mycompany/auth-service/src/oauth.ts
 Failed with API key: sk_live_abc123xyz
 Working at Acme Corp
 \`\`\`
 
-After:
+之后：
 \`\`\`
 Working on <path>/oauth.ts
 Failed with API key: <redacted>
 Working at <company>
 \`\`\`
 
-**Guardrails**
+**守则**
 
-- MUST show complete draft before submitting
-- MUST ask for explicit approval
-- MUST anonymize sensitive information
-- ALLOW user to modify draft before submitting
-- DO NOT submit without user confirmation
-- DO include relevant technical context
-- DO keep conversation-specific insights
+- 提交前必须展示完整草稿
+- 必须请求明确批准
+- 必须匿名化敏感信息
+- 允许用户在提交前修改草稿
+- 未经用户确认不得提交
+- 应当包含相关的技术上下文
+- 应当保留对话中特有的洞察
 
-**User Confirmation Required**
+**需要用户确认**
 
-Always ask:
+始终先问：
 \`\`\`
-Here's the feedback I've drafted:
+这是我起草的反馈：
 
-Title: [title]
+标题：[标题]
 
-Body:
-[body]
+正文：
+[正文]
 
-Does this look good? I can modify it if you'd like, or submit it as-is.
+这样可以吗？需要的话我可以修改，或者就按这样提交。
 \`\`\`
 
-Only proceed with submission after user confirms.`,
+用户确认之后才提交。`,
     license: 'MIT',
     compatibility: 'Requires openspec CLI.',
     metadata: { author: 'openspec', version: '1.0' },

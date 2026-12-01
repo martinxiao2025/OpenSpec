@@ -1,204 +1,206 @@
-# OpenSpec docs: the style guide
+# OpenSpec 文档：风格指南
 
-Structure, voice, tone, and language for OpenSpec's user docs. This file is the primary style authority for the docs tree. The tree's own README owns structure (the page map and which page teaches what); when this file and that README disagree, the README wins. `no-ai-slop` owns the generic slop patterns; this file owns what OpenSpec's docs specifically look and sound like.
+OpenSpec 用户文档的结构、语气、腔调与措辞。本文件是文档树的首要风格权威。文档树自己的 README 管结构（页面地图、哪一页讲什么）；本文件与该 README 冲突时，以 README 为准。通用水分模式归 `no-ai-slop` 管；OpenSpec 文档具体长什么样、听起来什么样，归本文件管。
 
-## Six principles
+## 六条原则
 
-Every rule below applies one of these; when rules collide, the principles decide.
+下面每条规则都是其中某条原则的落地；规则冲突时，由原则裁决。
 
-- **A page is a retrieval surface, not an essay.** The reader arrives mid-task with a question, scans for the answer, and leaves. Structure decides whether they find it; prose only decides how it reads. Structure wins.
-- **The shortest version that answers is the right length, drafted that way from the start.** Expanding a spare page is cheap; cutting a bloated one is a rewrite. Plain words, and the fewest of them: an idea that fits in one line takes one line.
-- **Dumb sentences, smart structure.** Write the obvious sentence: actor, verb, object, stating the literal event ("Running init creates two things in your project"). Never the version that compresses facts in or takes an angle ("Everything init creates is meant to be committed"). If a sentence needs unpacking, it failed.
-- **One job per slot.** A sentence carries one fact (one carrying three hides two). A list intro only announces its list. A section owns one reader question or lookup target. Related facts get their own slot, never a ride in someone else's.
-- **Ground everything in what the reader can verify.** Name things by path, file, or real output: what the reader could match against `ls`. The concept is the gloss, never the name.
-- **No house template.** Shape follows content: inventories get overview-then-expand, sequences get numbered steps, a single idea gets short paragraphs, and reasoning lives in prose. The universal check is the retrievability test, not bullet count.
+- **页面是检索面，不是散文。** 读者是带着问题在任务中途到场的，扫一眼找答案，然后离开。结构决定他们能否找到，文笔只决定读起来顺不顺。结构优先。
+- **能回答问题的版本里最短的那个才是对的长度，而且要从一开始就那样写。** 把空页扩充很便宜；把臃肿页删减等于重写。用平实的话，并尽量少说：一行说得清的想法就写一行。
+- **句子要笨，结构要聪明。** 写显而易见的那句话：主体、动词、宾语，陈述字面发生的事（"运行 init 会在你的项目里创建两样东西"）。绝不用往里压事实、或带角度的版本（"init 创建的一切都应当提交"）。一句话需要拆解才能懂，它就是失败的。
+- **一个槽位只干一件事。** 一句话承载一个事实（一句承载三个，等于藏起两个）。列表前的引言只宣告列表。一节只拥有一个读者问题或一个检索目标。相关事实各自占位，绝不搭别人的车。
+- **一切落在读者能核实的东西上。** 用路径、文件或真实输出去命名：读者能拿它跟 `ls` 对上的东西。概念是注解，绝不能当名字用。
+- **没有固定模板。** 形态跟着内容走：清单类先总览后展开，有序操作给编号步骤，单个想法给短段落，推理用散文。通用检查是可检索性测试，不是要点数量。
 
-## The retrievability test
+## 可检索性测试
 
-Name the questions or exact product terms a reader would bring to the section ("does init touch `.gitignore`?", "how do I add a tool later?", `generates`). Each answer or term must be findable by scanning, heading to anchor to fact, without reading paragraphs. If finding a fact means reading sentences, restructure; prose that passes needs no bullets, and no amount of bullets saves a section that fails.
+列出读者会带进这一节的问题或确切产品术语（"init 会动 `.gitignore` 吗？"、"以后怎么加一个工具？"、`generates`）。每个答案或术语都必须能靠扫读找到，从标题到锚点到事实，不用读段落。若找某个事实得读句子，就重构；通过测试的散文不需要要点，而要点再多也救不了一节失败的散文。
 
-## The shortest draft
+## 最短草稿
 
-Brevity happens at drafting time, not review. A page that needs heavy cutting in review gets rewritten, and a rewrite costs more than writing it spare the first time. Start from the shortest version that answers and expand only where a real reader question goes unanswered.
+简洁发生在起草时，不发生在评审时。需要在评审时大删的页面会被重写，而重写的成本高于第一次就写空。从能回答的最短版本开始，只在真实的读者问题没被回答处扩充。
 
-Every slot is earned before it's written:
+每个槽位在写之前都要先挣到位置：
 
-- **The unit**: it answers a reader question or documents a lookup target, or it doesn't go in. Tight prose on the wrong scope is still the wrong scope.
-- **The sentence**: would any reader come back for it? If not, it spends attention without buying anything; don't write it.
-- **The depth**: an edge case or rationale most readers skip goes behind a link to its canonical page, not inline. The docs keep the depth; this page doesn't charge every reader for it.
-- **The payload**: the command, the real output, the failure and its fix stay whole. Spare means no wind-up and no commentary, never fewer facts.
+- **单元**：它回答一个读者问题，或记录一个检索目标，否则不进。范围选错时，再紧的散文也还是错的范围。
+- **句子**：会有读者回头找它吗？不会，它就只是在消耗注意力而换不来东西；不要写。
+- **深度**：大多数读者会跳过的边缘情况或理由，放到指向其正典页面的链接后面，不要内联。文档保留深度；本页不让每个读者为它付费。
+- **干货**：命令、真实输出、失败与修法保持完整。空意味着没有铺垫、没有点评，绝不是更少的事实。
 
-The glance test is the backstop, not the method. Scroll the rendered page and read it as shapes: short units, air between anchors, no screen-filling block of anything. A page that looks like work loses its reader before the first sentence; if yours does, something above got in without earning its slot. For table or layout changes, check both desktop and narrow widths; the Markdown source can't show cramped columns, poor wrapping, or horizontal scrolling.
+一眼观感测试是兜底，不是方法。滚一遍渲染后的页面，把它当成形状来读：单元短、锚点之间有留白、没有占满屏幕的任何块。看起来像一堆活儿的页面，在读到第一句之前就失去读者；你的页面若也这样，说明上面有东西没挣到位置就进来了。表格或版式改动要同时看桌面宽度和窄宽度；Markdown 源码看不出拥挤的列、糟糕的折行或横向滚动。
 
-## Shape of a section
+## 一节的形态
 
-- **Answer first**: open with the command, the inventory, or the fact in one line. Context and rationale come after, never first.
-- **Inventory, then expand**: when a section covers several things (what init installs, what an uninstall leaves behind), open with a list naming every item in one line each, then expand each in its own unit after the list (a subsection or bold lead-in).
-- **The overview only names**: a count ("two things:") is not an inventory, and expansion never happens inline in the list; the reader sees the whole footprint, then the detail.
-- **Place first, meaning second**: name each on-disk item by its path or folder ("an `openspec/` folder at the repo root"), never by concept alone ("the planning folder"). The concept gloss can wait for the item's expansion. When a location varies (per tool, per OS), anchor it with a real folder or two ("`.agents/`, `.claude/`") and link the full list.
-- **Core before nuance**: inside every unit, the answer, then what to expect, then edge cases last. A reader who stops early still leaves with the core.
-- **One unit per target**: task pages separate different reader questions. Reference pages separate different product elements when readers look them up independently. Two facts with different targets get separate units, even when one elegant sentence could join them.
+- **答案先行**：用命令、清单或一句话的事实开场。背景和理由放在后面，绝不先来。
+- **先清单，再展开**：一节覆盖好几样东西时（init 装了什么、卸载后留下什么），先用一个列表逐条点名、每条一行，然后在列表之后各自展开（一个小节或加粗引导语）。
+- **总览只负责点名**：一个计数（"两样东西："）不是清单，展开绝不内联在列表里；读者先看到完整足迹，再看细节。
+- **位置先于含义**：每个磁盘上的东西用它的路径或目录命名（"仓库根部的 `openspec/` 目录"），绝不只用概念（"规划目录"）。概念注解可以等该条目展开时再给。位置会变时（按工具、按系统），用一两个真实目录锚定（"`.agents/`、`.claude/`"），并链接完整列表。
+- **核心先于细微**：每个单元内部，先答案，再预期，边缘情况最后。提前停下的读者也带着核心离开。
+- **一个目标一个单元**：任务页区分不同的读者问题。参考页在读者会独立查阅时区分不同的产品元素。目标不同的两个事实各占一个单元，哪怕一句优雅的话就能把它们连起来。
 
-## Scan anchors
+## 扫读锚点
 
-Every load-bearing fact sits on an anchor: something the eye lands on without reading. A fact a reader might come back for never lives only in the middle of a paragraph. The anchors these docs use:
+每个承重事实都落在锚点上：眼睛不用读就能落到的位置。读者可能回头找的事实，绝不只活在段落中间。这些文档使用的锚点：
 
-- Code fences, for commands and real output.
-- Numbered steps with bold lead-ins (`**1. Remove the package.**`) for multi-step tasks.
-- `**Term**: fact` bullets for options, properties, and locations.
-- Tables, when several items share the same attributes (mostly reference pages).
-- File trees with inline annotations for layouts.
+- 代码围栏，放命令和真实输出。
+- 带加粗引导语的编号步骤（`**1. 移除该包。**`），用于多步骤任务。
+- `**术语**：事实` 形式的要点，用于选项、属性、位置。
+- 表格，用于多个条目共享同一组属性时（多见于参考页）。
+- 带内联注释的目录树，用于版式。
 
-A full screen of content with no anchor is a wall, even when every sentence in it is true.
+整屏内容没有一个锚点就是一堵墙，哪怕每句都真。
 
-## Choosing the shape
+## 选形态
 
-No house template: facts go on anchors (enumerable content defaults to a list or table); explanation, reasoning, and judgment go in prose. The content picks the form:
+没有固定模板：事实落在锚点上（可枚举内容默认给列表或表格）；解释、推理和判断用散文。内容自己选形态：
 
-- **Sequences**: numbered steps, one bounded action each. Numbers mean order of execution; an inventory of things takes bullets, never numbers. Restate any value a step needs rather than pointing back three steps.
-- **Options, properties, locations**: `**Term**: fact` bullets.
-- **Items sharing the same attributes**: a table.
-- **A single idea** (why a store is worth it, what sync treats as drift): a couple of short paragraphs; that is the right shape.
-- **Connected reasoning**: a paragraph. Shredding a thought into fragments makes it harder to read, not easier; a bullet list of full explanatory sentences is a paragraph in costume, so write the paragraph.
+- **有序操作**：编号步骤，每步一个受限动作。编号表示执行顺序；罗列东西用要点，绝不用编号。步骤需要的值要在该步重申，不要回指三步之前。
+- **选项、属性、位置**：`**术语**：事实` 形式的要点。
+- **共享同一组属性的条目**：表格。
+- **单个想法**（为什么值得用某个 store、sync 把什么当作漂移）：两三段短段落；这才是对的形态。
+- **连贯的推理**：一段话。把想法切碎成片段只会更难读，不会更容易；用完整解释句组成的要点列表，是套着要点外衣的段落，那就直接写段落。
 
-Across every form:
+跨所有形态：
 
-- Cap lists at about five items. Longer than that, split by priority: common path first, edge cases into their own list or a linked page.
-- Keep items parallel: same internal order (name, fact, catch, link), same grammatical shape. Repetition across items is what makes scanning work; never vary structure between items for the sake of the prose.
-- Uniformity is right when the content is uniform (a reference table, an install matrix). When every section on a varied page resolves to the same pattern, some of those lists are disguised paragraphs.
+- 列表控制在五条左右。超过就按优先级拆：常见路径在前，边缘情况单独成列或另起链接页。
+- 条目保持平行：相同的内部顺序（名称、事实、坑、链接），相同的语法形态。条目间的重复正是扫读成立的原因；绝不要为了文采在条目之间变换结构。
+- 内容统一时，统一就是对的（参考表格、安装矩阵）。在一个内容多样的页面上，如果每节都归结成同一种模式，那其中一些列表就是伪装成列表的段落。
 
-## Prose budget
+## 散文预算
 
-Paragraphs are glue between anchors, not containers for facts.
+段落是锚点之间的胶水，不是事实的容器。
 
-- One to three lines. Three is the ceiling; a glue line between two anchors is often enough.
-- The list intro has exactly one job: say what the list is ("Running init creates two things in your project:"). Never spend that slot on a different fact, however related; it gets its own line after the list.
-- Parentheses and semicolon riders are for true asides only (a version caveat, a pointer). If a reader might return for the fact, it gets its own anchor.
-- A section that is mostly paragraphs is misshaped, unless the page is genuinely conceptual (Concepts, explanations of the model). Even there, front-load each paragraph and leave air between them.
+- 一到三行。三行是上限；两个锚点之间一句胶水往往就够了。
+- 列表引言只有一个职责：说清这个列表是什么（"运行 init 会在你的项目里创建两样东西："）。绝不要把这个槽位花在别的事实上，无论多相关；列表之后另起一行给它。
+- 括号和分号附带语只用于真正的旁白（版本提醒、指路）。读者可能回头找的事实，就给它自己的锚点。
+- 以段落为主的一节是形态错了，除非这页确实是概念性的（Concepts、模型解释）。即便在那里，也要每段前置重点，并在段落之间留白。
 
-## Sentences
+## 句子
 
-- Short sentences, active voice. Default subject is "you" or the tool by name.
-- No preamble. The first sentence of any unit states the thing itself, never wind-up ("Before we get into...", "It's worth understanding that...").
-- No em dashes anywhere in these docs. Use a colon, a comma, parentheses, or two sentences.
-- Write the sentence you would say out loud. A draft that splices clauses with semicolons or colon-stacked fragments ("different documents: fewer of them, different names, different structure") gets rewritten as the spoken version ("when you want these to be different documents, whether that means fewer of them, different names, or a different structure"). Colons still introduce lists, fences, and labels. They don't splice prose.
-- Contractions are fine ("you're set", "doesn't come along"). These docs talk, they don't proclaim.
-- Inside narrative paragraphs, vary sentence length so the prose doesn't read staccato. Paragraphs only; list items stay parallel even when the cadence repeats.
+- 短句，主动语态。默认主语是"你"，或直接点名工具。
+- 不要开场铺垫。任何单元的第一句都陈述那件事本身，绝不预热（"在开始之前……"、"值得理解的是……"）。
+- 这些文档里任何地方都不用破折号。用冒号、逗号、括号，或拆成两句。
+- 写你会说出口的那句话。用分号拼从句、用冒号叠碎片的草稿（"不同的文档：更少的数量、不同的名字、不同的结构"），就改写成口语版本（"当你希望它们是不同的文档时，无论是数量更少、名字不同，还是结构不同"）。冒号仍可以引出列表、围栏和标签。它们不拼接散文。
+- 可以用口语缩写（"你就妥了"、"它不会跟着来"）。这些文档在说话，不在宣告。
+- 在叙述段落内部变换句长，免得读起来一顿一顿。只在段落里；要点条目保持平行，哪怕节奏重复。
 
-## Voice
+## 腔调
 
-The narrator is a colleague who has run every command on the page, hit the failure modes personally, and is telling you what they know. Not a marketer, not a tutorial host, not a manual.
+叙述者是一位把页面里每条命令都跑过、亲自踩过各种失败模式、现在把知道的告诉你的同事。不是营销，不是教程主持，不是说明书。
 
-- Calm and specific. The reader wants the fact, the command, and the catch, in that order.
-- Confidence comes from precision, not emphasis. Never "very", "extremely", "critical", bold-for-importance, or exclamation marks.
-- Plain judgment is welcome. The docs may tell the reader what to do and what to skip: "The `openspec/` folder: pause first."
-- Address the reader as "you". OpenSpec, the CLI, and init do things. "We" appears only for project decisions ("we say skills"), never as a tour guide.
-- Dry beats chirpy. No cheerleading, no apologizing, no drama around failures. A failure is a fact with a fix.
+- 冷静而具体。读者要的是事实、命令和坑，按这个顺序。
+- 信心来自精确，不来自强调。绝不用"非常"、"极其"、"关键"，不为强调而加粗，也不用感叹号。
+- 平实的判断是受欢迎的。文档可以告诉读者做什么、跳过什么："`openspec/` 目录：先放一放。"
+- 称呼读者用"你"。OpenSpec、CLI 和 init 做事。"我们"只用于项目决定（"我们称之为 skills"），绝不用来做导游。
+- 干胜过嗨。没有打气，没有道歉，失败周围没有戏剧性。失败就是一个带修法的事实。
 
-## Structure and tone by page type
+## 按页面类型调整结构与温度
 
-Same voice everywhere; structure and temperature shift:
+腔调处处相同；结构与温度会变：
 
-- **Start pages**: numbered steps and short units, nothing assumed, every step ends in something visible. Warmest the docs get, which is still plain.
-- **Guides**: peer to peer, skip re-orientation. The judgment calls are the reason guides exist; put them on anchors so they scan.
-- **Reference**: mirror the product, use its exact names as anchors, and cover the contract without compressing it. Tables and fragments are common, but scan speed decides the shape. No motivation or persuasion; the reader is here to look something up and leave.
-- **Troubleshooting**: symptom, cause, fix, in that order, one unit per symptom. Name the error the reader sees. Never "you may notice" or "sometimes it can happen that".
+- **入门页**：编号步骤和短单元，不预设任何知识，每一步都以某件可见的东西收尾。这是文档最热的地方，但仍然平实。
+- **指南**：平级对话，跳过重新定向。判断取舍正是指南存在的理由；把它们放到锚点上，让它们可扫读。
+- **参考**：镜像产品，用它的确切名称当锚点，覆盖契约而不压缩它。表格和碎片很常见，但扫读速度决定形态。没有动机说明，没有说服；读者是来查东西然后走的。
+- **故障排查**：现象、原因、修法，按此顺序，一个现象一个单元。点名读者看到的错误。绝不用"你可能会注意到"或"有时会出现这样的情况"。
 
-Guides and Customize pages share one skeleton: a one-line what, a link to the Quickstart (never a recap), the 80% path, then Advanced. The exception is the concepts page, which is an explanation, not a task guide; its shape follows its concerns.
+指南与 Customize 页面共享一个骨架：一行说清是什么，一个指向快速上手的链接（绝不重复内容），80% 的主路径，然后是进阶。例外是概念页，它是解释，不是任务指南；它的形态跟着它要处理的问题走。
 
-## Reference pages
+<a id="reference-pages"></a>
 
-Reference describes the product for a reader who is already working with it. The outline follows the machinery: file, block, field; command group, command, option; object, property, value. Use the product's exact names as headings when readers will search for those names. Reader-question headings belong to task pages unless the question itself is the established lookup term.
+## 参考页
 
-Cover the full contract without packing several facts into one sentence, cell, or paragraph.
+参考页面向已经在使用产品的读者，描述产品。大纲跟着机器结构走：文件、区块、字段；命令组、命令、选项；对象、属性、取值。读者会去搜那些名字时，就用产品的确切名称当标题。读者问题式的标题属于任务页，除非那个问题本身就是公认的检索词。
 
-### Draft the contract first
+覆盖完整契约，但不要把多个事实塞进一句话、一个单元格或一段话。
 
-Before writing prose:
+### 先起草契约
 
-1. Inventory the product elements from source.
-2. Arrange them in the same hierarchy as the product.
-3. Write the smallest complete contract for each element.
-4. Expand only the elements whose behavior needs more room.
-5. Add examples that illustrate one rule at a time.
-6. Audit defaults, constraints, failures, ignored input, and validation gaps.
+写正文之前：
 
-For each field, option, command, or file, record the identity facts that apply:
+1. 从源码清点产品元素。
+2. 按产品本身的层级排布它们。
+3. 为每个元素写最小但完整的契约。
+4. 只对行为需要更多篇幅的元素展开。
+5. 加示例，每个示例只说明一条规则。
+6. 审计默认值、约束、失败、被忽略的输入和校验盲区。
 
-- Exact name and syntax
-- Type or accepted values
-- Required state and default
-- Scope, location, or base path
+对每个字段、选项、命令或文件，记录适用的身份事实：
 
-Then record the behavior facts that apply:
+- 确切名称与语法
+- 类型或可接受取值
+- 必需状态与默认值
+- 作用域、位置或基础路径
 
-- Behavior and side effects
-- Constraints
-- Failure and ignored-input behavior
-- What validation catches and misses
+然后记录适用的行为事实：
 
-Don't create empty sections or table columns for facts that don't apply.
+- 行为与副作用
+- 约束
+- 失败与忽略输入的行为
+- 校验能抓到什么、会漏什么
 
-### Inventory, then expand
+不为不适用的东西造空小节或空表格列。
 
-Open with a complete table or list. Expand an item below the inventory only when its behavior can't fit cleanly in the overview. Put the expansion under the item's exact name so the table of contents works as an index.
+### 先清单，再展开
 
-For field and option references, `Field | Contract` is the safe table shape when definitions need sentences. Add more columns only when every cell is short and comparable. If columns split one coherent definition into fragments or wrap badly at a narrow width, use fewer columns or move the detail below the inventory.
+先用完整的表格或列表开场。只有当某个条目的行为无法干净地放进总览时，才在清单下面展开它。展开放在该条目的确切名称下，让目录能当索引用。
 
-### Examples and edge cases
+字段与选项参考里，定义需要成句时，`字段 | 契约` 是安全的表格形态。只有每个单元格都短且可比时才加列。若列会把一个连贯的定义切碎，或在窄宽度下折行难看，就用更少的列，或把细节移到清单下面。
 
-An example illustrates one mapping, rule, or result. It doesn't become a sequence the reader follows or a narrative about completing a task. A complete example may follow the contract when seeing the elements together helps lookup.
+### 示例与边缘情况
 
-Put the concrete default path or value in the primary slot. Put environment variables and uncommon overrides afterward.
+一个示例说明一处映射、一条规则或一个结果。它不会变成读者要照着走的操作序列，也不会变成完成任务的叙述。当把元素放在一起看有助于查阅时，完整示例可以跟在契约后面。
 
-State the observable consequence of a limit. If OpenSpec ignores a misspelled field, say that validation passes and the field has no effect. If a value falls back, name the value OpenSpec uses.
+主槽位放具体的默认路径或取值。环境变量和不常见的覆盖放在其后。
 
-## Two surfaces
+把限制的可观察后果说出来。OpenSpec 忽略拼错的字段时，就写校验会通过、该字段没有效果。某个值会回退时，点名 OpenSpec 实际使用的取值。
 
-OpenSpec spans the terminal and the AI chat, and readers mix them up. Label every snippet:
+## 两个界面
+
+OpenSpec 横跨终端和 AI 对话，读者会把两者搞混。给每个片段贴标签：
 
 ```
-In your terminal:
+在你的终端里：
   openspec init
 
-In your AI chat:
+在你的 AI 对话里：
   /opsx:propose add-rate-limit
 ```
 
-Where the reader could doubt it worked (a fresh install, a first run, a command with no output of its own), end with the concrete success signal: the line the command prints, the file that now exists, what the agent says next. Where the outcome is obvious, stop; an unneeded success line is noise.
+读者可能怀疑它是否生效的地方（全新安装、首次运行、本身没有输出的命令），以具体的成功信号收尾：命令打印的那一行、现在存在的那个文件、agent 接下来会说的话。结果显而易见的地方就停；多余的成功句就是噪音。
 
-## Authoring mechanics
+## 写作机制
 
-Pages are plain markdown; GitHub and the site both render them. JSX components (`<Callout>`, `<Tabs>`, `<details>`) don't render; never use them.
+页面是纯 Markdown；GitHub 和站点都会渲染它们。JSX 组件（`<Callout>`、`<Tabs>`、`<details>`）不会被渲染；绝不要用。
 
-- **Install commands**: write the global npm command once, in a fence whose language is `npm`; the site renders it as npm/pnpm/yarn/bun tabs with a copy button per tab (`remarkNpm` in `website/source.config.ts`, which also persists the reader's choice across blocks). On GitHub the fence degrades to the plain npm command.
-- **Callouts**: GitHub-style blockquote alerts (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`); GitHub styles them natively and the site renders them as callouts (`remarkGfmAlert` in `website/lib/remark-gfm-alert.ts`). Never place one directly under the page title: the sync lifts the leading blockquote into the page description.
+- **安装命令**：全局 npm 命令只写一次，放在语言为 `npm` 的围栏里；站点会把它渲染成 npm/pnpm/yarn/bun 的标签页，每页带复制按钮（`website/source.config.ts` 里的 `remarkNpm`，它还会跨代码块记住读者的选择）。在 GitHub 上该围栏退化为纯 npm 命令。
+- **提示块**：用 GitHub 风格的引用警示（`> [!NOTE]`、`> [!TIP]`、`> [!IMPORTANT]`、`> [!WARNING]`、`> [!CAUTION]`）；GitHub 原生给它们上样式，站点把它们渲染成提示块（`website/lib/remark-gfm-alert.ts` 里的 `remarkGfmAlert`）。绝不要把提示块放在页面标题正下方：同步会把开头那个引用块抬成页面描述。
 
-## What earns a developer's trust
+## 什么能赢得开发者的信任
 
-- Show the real command and its real output, trimmed honestly. A retouched output is a lie the reader catches on their first run.
-- No hype and no comfort adjectives: easy, simple, just, powerful, seamless, robust. Three lines that show the thing beat any adjective about it.
-- State limits plainly. A named limitation builds more trust than praise: "Your assistant does need to be able to run shell commands; a few IDE integrations can't."
-- Don't generalize. Where you're tempted to write what OpenSpec "helps" with, write what actually happens: which file appears, what the diff shows, what the agent does next.
-- Don't define what you can show. An unfamiliar term whose instances explain themselves (the workflow list: propose, explore, apply...) is introduced by showing the instances with one-phrase glosses; the abstraction can wait.
-- Exact names: flags, paths, config keys, and versions as they exist in source, linked to their canonical page on first use.
+- 展示真实命令和它的真实输出，诚实地裁剪。修饰过的输出是谎言，读者第一次运行就会抓到。
+- 不要炒作，不要安慰性形容词：easy、simple、just、powerful、seamless、robust。三行展示实物的文字，胜过任何形容它的词。
+- 平实地说限制。点名的限制比夸赞更能建立信任："你的助手确实需要能跑 shell 命令；少数 IDE 集成做不到。"
+- 不要泛化。你想写 OpenSpec"有助于"什么的地方，改写成实际发生的事：哪个文件出现、diff 显示什么、agent 接下来做什么。
+- 能展示的就不要下定义。一个陌生术语，如果它的实例本身就能说明它（工作流清单：propose、explore、apply……），就用实例加一句短语注解来引入；抽象可以等。
+- 确切名称：旗标、路径、配置键和版本，都与源码中一致，首次出现时链接到其正典页面。
 
-## Naming and terms
+## 命名与术语
 
-- One term per concept, the glossary's term if the tree has one; today that means "skills", never "slash commands".
-- No invented taxonomy. Product terms (spec, change, delta, profile, store) name real things; use them freely. Any other organizing word in a heading or goal ("layers", "levers", "pillars") must pass one test: would a reader use it to ask their own question? If not, write the reader's question or the plain enumeration ("What you can customize", never "The three layers").
-- Examples invoke workflows by skill: the ask that triggers it ("ask your agent to propose a change") or the skill's name (`openspec-propose`), which is the same in every tool. A command spelling (`/opsx:propose`) appears only as a labeled per-tool example, never as the generic instruction; commands are headed for deprecation and their spellings vary per tool.
-- Prefer the shared `.agents/` folder in file-path examples; a tool-specific folder (`.claude/`) appears only when the example is about that tool.
-- Headings lead with a verb when the section is something the reader does ("Initialize your project"). Found content takes a plain noun phrase ("Install methods"). Never a vague verb ("Understand it") and never a pun.
-- If the page carries a one-line job statement under the title (docs-lab uses a `>` blockquote the site lifts into the page description), keep it plain, concrete, and true of the finished page.
+- 一个概念一个词，文档树有词表就用词表里的词；目前这意味着统一叫"skills"，绝不叫"slash commands"。
+- 不要自造分类。产品术语（spec、change、delta、profile、store）命名真实存在的东西，可以放心用。标题或目标句里其他任何组织性词（"层"、"杠杆"、"支柱"）都必须过一道测试：读者会用它来问自己的问题吗？不会，就写读者的问题或平实的罗列（"你能自定义什么"，绝不写"三个层次"）。
+- 示例用技能名来提工作流：触发它的那句请求（"让你的 agent 提议一个 change"），或技能名（`openspec-propose`），后者在每个工具里都一样。命令写法（`/opsx:propose`）只作为标注过的按工具示例出现，绝不作为通用指令；命令正走向废弃，且写法因工具而异。
+- 文件路径示例里优先用共享的 `.agents/` 目录；工具专属目录（`.claude/`）只在示例就是关于该工具时出现。
+- 小节是读者要做的动作时，标题以动词开头（"初始化你的项目"）。查阅类内容用平实的名词短语（"安装方式"）。绝不用含糊动词（"理解它"），也绝不用双关。
+- 若页面在标题下带一句职责说明（docs-lab 用 `>` 引用块，站点会抬成页面描述），保持它平实、具体，并与完成后的页面相符。
 
-## One canonical home
+## 一个正典归属
 
-A fact lives on exactly one page; everywhere else links to it. A second copy is a future contradiction. The tree's README says which page owns what; when in doubt, link.
+一个事实只住在恰好一个页面；其他地方都链接过去。第二份拷贝就是未来的矛盾。文档树的 README 说明哪一页拥有什么；拿不准时就链接。
 
-## Exemplars
+## 范例
 
-When unsure how something should scan or sound, match these:
+拿不准某处该怎么扫读、该怎么发声时，对齐这些：
 
-- `docs-lab/start/setup.md`: section shape, inventory-then-expand, enumerable facts on bullets.
-- `docs-lab/start/installation.md`, the Uninstalling section: multi-step tasks with bold numbered lead-ins.
+- `docs-lab/start/setup.md`：小节形态、先清单再展开、可枚举事实落在要点上。
+- `docs-lab/start/installation.md` 的卸载一节：带加粗编号引导语的多步骤任务。

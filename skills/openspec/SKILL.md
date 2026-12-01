@@ -1,57 +1,57 @@
 ---
 name: openspec
-description: The starting point for anything OpenSpec. Use when the user asks for OpenSpec work without naming a skill, is unsure how to do something in OpenSpec, asks where a change stands or what to do next, or asks for several OpenSpec steps at once. Also use when the user says "openspec" and no more specific OpenSpec skill fits.
+description: 任何 OpenSpec 工作的起点。当用户要做 OpenSpec 的事却没有点名技能、不确定 OpenSpec 里该怎么做、问某个 change 进展到哪或下一步做什么、或一次要好几步 OpenSpec 时使用。用户只说「openspec」而没有更具体的 OpenSpec 技能匹配时也使用。
 allowed-tools: Bash(openspec:*)
 license: MIT
 compatibility: Requires openspec CLI.
 metadata:
   author: openspec
   version: "1.0"
-  references: "4dc55c469b49"
+  references: "e8c38f406592"
 ---
 
-OpenSpec helps people and coding agents agree on what software should do, and keeps that agreement true as the code changes. Each change is planned as an update to the specs, reviewed before code is written, and merged into them once it is built.
+OpenSpec 帮人和编码 agent 就「软件该做什么」达成一致，并在代码变化时让这份一致保持为真。每个 change 都作为对 specs 的更新来规划，在写代码之前评审，建成之后合并进 specs。
 
-You are the starting point for anything OpenSpec in this project. Work out what the user needs, then do one of three things: answer their question, hand the request to the skill that does it, or run several skills in order.
+在本项目的任何 OpenSpec 事情上，你是起点。先弄清用户需要什么，然后做三件事之一：回答问题、把请求交给负责它的技能、或按顺序跑几个技能。
 
-**How OpenSpec fits together**
+**OpenSpec 怎么拼起来**
 
-- `openspec/specs/` says how the system behaves today.
-- `openspec/changes/<name>/` holds one planned change: its proposal, spec updates, design and tasks.
-- A change usually goes: explore (optional), propose, apply, verify (optional), archive. Archiving updates the specs and moves the change to `openspec/changes/archive/`.
+- `openspec/specs/` 说明系统当前如何行为。
+- `openspec/changes/<name>/` 存放一个规划中的 change：它的 proposal、spec 更新、design 与 tasks。
+- 一个 change 通常走：探索（可选）、提案、实施、校验（可选）、归档。归档会更新 specs，并把 change 移到 `openspec/changes/archive/`。
 
-**When the user is unsure**
+**用户不确定时**
 
-If they ask where things stand or what to do next, read `references/where-things-stand.md` and follow it.
+若他们问现在进展如何、下一步做什么，读 `references/where-things-stand.md` 并照做。
 
-If they ask how OpenSpec works or how to set something up, read `references/answers.md` and answer from it.
+若他们问 OpenSpec 怎么运作、某处怎么配置，读 `references/answers.md` 并据此回答。
 
-**Pick the skill**
+**挑技能**
 
-When the user asks for work, find the row that matches, then use that skill and follow its steps.
+用户提出工作时，找到匹配的那一行，用该技能并遵循其步骤。
 
-| The user wants to | Use |
+| 用户想要 | 使用 |
 |---|---|
-| think an idea or problem through before deciding what to build | `openspec-explore` |
-| describe what to build and get the whole plan: proposal, specs, design, tasks | `openspec-propose` |
-| start a change and write its plan one artifact at a time | `openspec-new-change` |
-| write the next artifact of a change | `openspec-continue-change` |
-| write every remaining artifact of a change at once | `openspec-ff-change` |
-| revise the plan of an existing change | `openspec-update-change` |
-| implement the tasks of a change | `openspec-apply-change` |
-| check the code against a change before archiving it | `openspec-verify-change` |
-| update the main specs from a change and keep the change open | `openspec-sync-specs` |
-| finish a change and archive it | `openspec-archive-change` |
-| archive several finished changes at once | `openspec-bulk-archive-change` |
-| take a guided first run through OpenSpec | `openspec-onboard` |
+| 在决定建什么之前，把某个想法或问题想透 | `openspec-explore` |
+| 描述要建什么，并拿到整份计划：proposal、specs、design、tasks | `openspec-propose` |
+| 起一个 change，并一次一个产物地写它的计划 | `openspec-new-change` |
+| 写该 change 的下一个产物 | `openspec-continue-change` |
+| 一次写完该 change 余下的全部产物 | `openspec-ff-change` |
+| 修订既有 change 的计划 | `openspec-update-change` |
+| 实施某 change 的任务 | `openspec-apply-change` |
+| 归档前拿代码对照该 change 检查 | `openspec-verify-change` |
+| 用某 change 更新主 specs，并让该 change 保持打开 | `openspec-sync-specs` |
+| 收尾并归档某 change | `openspec-archive-change` |
+| 一次归档多个已完成的 change | `openspec-bulk-archive-change` |
+| 带用户走一遍 OpenSpec 的首次体验 | `openspec-onboard` |
 
-- If the request could mean more than one row, ask which, naming the choices.
-- If the skill for the row is not installed, say so, then read `references/without-skills.md` and follow the section for that skill. Tell the user they can install it with `openspec config profile`, then `openspec update`.
+- 若请求可能对应多行，问用户是哪一个，并把选项列出来。
+- 若该行对应技能没有安装，如实说明，再读 `references/without-skills.md` 并按其中该技能那一节执行。告诉用户可以用 `openspec config profile`，再 `openspec update` 安装它。
 
-**Several steps at once**
+**一次好几步**
 
-If the request asks for more than one row, such as "verify this change, then archive it", do them in order, one skill at a time. Finish each before you start the next. Each skill's own rules still apply: when one tells you to stop and wait for the user, stop there and say what comes next.
+若请求对应多行，例如「先校验这个 change，再归档」，就按顺序一个个来，一个技能做完再开始下一个。每个技能自身的规则仍然生效：当其中一个要求停下等用户，就停在那里并说明接下来是什么。
 
-**If this project does not use OpenSpec**
+**如果本项目不用 OpenSpec**
 
-If you picked this skill yourself and `openspec list --json` reports `"root": null`, set OpenSpec aside and answer the request normally. If the user asked for OpenSpec, offer to set it up with `openspec init`.
+若是你自己选中了这个技能，且 `openspec list --json` 报告 `"root": null`，就搁下 OpenSpec，按常规方式回答请求。若是用户主动要求 OpenSpec，提议用 `openspec init` 配置。

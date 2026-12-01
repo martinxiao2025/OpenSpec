@@ -1,6 +1,6 @@
 ---
 name: openspec-update-change
-description: Update an OpenSpec change by revising its existing planning artifacts and keeping them coherent with one another. Use when the user wants to revise a change's plan, fold new decisions into it, or reconcile its artifacts after an edit. Also use when the user says "openspec update change" or "opsx update". If the user means the openspec update CLI command, which refreshes generated files, run that command instead. Never edits code.
+description: 更新某个 OpenSpec change：修订它既有的规划产物，并让它们彼此保持一致。当用户想改某个 change 的计划、把新决定并进去、或在某次编辑后让各产物重新对齐时使用。用户说「openspec update change」或「opsx update」时也使用。若用户指的是刷新生成文件的 openspec update CLI 命令，则改为运行那条命令。绝不改代码。
 allowed-tools: Bash(openspec:*)
 license: MIT
 compatibility: Requires openspec CLI.
@@ -9,100 +9,100 @@ metadata:
   version: "1.0"
 ---
 
-Revise a change's existing planning artifacts and keep them coherent. Never edit code.
+修订某个 change 的既有规划产物，并让它们保持一致。绝不改代码。
 
-**Store selection:** If the user names a store (a store is a standalone OpenSpec repo registered on this machine) or the work lives in one, run `openspec store list --json` to discover registered store ids, then pass `--store <id>` on the commands that read or write specs and changes (`new change`, `status`, `instructions`, `lifecycle actions`, `list`, `show`, `validate`, `archive`, `doctor`, `context`, `schemas`, `view`). Once selected, treat `--store <id>` as sticky for the rest of the workflow. Every unscoped example of those commands below is shorthand: before running it, append the flag. For example, run `openspec status --change "<name>" --json --store "<id>"`, not the unscoped form shown below. Other commands do not take the flag. Hints printed by commands already carry the flag; keep it on follow-ups. Without a store, commands act on the nearest local `openspec/` root.
+**Store 选择：** 如果用户点名了某个 store（store 是本机已注册的独立 OpenSpec repo），或工作就住在其中，先运行 `openspec store list --json` 发现已注册的 store id，然后在读写 specs 与 changes 的命令（`new change`、`status`、`instructions`、`lifecycle actions`、`list`、`show`、`validate`、`archive`、`doctor`、`context`、`schemas`、`view`）上带 `--store <id>`。一旦选定，在本工作流余下的部分把 `--store <id>` 视为粘性参数。下文这些命令所有不带范围的示例都是简写：运行之前先补上该参数。例如运行 `openspec status --change "<name>" --json --store "<id>"`，而不是下面展示的不带范围形式。其他命令不接受该参数。命令打印的提示已经带着它；在后续命令里继续保留。没有 store 时，命令作用于最近的本地 `openspec/` 根。
 
-**Project check:** These steps expect a project that already uses OpenSpec. Before the first step that writes anything (`new change`, `archive`, `sync specs`, or authoring an artifact file), confirm the project has a root: run `openspec list --json` (with `--store <id>` when a store is selected, since the store is then the root) and read `root`. A root object means the project is set up. `"root": null` means it is not - there is no `openspec/` directory here, and a write such as `openspec new change` would create one as a side effect. The command also exits non-zero, which is that answer rather than a broken CLI, so read the JSON instead of retrying or working around it.
+**项目检查：** 这些步骤假定项目已经在用 OpenSpec。在第一个会写入任何东西的步骤（`new change`、`archive`、`sync specs`，或撰写产物文件）之前，先确认项目有根：运行 `openspec list --json`（已选中 store 时带 `--store <id>`，此时 store 就是根）并读取 `root`。有 root 对象说明项目已配置；`"root": null` 说明没有 —— 这里不存在 `openspec/` 目录，`openspec new change` 这类写入会顺手造一个出来。该命令同时以非零退出，这是它在回答问题而不是 CLI 坏了，所以请读 JSON，而不是重试或绕开。
 
-One `"root": null` is not about setup: when a `status` error message starts with `Declared in` or `Invalid store declaration in` and names this project's `openspec/config.yaml` (or `config.yml`), the project does use OpenSpec through a store it declares, which this machine cannot resolve (the store is not registered, or the `store:` line is malformed). Do not treat it as uninitialized and skip the branches below: stop before writing and show the user that error's `message` and `fix`.
+有一种 `"root": null` 与配置无关：当 `status` 的错误消息以 `Declared in` 或 `Invalid store declaration in` 开头，并点名本项目的 `openspec/config.yaml`（或 `config.yml`）时，说明该项目确实通过它声明的 store 在用 OpenSpec，只是本机解析不了（store 未注册，或 `store:` 行写法有误）。不要把它当成未初始化而跳过下面的分支：在写入之前停下，把该错误的 `message` 与 `fix` 展示给用户。
 
-Otherwise, with no root, what happens next depends on how this workflow was reached:
+否则，在没有根的情况下，接下来怎么做取决于这个工作流是怎么被触达的：
 
-- **Auto-selected**: you chose this workflow yourself, without the user naming OpenSpec, naming this skill, or invoking this skill by name. Stop using OpenSpec and answer the request normally, as you would with no OpenSpec installed. Do not ask them to set anything up and do not mention OpenSpec setup.
-- **Explicit OpenSpec request**: the user named OpenSpec, named this skill, or invoked this skill by name. Stop before writing and ask how to proceed: set this project up (`openspec init`), target a store they already have (`--store <id>`), or continue without OpenSpec for this request. Wait for their answer.
+- **自动选中**：你自己选了这个工作流，用户没有点名 OpenSpec、没有点名这个技能、也没有按名称调用它。请停止使用 OpenSpec，按没有安装 OpenSpec 的常规方式回答请求。不要请用户去配置任何东西，也不要提 OpenSpec 配置。
+- **明确的 OpenSpec 请求**：用户点名了 OpenSpec、点名了这个技能，或按名称调用它。在写入之前停下并询问如何继续：为本项目做配置（`openspec init`）、指向他们已有的 store（`--store <id>`），或本次请求不使用 OpenSpec 继续。等他们回答。
 
-In both branches, never create the root as a side effect: do not run `openspec init` until the user asks for it, do not hand-create `openspec/` files, and do not let a command create it.
+两种分支下都不要顺手造根：用户没要求就不要运行 `openspec init`，不要手工创建 `openspec/` 文件，也不要让某条命令替你创建。
 
-**Input**: Optionally specify a change name. If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input**: 可选指定 change 名称。省略时先看能否从对话上下文推断。若含糊或有歧义，必须提示可选的 change。
 
-Revise existing artifacts. If an artifact is missing, identify it and show the next ready artifact from `openspec status --change "<name>" --json`.
+修订既有产物。若某产物缺失，指出它，并从 `openspec status --change "<name>" --json` 里展示下一个就绪产物。
 
-**Steps**
+**步骤**
 
-1. **Select the change**
+1. **选 change**
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run `openspec list --json` to get available changes sorted by most recently modified, and ask the user to select one
+   提供了名称就用它。否则：
+   - 用户提到过某个 change 就从对话上下文推断
+   - 只有一个进行中的 change 就自动选中
+   - 有歧义就运行 `openspec list --json` 拿到按最近修改排序的可选 change，让用户选一个
 
-   When prompting, present the top 3-4 most recently modified changes as options, showing:
-   - Change name
-   - Status (e.g., "0/5 tasks", "complete", "no tasks")
-   - How recently it was modified (from `lastModified` field)
+   提示时，把最近修改的前 3-4 个 change 作为选项，展示：
+   - change 名称
+   - 状态（例如「0/5 个任务」「已完成」「无任务」）
+   - 最近修改时间（取自 `lastModified` 字段）
 
-   Mark the most recently modified change as "(Recommended)" since it's likely what the user wants to update.
+   把最近修改的那个标为「（推荐）」，因为它多半就是用户想更新的。
 
-   Always announce: "Using change: <name>" and how to override (e.g., `openspec-update-change <other>`).
+   始终声明：「正在使用 change：<name>」，以及如何覆盖（例如 `openspec-update-change <other>`）。
 
-2. **Get the change's artifacts**
+2. **取该 change 的产物信息**
    ```bash
    openspec status --change "<name>" --json
    ```
-   Parse the JSON to understand current state. The response includes:
-   - `schemaName`: The workflow schema being used (e.g., "spec-driven")
-   - `artifacts`: Array of artifacts with their status ("done", "skipped", "ready", "blocked")
-   - `isPlanningComplete`: Boolean indicating if all planning artifacts are complete. Older CLI versions expose the same value as `isComplete`.
-   - `planningHome`, `changeRoot`, `artifactPaths`, and `actionContext`: path and scope context. Use these instead of assuming repo-local paths.
+   解析 JSON 以了解当前状态。响应包含：
+   - `schemaName`：所用的工作流 schema（例如 "spec-driven"）
+   - `artifacts`：产物数组及其状态（"done"、"skipped"、"ready"、"blocked"）
+   - `isPlanningComplete`：布尔值，表示所有规划产物是否完成。更早的 CLI 版本用 `isComplete` 表达同一值。
+   - `planningHome`、`changeRoot`、`artifactPaths` 与 `actionContext`：路径与范围上下文。用它们，不要假设是 repo 内相对路径。
 
-   The artifact ids and paths come from the active schema - do NOT assume them, and do NOT branch on hardcoded artifact names. Custom schemas must work unchanged.
+   产物 id 与路径来自当前生效的 schema —— 不要假设它们，也不要按硬编码的产物名分支。自定义 schema 必须原样可用。
 
-   The files to edit are `artifactPaths.<id>.existingOutputPaths` - the concrete files that exist on disk, already glob-expanded for glob artifacts (e.g. `specs/**/*.md`), plus any confirmed concrete path allowed under a partly populated glob artifact (step 4). Do NOT write to `resolvedOutputPath`: for a glob artifact it is still the glob pattern, not a real file.
+   要编辑的文件是 `artifactPaths.<id>.existingOutputPaths` —— 磁盘上确实存在的具体文件，对 glob 产物（例如 `specs/**/*.md`）已展开，外加上「部分填充的 glob 产物」下允许的、已确认过的具体路径（第 4 步）。不要写 `resolvedOutputPath`：对 glob 产物它仍是 glob 模式，不是真实文件。
 
-3. **Understand the request**
-   - If the user asked for a specific revision ("the design now uses X"), that is the starting edit.
-   - If they only said "update" / "make this coherent", treat it as a coherence review: read the existing artifacts and check them against each other for contradictions, gaps, and duplication.
+3. **弄清请求**
+   - 用户要的是具体修订（「design 现在改用 X」），那就是起始那处编辑。
+   - 若他们只说「更新一下」「让它自洽」，当作一致性评审：读既有产物，互相比对，找矛盾、缺口与重复。
 
-4. **Read and reconcile**
-   - Read the artifact(s) the request touches and the change's other existing artifacts.
-   - Draft the requested edit in the conversation, not in files. Work out exactly what it changes; step 5 owns every write. Then check every other existing artifact against the drafted edit - in ANY direction: an edit to a later artifact may require revising an earlier one, not only the other way around. Build order is a useful reading order, not a constraint on which artifacts may be revised.
-   - Note everything that is now inconsistent, missing, or contradictory.
-   - Propose revisions to files that already exist (`existingOutputPaths`). If an artifact has no existing output files and status `ready` or `blocked`, note it and show how to create the next ready artifact with `openspec instructions "<artifact-id>" --change "<name>" --json`. Leave `skipped` artifacts untouched; do not treat them as missing or defer them to the continue workflow.
-   - A glob artifact (e.g. `specs/**/*.md`) is marked `done` after at least one file matches, and the continue workflow only handles `ready` artifacts. When reconciliation identifies a missing file for a glob artifact whose `existingOutputPaths` is non-empty:
-     1. Run `openspec instructions "<artifact-id>" --change "<name>" --json` and use its `instruction` and `template`. Treat `context` and `rules` as constraints; do not copy them into the file. If instructions report `skipped: true`, do not create the file. Read current dependency files from disk; if a required non-skipped dependency is missing, stop and ask the user to restore it first.
-     2. Choose a concrete path inside `changeRoot` that matches `artifactPaths.<id>.outputPath` and does not already exist. Verify it remains inside `changeRoot` after resolving any symlinked parent directories. The glob `resolvedOutputPath` is not a valid target.
-     3. Include the new file in step 5's proposed revisions and create it only after the user confirms.
-     4. After confirmation, immediately before creation, refresh status and instructions. Verify the artifact is still in scope, not skipped, and partially populated; repeat the concrete-path checks above.
-     5. Use a create operation that fails if the target already exists. If `instruction` delegates creation to another skill or command, invoke it only if it can honor the confirmed path and these guardrails; otherwise stop. If any check fails or the confirmed draft is no longer valid, stop and reconcile with the user rather than replacing existing content or choosing a different path.
-   - If the change is already coherent, say so and propose no revisions.
+4. **阅读与对齐**
+   - 读请求涉及的产物以及该 change 的其他既有产物。
+   - 把请求的编辑在对话里起草，不要直接写文件。先想清楚它到底改了什么；第 5 步负责所有写入。再拿草稿去核对其他每个既有产物 —— 两个方向都要查：改后面的产物也可能要求改前面的，不只是反过来。构建顺序是有用的阅读顺序，不是「哪些产物可以改」的约束。
+   - 记下所有因此不一致、缺失或矛盾的地方。
+   - 对已存在的文件（`existingOutputPaths`）提出修订。若某产物没有既存输出文件且状态为 `ready` 或 `blocked`，记下它并 说明如何用 `openspec instructions "<artifact-id>" --change "<name>" --json` 创建下一个就绪产物。`skipped` 产物不要碰；不要把它们当成缺失，也不要推给 continue 工作流。
+   - glob 产物（例如 `specs/**/*.md`）只要有一个文件匹配就标为 `done`，而 continue 工作流只处理 `ready` 产物。当对齐发现某个 `existingOutputPaths` 非空的 glob 产物缺文件时：
+     1. 运行 `openspec instructions "<artifact-id>" --change "<name>" --json` 并用其 `instruction` 与 `template`。把 `context` 与 `rules` 当作约束；不要抄进文件。若说明报告 `skipped: true`，不要创建该文件。从磁盘读当前依赖文件；若必需的、未被跳过的依赖缺失，停下并请用户先补回来。
+     2. 在 `changeRoot` 内选一个符合 `artifactPaths.<id>.outputPath` 且尚不存在的具体路径。确认解析任何符号链接父目录之后它仍位于 `changeRoot` 之内。glob 形式的 `resolvedOutputPath` 不是合法目标。
+     3. 把这个新文件纳入第 5 步的拟修订清单，并且只在用户确认后才创建。
+     4. 确认之后、创建之前，立即刷新 status 与 instructions。确认该产物仍在范围内、未被跳过、且处于部分填充状态；重复上面的具体路径检查。
+     5. 用「目标已存在即失败」的创建操作。若 `instruction` 把创建交给别的技能或命令，只有当它能遵守已确认的路径与这些守则才调用；否则停下。任何检查不通过，或已确认的草稿不再成立，就停下并与用户对齐，而不是替换既有内容或换一个路径。
+   - 若该 change 本已自洽，如实说明，不提任何修订。
 
-5. **Confirm and apply, one artifact at a time**
-   - This step performs every artifact write in this workflow; no earlier step edits an artifact.
-   - Show each proposed revision and why - including the requested edit drafted in step 4. Write only after the user confirms.
-   - If the user rejects a revision, do not write it - leave that artifact unchanged.
-   - When a substantial rewrite is needed, get that artifact's rules and template first:
+5. **确认并应用，一次一个产物**
+   - 本工作流的所有产物写入都发生在这一步；更早的步骤不改产物。
+   - 逐条展示每处拟修订及理由 —— 包括第 4 步起草的那处请求编辑。用户确认之后才写。
+   - 用户否决某处修订就不要写 —— 该产物保持原样。
+   - 需要大改时，先取该产物的 rules 与 template：
      ```bash
      openspec instructions "<artifact-id>" --change "<name>" --json
      ```
 
-6. **Point to the next step (guidance only - NEVER act on it)**
-   - Artifacts with empty `existingOutputPaths` and status `ready` or `blocked` -> give the CLI command for the next ready artifact.
-   - Change already implemented (tasks checked off / already applied) -> the code may no longer match the revised plan; tell the user which implementation tasks need revisiting.
-   - Everything done and implemented -> suggest archiving with `openspec archive "<name>"`.
+6. **指向下一步（只做指引 —— 绝不代为执行）**
+   - `existingOutputPaths` 为空且状态为 `ready` 或 `blocked` 的产物 -> 给出下一个就绪产物对应的 CLI 命令。
+   - change 已实施（任务已勾选 / 已 apply）-> 代码可能已与修订后的计划不符；告诉用户哪些实施任务需要重做。
+   - 全部完成且已实施 -> 建议用 `openspec archive "<name>"` 归档。
 
-**Output**
+**输出**
 
-After each invocation, show:
-- Which artifacts were revised (and which proposed revisions were rejected)
-- Any file created under a glob artifact that was already partially populated
-- Missing artifacts deferred to a separate step (ready or blocked, excluding skipped artifacts)
-- Where the change stands and the recommended next skill
+每次调用后展示：
+- 修订了哪些产物（以及哪些拟修订被否决）
+- 在已部分填充的 glob 产物下创建了什么文件
+- 缺失的产物留到单独一步处理（就绪或受阻的，不含被跳过的产物）
+- 该 change 现状与推荐的下一步技能
 
-**Guardrails**
-- Planning artifacts only - NEVER edit implementation code. If the revised plan implies code changes, stop after revising the plan and identify any code changes it calls for.
-- Use the artifact ids and paths reported by `openspec status`; never branch on hardcoded artifact names.
-- Edit only the concrete files in `existingOutputPaths`, plus any confirmed concrete path allowed under a partly populated glob artifact (step 4); never write to a glob `resolvedOutputPath`.
-- Do not advance the build frontier: if an artifact has empty `existingOutputPaths` and status `ready` or `blocked`, create missing artifacts in a separate step. Leave `skipped` artifacts untouched. The only new-file scope is a confirmed concrete path under a glob artifact whose `existingOutputPaths` is non-empty.
-- Confirm every edit with the user before writing.
-- If the request changes the change's *intent* rather than refining it, ask for a distinct unused name and recommend `openspec new change "<new-change-name>"`.
+**守则**
+- 只动规划产物 —— 绝不改实施代码。若修订后的计划意味着代码要改，修订完计划后停下，并指出它要求哪些代码改动。
+- 用 `openspec status` 报告的产物 id 与路径；绝不按硬编码的产物名分支。
+- 只编辑 `existingOutputPaths` 里的具体文件，外加上「部分填充的 glob 产物」下已确认的具体路径（第 4 步）；绝不写入 glob 形式的 `resolvedOutputPath`。
+- 不推进构建前沿：若某产物 `existingOutputPaths` 为空且状态为 `ready` 或 `blocked`，缺失的产物放到单独一步创建。`skipped` 产物不要碰。唯一允许的新文件范围，是 `existingOutputPaths` 非空的 glob 产物下已确认的具体路径。
+- 每次编辑都要先在用户确认后写。
+- 若请求改的是该 change 的**意图**而不是细化它，要求一个未被占用的新名字，并推荐 `openspec new change "<new-change-name>"`。

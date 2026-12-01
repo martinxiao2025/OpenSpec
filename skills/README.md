@@ -1,19 +1,16 @@
-# OpenSpec skills for skills.sh
+# 面向 skills.sh 的 OpenSpec 技能
 
-Install the OpenSpec workflow skills into any [skills.sh](https://skills.sh)-compatible agent:
+把 OpenSpec 工作流技能安装进任何兼容 [skills.sh](https://skills.sh) 的 agent：
 
 ```bash
 npx skills add Fission-AI/OpenSpec
 ```
 
-Each `openspec-*/SKILL.md` here is the same skill `openspec init` writes into a
-project. The skills drive the `openspec` CLI, so for the full setup (CLI +
-`openspec/` project scaffolding + slash commands) run:
+这里的每个 `openspec-*/SKILL.md` 都是 `openspec init` 会写进项目里的同一个技能。这些技能驱动 `openspec` CLI，所以要完整装好（CLI + `openspec/` 项目脚手架 + 斜杠命令）请运行：
 
 ```bash
 npx openspec@latest init
 ```
 
-> These files are generated from the skill templates — do not edit by hand. Run
-> `pnpm build && pnpm generate:skills` after changing a template;
-> `skillssh-parity.test.ts` fails if they drift.
+> 这些文件由技能模板生成 —— 不要手改。改了模板要运行
+> `pnpm build && pnpm generate:skills`；若二者偏离，`skillssh-parity.test.ts` 会失败。

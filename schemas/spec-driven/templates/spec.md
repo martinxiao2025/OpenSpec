@@ -1,13 +1,13 @@
 # Spec Delta
 
 ## Purpose
-<!-- New capabilities only: one or two sentences (50+ characters) on what this capability is for. Delete this section for an existing capability. -->
+<!-- 仅新建能力：用一两句话（50 字符以上）说明该能力做什么。既有能力请删除本节。 -->
 
 ## ADDED Requirements
 
-### Requirement: <!-- requirement name -->
-<!-- requirement text -->
+### Requirement: <!-- 需求名称 -->
+<!-- 需求正文 -->
 
-#### Scenario: <!-- scenario name -->
-- **WHEN** <!-- condition -->
-- **THEN** <!-- expected outcome -->
+#### Scenario: <!-- 场景名称 -->
+- **WHEN** <!-- 条件 -->
+- **THEN** <!-- 预期结果 -->

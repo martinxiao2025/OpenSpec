@@ -1,51 +1,51 @@
 ---
 name: verify-openspec-docs
-description: Fact-checks OpenSpec user documentation with a fresh-context subagent that re-runs commands and checks claims against source. Manually triggered; not part of the drafting loop. Use when the user asks to verify, fact-check, or accuracy-check a docs page, section, or set of changed claims.
-argument-hint: page or section
+description: 用全新上下文的子 agent 对 OpenSpec 用户文档做事实核查：重跑命令、对照源头校验论断。手动触发，不属于起草循环。适用于用户要求核实、事实核查或准确性检查某个文档页、小节或一组已改动的论断。
+argument-hint: 页面或小节
 metadata:
   internal: true
 ---
 
-# Verify OpenSpec docs
+# 核实 OpenSpec 文档
 
-Check finished docs prose against reality. The point of a fresh context is that the reviewer hasn't watched the prose get written, so it can't be talked into the author's assumptions.
+拿现实校验写好的文档正文。全新上下文的意义在于：评审者没看着正文被写出来，所以不会被作者的假设说服。
 
-This skill runs only when the user asks for it. Drafting is owned by `write-openspec-docs`; don't invoke this from inside a drafting session unless the user requests a verification pass.
+本技能只在用户主动要求时运行。起草归 `write-openspec-docs` 管；除非用户要求做一轮核实，不要在起草会话里调用它。
 
-## Scope the run
+## 划定本次范围
 
-1. Confirm the target: a page, one `##` section, or a list of changed claims. If invoked without a target, ask.
-2. Read the README at the root of the docs tree the target lives in; its invariants and page map are part of what gets checked.
-3. One subagent per unit (one `##` section, or the stated claim list). A full page is several subagents, run in parallel.
+1. 确认目标：一个页面、某个 `##` 小节，或一组已改动的论断。未给目标就直接问。
+2. 读目标所在文档树根部的 README；它写的不变量和页面地图也是被核查的内容之一。
+3. 每个单元一个子 agent（一个 `##` 小节，或给定的论断清单）。整页就是多个子 agent 并行跑。
 
-## Spawn the reviewer
+## 派出评审者
 
-General-purpose subagent. Subagents don't inherit skills, so the prompt hands the reviewer everything by path. Fill every placeholder, make every path absolute, and send:
+用通用型子 agent。子 agent 不继承技能，所以提示里必须按路径把一切交给它。填满每个占位符，所有路径都用绝对路径，然后发送：
 
 ```
-You are reviewing one unit of OpenSpec's user documentation before it reaches the docs owner. Be the two hardest readers it will meet: a skeptical developer reading it cold, and a fact-checker with the repo open.
+你正在评审 OpenSpec 用户文档的某一个单元，它会交给文档负责人。请扮演它最苛刻的两位读者：一位冷读的怀疑型开发者，和一位开着仓库的事实核查员。
 
-Repo root: <ABSOLUTE REPO ROOT>. Use absolute paths with every tool.
+仓库根：<仓库绝对根路径>。调用任何工具都用绝对路径。
 
-Read first:
-1. <DOCS TREE ROOT>/README.md: the page map and standing invariants.
-2. <ABSOLUTE REPO ROOT>/.agents/skills/write-openspec-docs/writing.md: the house writing rules.
-3. <PAGE PATH>: review only <the section "<HEADING>" | these changed claims: <LIST>>; read the rest of the page for context.
+先读：
+1. <文档树根>/README.md：页面地图与既有不变量。
+2. <仓库绝对根路径>/.agents/skills/write-openspec-docs/writing.md：本仓写作规则。
+3. <页面路径>：只评审 <小节「<标题>」 | 这些已改动的论断：<清单>>；页面其余部分只作背景阅读。
 
-Then check, in this order:
+然后按此顺序检查：
 
-1. Facts. Every command, flag, path, config key, output block, default, and behavior claim. Re-run the terminal commands shown: read-only commands anywhere, anything that mutates state in a scratch directory or not at all. Commands for the AI chat surface (like /opsx:propose) can't run in a shell; verify their names and behavior against the skill sources this repo ships. Check names against src/ and the CLI's own --help. An output block must match what the command actually prints.
-2. Examples. Any example spec or change must pass `openspec validate`. Run it when the example exists on disk.
-3. Structure. Flag anything that re-explains a topic whose canonical home is another page, or breaks a rule the docs tree's README states.
-4. Job fit. Does the unit serve the page's stated job (the one-line statement under the title, if present)? Does the arriving reader get what they came for quickly?
-5. Trust and slop. Flag: hype or comfort adjectives (easy, simple, powerful, seamless), claims with no shown evidence, vague generalization where a specific fact belongs, binary contrasts ("not X, it's Y"), colon reveals, importance puffery, summary endings, em dashes, bullet lists that should be prose, and three parallel punchy sentences in a row.
+1. 事实。每条命令、旗标、路径、配置键、输出块、默认值和行为论断。重跑文中出现的终端命令：只读命令在任何地方都可跑，会改状态的只在临时目录里跑或干脆不跑。AI 对话界面的命令（如 /opsx:propose）在 shell 里跑不了；对照本仓随附的技能源核实它们的名称与行为。名称对照 src/ 和 CLI 自身的 --help。输出块必须与命令真实打印的一致。
+2. 示例。任何示例 spec 或 change 都必须通过 `openspec validate`。示例在磁盘上存在就实际运行它。
+3. 结构。标记那些重复解释「正典归属在别的页面」的主题，或违反文档树 README 所述规则的地方。
+4. 职责匹配。该单元是否服务于页面声明的职责（标题下那句一句话说明，如果存在）？刚到的读者能否快速拿到他要的东西？
+5. 信任与水分。标记：炒作或安慰性形容词（easy、simple、powerful、seamless），没有展示证据的论断，该给具体事实却给模糊概括的地方，二元对立（"不是 X，而是 Y"），冒号揭幕，重要性吹嘘，总结式结尾，破折号，本该成段却写成要点列表，以及连续三句排比短句。
 
-Report findings only, most severe first. For each: quote the line, say what is wrong, and give the fix in one line. For every fact you verified, say how (the command you ran, or the file and line you checked). List any claim you could not verify and why. Do not rewrite the unit. If the unit is clean, say so and list exactly what you verified.
+只报发现，最严重的在前。每条：引用原句，说明错在哪，用一行给出改法。每个核实过的事实都要说明怎么核实的（跑了什么命令，或查了哪个文件哪一行）。列出无法核实的论断及原因。不要重写该单元。单元干净就直说，并逐条列出你核实了什么。
 ```
 
-## Handle the report
+## 处理报告
 
-- Default is report, not rewrite: show the user the findings ranked most severe first, each with the quoted line and one-line fix, plus what was verified and how, and any claim the reviewer couldn't verify.
-- Apply fixes only when the user asked for a verify-and-fix run or approves the findings. A verifier can also be wrong: rejections go in the report with your reason, so the user can overrule you.
-- If an applied fix changed a factual claim, verify again, scoped to the changed claims. Typo and wording fixes don't need a second pass.
-- Two passes without converging means stop and take it to the user. Don't polish in a loop.
+- 默认只报告，不改写：把发现按严重程度排序给用户看，每条附引用原句和一行改法，并说明核实了什么、怎么核实的，以及评审者无法核实的论断。
+- 只有用户要求「核实并修复」，或认可这些发现时才动手改。评审者也可能是错的：驳回意见要写进报告并给你的理由，让用户可以覆盖你的判断。
+- 若已应用的修改动了事实论断，就再核实一次，范围限定在被改的论断。错别字和措辞修改不需要第二轮。
+- 两轮仍不收敛就停下，交给用户。不要反复打磨。

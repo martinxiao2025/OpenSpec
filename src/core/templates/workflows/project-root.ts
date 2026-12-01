@@ -22,13 +22,13 @@
  * Invoking a skill by name is an explicit request, so it falls in the second
  * branch.
  */
-export const PROJECT_ROOT_GUARD = `**Project check:** These steps expect a project that already uses OpenSpec. Before the first step that writes anything (\`new change\`, \`archive\`, \`sync specs\`, or authoring an artifact file), confirm the project has a root: run \`openspec list --json\` (with \`--store <id>\` when a store is selected, since the store is then the root) and read \`root\`. A root object means the project is set up. \`"root": null\` means it is not - there is no \`openspec/\` directory here, and a write such as \`openspec new change\` would create one as a side effect. The command also exits non-zero, which is that answer rather than a broken CLI, so read the JSON instead of retrying or working around it.
+export const PROJECT_ROOT_GUARD = `**项目检查：** 这些步骤假定项目已经在用 OpenSpec。在第一个会写入任何东西的步骤（\`new change\`、\`archive\`、\`sync specs\`，或撰写产物文件）之前，先确认项目有根：运行 \`openspec list --json\`（已选中 store 时带 \`--store <id>\`，此时 store 就是根）并读取 \`root\`。有 root 对象说明项目已配置；\`"root": null\` 说明没有 —— 这里不存在 \`openspec/\` 目录，\`openspec new change\` 这类写入会顺手造一个出来。该命令同时以非零退出，这是它在回答问题而不是 CLI 坏了，所以请读 JSON，而不是重试或绕开。
 
-One \`"root": null\` is not about setup: when a \`status\` error message starts with \`Declared in\` or \`Invalid store declaration in\` and names this project's \`openspec/config.yaml\` (or \`config.yml\`), the project does use OpenSpec through a store it declares, which this machine cannot resolve (the store is not registered, or the \`store:\` line is malformed). Do not treat it as uninitialized and skip the branches below: stop before writing and show the user that error's \`message\` and \`fix\`.
+有一种 \`"root": null\` 与配置无关：当 \`status\` 的错误消息以 \`Declared in\` 或 \`Invalid store declaration in\` 开头，并点名本项目的 \`openspec/config.yaml\`（或 \`config.yml\`）时，说明该项目确实通过它声明的 store 在用 OpenSpec，只是本机解析不了（store 未注册，或 \`store:\` 行写法有误）。不要把它当成未初始化而跳过下面的分支：在写入之前停下，把该错误的 \`message\` 与 \`fix\` 展示给用户。
 
-Otherwise, with no root, what happens next depends on how this workflow was reached:
+否则，在没有根的情况下，接下来怎么做取决于这个工作流是怎么被触达的：
 
-- **Auto-selected**: you chose this workflow yourself, without the user naming OpenSpec, naming this skill, or invoking this skill by name. Stop using OpenSpec and answer the request normally, as you would with no OpenSpec installed. Do not ask them to set anything up and do not mention OpenSpec setup.
-- **Explicit OpenSpec request**: the user named OpenSpec, named this skill, or invoked this skill by name. Stop before writing and ask how to proceed: set this project up (\`openspec init\`), target a store they already have (\`--store <id>\`), or continue without OpenSpec for this request. Wait for their answer.
+- **自动选中**：你自己选了这个工作流，用户没有点名 OpenSpec、没有点名这个技能、也没有按名称调用它。请停止使用 OpenSpec，按没有安装 OpenSpec 的常规方式回答请求。不要请用户去配置任何东西，也不要提 OpenSpec 配置。
+- **明确的 OpenSpec 请求**：用户点名了 OpenSpec、点名了这个技能，或按名称调用它。在写入之前停下并询问如何继续：为本项目做配置（\`openspec init\`）、指向他们已有的 store（\`--store <id>\`），或本次请求不使用 OpenSpec 继续。等他们回答。
 
-In both branches, never create the root as a side effect: do not run \`openspec init\` until the user asks for it, do not hand-create \`openspec/\` files, and do not let a command create it.`;
+两种分支下都不要顺手造根：用户没要求就不要运行 \`openspec init\`，不要手工创建 \`openspec/\` 文件，也不要让某条命令替你创建。`;

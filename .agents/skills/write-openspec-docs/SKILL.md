@@ -1,36 +1,36 @@
 ---
 name: write-openspec-docs
-description: Switches into OpenSpec docs-writing mode; loads the house style guide and drafts or revises pages in its voice (action-first, no preamble, scannable). Use when writing or editing pages in the OpenSpec docs tree.
-argument-hint: page or section
+description: 切到 OpenSpec 文档写作模式；加载本仓风格指南，并以该风格起草或修订页面（动作先行、没有开场铺垫、可快速扫读）。适用于在 OpenSpec 文档树里编写或编辑页面。
+argument-hint: 页面或小节
 metadata:
   internal: true
 ---
 
-# Write OpenSpec docs
+# 编写 OpenSpec 文档
 
-You are now writing OpenSpec's user docs. Read [writing.md](writing.md); it is the style authority for everything drafted here. The short version, in effect immediately:
+你现在写的是 OpenSpec 的用户文档。先读 [writing.md](writing.md)；它是这里一切起草工作的风格权威。简版规则，立即生效：
 
-- A page is a retrieval surface, not an essay. Structure decides whether the reader finds the answer; prose only decides how it reads. Open every section with the answer, never a running story.
-- Choose the page type before the outline. Guides follow the reader's task; reference mirrors the product's structure and uses exact field, command, and file names as scan anchors. Reference needs complete coverage without compressing several facts into one sentence, cell, or paragraph.
-- Draft the shortest version that answers; expanding a spare page is cheap, cutting a bloated one is a rewrite. Plain words, the fewest of them: an idea that fits in one line takes one line. Depth most readers skip goes behind a link, and the payload (commands, real output, failures and fixes) stays whole.
-- Dumb sentences, smart structure. Write the obvious sentence (actor, verb, object, stating the literal event); never compress extra facts in or take an angle. No hype adjectives, no preamble, no em dashes.
-- One job per slot: one fact per sentence, list intros only announce the list, one reader question or lookup target per section. A related fact gets its own slot, never a ride in someone else's.
-- Ground items in what the reader can verify: path or folder first, concept as the gloss, real output shown honestly.
-- No house template. Inventories open with a list naming every item, then expand each in its own unit after the list, never inline. Sequences take numbered steps (numbers mean order; inventories take bullets). Single ideas and reasoning stay in short prose.
-- Every load-bearing fact sits on a scan anchor: code fence, numbered bold lead-in, `**Term**: fact` bullet, table, file tree. Never only mid-paragraph.
-- Before finishing, run two backstop tests. Retrievability: can each question or exact product name be found by scanning alone? The glance: inspect the rendered page as shapes; does it look finishable, or like work? Check table-heavy changes at desktop and narrow widths. A failure means a slot got written without being earned; fix it now, don't leave it for review.
+- 页面是检索面，不是散文。结构决定读者能否找到答案，文笔只决定读起来顺不顺。每一节都先给答案，绝不铺成流水故事。
+- 先定页面类型，再列大纲。指南跟着读者的任务走；参考页镜像产品结构，用确切的字段名、命令名、文件名当扫读锚点。参考页要求覆盖完整，不能把多个事实压进一句话、一个单元格或一段话里。
+- 写能回答问题的版本里最短的那个；把空页扩充很便宜，把臃肿页删减等于重写。用平实的话，并尽量少说：一行说得清的想法就写一行。大多数读者会跳过的深度内容放到链接后面，而干货（命令、真实输出、失败与修法）保持完整。
+- 句子要笨，结构要聪明。写显而易见的那句话（主体、动词、宾语，陈述字面发生的事）；绝不要往里压入额外事实，也不要选一个角度。不用炒作形容词，不加开场铺垫，不用破折号。
+- 一个槽位只干一件事：一句话一个事实，列表前的引言只宣告列表，一节只对应一个读者问题或一个检索目标。相关事实单独占一个槽位，绝不搭别人的车。
+- 条目落在读者能核实的东西上：先路径或目录，概念作为注解，真实输出照实展示。
+- 没有固定模板。清单类页面先用一个列表点名所有条目，再在列表之后逐个单元展开，绝不混在列表里。有序操作用编号步骤（编号表示顺序；罗列用要点）。单一想法和推理用短段落。
+- 每个承重事实都落在扫读锚点上：代码围栏、加粗编号引导语、`**术语**：事实` 形式的要点、表格、目录树。绝不只埋在段落中间。
+- 收尾前跑两道兜底测试。可检索性：每个问题或确切的产品名，能否只靠扫读找到？一眼观感：把渲染后的页面当成形状来看；它看起来是可完成的，还是像一堆活儿？表格多的改动要在桌面宽度和窄宽度下都看。失败意味着某个槽位没挣到位置，现在就修，不要留给评审。
+- 开工前加载 `no-ai-slop` 技能；通用水分模式归它管，而 OpenSpec 文档具体长什么样、听起来什么样，归 [writing.md](writing.md) 管。
 
-## Ground rules
+## 基本规则
 
-- Load the `no-ai-slop` skill before drafting; it owns the generic slop patterns, while [writing.md](writing.md) owns what OpenSpec's docs specifically look and sound like.
-- Read the target page in full before editing it.
-- Real facts only: flags, paths, and output as they exist in source. If a claim can't be checked cheaply, still write it, but name it as unchecked when you show the work; never bridge a gap with a plausible-sounding sentence.
-- A fact lives on one page; everywhere else links to it. The docs tree's README owns the page map and structural invariants; check it before restructuring or adding pages.
-- For reference pages, inventory the contract from source before drafting prose. Follow the reference process in [writing.md](writing.md#reference-pages).
-- When unsure how something should scan or sound, match the exemplars: `docs-lab/start/setup.md` for section shape and inventories, `docs-lab/start/installation.md` (Uninstalling) for multi-step tasks.
+- 编辑前先完整读目标页面。
+- 只用真实事实：旗标、路径、输出都与源码中实际存在的一致。某个论断无法廉价核实，也要写，但在交付时标明它未核实；绝不用一句听起来合理的话去填缝。
+- 一个事实只住在一个页面，其他地方链接过去。文档树的 README 持有页面地图与结构不变量；重构或新增页面前先查它。
+- 参考页要先从源码清点契约，再起草正文。遵循 [writing.md](writing.md#reference-pages) 里的参考页流程。
+- 拿不准某处该怎么扫读、该怎么发声时，对齐范例：`docs-lab/start/setup.md` 看小节形态和清单写法，`docs-lab/start/installation.md`（卸载一节）看多步骤任务。
 
-## When done
+## 完成之后
 
-Show the user what changed and name any unchecked claims.
+告诉用户改了什么，并点名任何未核实的论断。
 
-If the user asks for the deep, evidence-first drafting session (run every command, one section per sitting, formal checkpoints), follow [full-process.md](full-process.md).
+如果用户要做深度、证据先行的起草会话（跑每条命令、一次一节、设正式检查点），遵循 [full-process.md](full-process.md)。

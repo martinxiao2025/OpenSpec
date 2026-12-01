@@ -1,6 +1,6 @@
 ---
 name: openspec-continue-change
-description: Continue working on an OpenSpec change by creating the next artifact. Use when the user wants to progress their change, create the next artifact, or continue their workflow. Also use when the user says "openspec continue" or "opsx continue".
+description: 通过创建下一个产物继续推进某个 OpenSpec change。当用户想推进 change、创建下一个产物或继续工作流时使用。用户说「openspec continue」或「opsx continue」时也使用。
 allowed-tools: Bash(openspec:*)
 license: MIT
 compatibility: Requires openspec CLI.
@@ -9,129 +9,129 @@ metadata:
   version: "1.0"
 ---
 
-Continue working on a change by creating the next artifact.
+通过创建下一个产物继续推进某个 change。
 
-**Store selection:** If the user names a store (a store is a standalone OpenSpec repo registered on this machine) or the work lives in one, run `openspec store list --json` to discover registered store ids, then pass `--store <id>` on the commands that read or write specs and changes (`new change`, `status`, `instructions`, `lifecycle actions`, `list`, `show`, `validate`, `archive`, `doctor`, `context`, `schemas`, `view`). Once selected, treat `--store <id>` as sticky for the rest of the workflow. Every unscoped example of those commands below is shorthand: before running it, append the flag. For example, run `openspec status --change "<name>" --json --store "<id>"`, not the unscoped form shown below. Other commands do not take the flag. Hints printed by commands already carry the flag; keep it on follow-ups. Without a store, commands act on the nearest local `openspec/` root.
+**Store 选择：** 如果用户点名了某个 store（store 是本机已注册的独立 OpenSpec repo），或工作就住在其中，先运行 `openspec store list --json` 发现已注册的 store id，然后在读写 specs 与 changes 的命令（`new change`、`status`、`instructions`、`lifecycle actions`、`list`、`show`、`validate`、`archive`、`doctor`、`context`、`schemas`、`view`）上带 `--store <id>`。一旦选定，在本工作流余下的部分把 `--store <id>` 视为粘性参数。下文这些命令所有不带范围的示例都是简写：运行之前先补上该参数。例如运行 `openspec status --change "<name>" --json --store "<id>"`，而不是下面展示的不带范围形式。其他命令不接受该参数。命令打印的提示已经带着它；在后续命令里继续保留。没有 store 时，命令作用于最近的本地 `openspec/` 根。
 
-**Project check:** These steps expect a project that already uses OpenSpec. Before the first step that writes anything (`new change`, `archive`, `sync specs`, or authoring an artifact file), confirm the project has a root: run `openspec list --json` (with `--store <id>` when a store is selected, since the store is then the root) and read `root`. A root object means the project is set up. `"root": null` means it is not - there is no `openspec/` directory here, and a write such as `openspec new change` would create one as a side effect. The command also exits non-zero, which is that answer rather than a broken CLI, so read the JSON instead of retrying or working around it.
+**项目检查：** 这些步骤假定项目已经在用 OpenSpec。在第一个会写入任何东西的步骤（`new change`、`archive`、`sync specs`，或撰写产物文件）之前，先确认项目有根：运行 `openspec list --json`（已选中 store 时带 `--store <id>`，此时 store 就是根）并读取 `root`。有 root 对象说明项目已配置；`"root": null` 说明没有 —— 这里不存在 `openspec/` 目录，`openspec new change` 这类写入会顺手造一个出来。该命令同时以非零退出，这是它在回答问题而不是 CLI 坏了，所以请读 JSON，而不是重试或绕开。
 
-One `"root": null` is not about setup: when a `status` error message starts with `Declared in` or `Invalid store declaration in` and names this project's `openspec/config.yaml` (or `config.yml`), the project does use OpenSpec through a store it declares, which this machine cannot resolve (the store is not registered, or the `store:` line is malformed). Do not treat it as uninitialized and skip the branches below: stop before writing and show the user that error's `message` and `fix`.
+有一种 `"root": null` 与配置无关：当 `status` 的错误消息以 `Declared in` 或 `Invalid store declaration in` 开头，并点名本项目的 `openspec/config.yaml`（或 `config.yml`）时，说明该项目确实通过它声明的 store 在用 OpenSpec，只是本机解析不了（store 未注册，或 `store:` 行写法有误）。不要把它当成未初始化而跳过下面的分支：在写入之前停下，把该错误的 `message` 与 `fix` 展示给用户。
 
-Otherwise, with no root, what happens next depends on how this workflow was reached:
+否则，在没有根的情况下，接下来怎么做取决于这个工作流是怎么被触达的：
 
-- **Auto-selected**: you chose this workflow yourself, without the user naming OpenSpec, naming this skill, or invoking this skill by name. Stop using OpenSpec and answer the request normally, as you would with no OpenSpec installed. Do not ask them to set anything up and do not mention OpenSpec setup.
-- **Explicit OpenSpec request**: the user named OpenSpec, named this skill, or invoked this skill by name. Stop before writing and ask how to proceed: set this project up (`openspec init`), target a store they already have (`--store <id>`), or continue without OpenSpec for this request. Wait for their answer.
+- **自动选中**：你自己选了这个工作流，用户没有点名 OpenSpec、没有点名这个技能、也没有按名称调用它。请停止使用 OpenSpec，按没有安装 OpenSpec 的常规方式回答请求。不要请用户去配置任何东西，也不要提 OpenSpec 配置。
+- **明确的 OpenSpec 请求**：用户点名了 OpenSpec、点名了这个技能，或按名称调用它。在写入之前停下并询问如何继续：为本项目做配置（`openspec init`）、指向他们已有的 store（`--store <id>`），或本次请求不使用 OpenSpec 继续。等他们回答。
 
-In both branches, never create the root as a side effect: do not run `openspec init` until the user asks for it, do not hand-create `openspec/` files, and do not let a command create it.
+两种分支下都不要顺手造根：用户没要求就不要运行 `openspec init`，不要手工创建 `openspec/` 文件，也不要让某条命令替你创建。
 
-**Input**: Optionally specify a change name. If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input**: 可选指定 change 名称。省略时先看能否从对话上下文推断。若含糊或有歧义，必须提示可选的 change。
 
-**Steps**
+**步骤**
 
-1. **Select the change**
+1. **选 change**
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run `openspec list --json` to get available changes sorted by most recently modified, and ask the user to select one
+   提供了名称就用它。否则：
+   - 用户提到过某个 change 就从对话上下文推断
+   - 只有一个进行中的 change 就自动选中
+   - 有歧义就运行 `openspec list --json` 拿到按最近修改排序的可选 change，让用户选一个
 
-   When prompting, present the top 3-4 most recently modified changes as options, showing:
-   - Change name
-   - Status (e.g., "0/5 tasks", "complete", "no tasks")
-   - How recently it was modified (from `lastModified` field)
+   提示时，把最近修改的前 3-4 个 change 作为选项，展示：
+   - change 名称
+   - 状态（例如「0/5 个任务」「已完成」「无任务」）
+   - 最近修改时间（取自 `lastModified` 字段）
 
-   Mark the most recently modified change as "(Recommended)" since it's likely what the user wants to continue.
+   把最近修改的那个标为「（推荐）」，因为它多半就是用户想继续的。
 
-   Always announce: "Using change: <name>" and how to override (e.g., `openspec-continue-change <other>`).
+   始终声明：「正在使用 change：<name>」，以及如何覆盖（例如 `openspec-continue-change <other>`）。
 
-2. **Check current status**
+2. **查当前状态**
    ```bash
    openspec status --change "<name>" --json
    ```
-   Parse the JSON to understand current state. The response includes:
-   - `schemaName`: The workflow schema being used (e.g., "spec-driven")
-   - `artifacts`: Array of artifacts with their status ("done", "skipped", "ready", "blocked")
-   - `isPlanningComplete`: Boolean indicating if all planning artifacts are complete. Older CLI versions expose the same value as `isComplete`.
-   - `planningHome`, `changeRoot`, `artifactPaths`, and `actionContext`: path and scope context. Use these instead of assuming repo-local paths.
+   解析 JSON 以了解当前状态。响应包含：
+   - `schemaName`：所用的工作流 schema（例如 "spec-driven"）
+   - `artifacts`：产物数组及其状态（"done"、"skipped"、"ready"、"blocked"）
+   - `isPlanningComplete`：布尔值，表示所有规划产物是否完成。更早的 CLI 版本用 `isComplete` 表达同一值。
+   - `planningHome`、`changeRoot`、`artifactPaths` 与 `actionContext`：路径与范围上下文。用它们，不要假设是 repo 内相对路径。
 
-3. **Act based on status**:
-
-   ---
-
-   **Before anything else, finish a partly written artifact**:
-   - An artifact whose output is a glob pattern (e.g. `specs/**/*.md`) reads `done` as soon as one matching file exists, so a run interrupted while writing its files leaves it `done` with some still missing
-   - For each such `done` artifact, first get its instructions and read any completed dependencies needed to determine the expected files. Then compare those files with `artifactPaths.<id>.existingOutputPaths`. For spec-driven's `specs`, read the proposal and check for one `specs/<capability-path>/spec.md` per capability it lists; resolve each expected path against `changeRoot` before comparing path identity, and verify each one remains inside `changeRoot` after resolving symlinks, both in its parent directories and in the file itself if it already exists
-   - Never write an expected path that fails that check; stop and tell the user. If any are missing, write only the missing files, each at its checked path - when the `instruction` field delegates creation to a skill or command, invoke it only if it can write each file to its checked path; otherwise stop and tell the user - and STOP - that counts as this invocation's ONE artifact. If you cannot tell whether a file was left out on purpose, ask the user
+3. **按状态行动**：
 
    ---
 
-   **If all planning artifacts are complete (`isPlanningComplete: true`, or legacy `isComplete: true`)**:
-   - Congratulate the user
-   - Show final status including the schema used
-   - Suggest: "Planning is complete! The plan is ready for review. When you’re ready, ask me to apply it."
-   - STOP
+   **动手之前，先补完写了一半的产物**：
+   - 输出是 glob 模式的产物（例如 `specs/**/*.md`）在出现第一个匹配文件时就显示为 `done`，所以写文件过程中被打断，会留下 `done` 但仍有文件缺失
+   - 对每个这样的 `done` 产物，先取它的说明，并读它已完成的依赖以确定应有的文件。然后把那些文件与 `artifactPaths.<id>.existingOutputPaths` 比对。对 spec-driven 的 `specs`，读 proposal，按它列出的每个能力核对是否存在 `specs/<capability-path>/spec.md`；比对前先把每个应有路径相对 `changeRoot` 解析，并确认解析符号链接之后它仍位于 `changeRoot` 之内 —— 其各级父目录、以及文件本身（若已存在）都要检查
+   - 未通过该检查的应有路径绝不写入；停下并告诉用户。若有缺失，只写缺失的文件，各自写到已检查过的路径 —— 当 `instruction` 字段把创建交给某个技能或命令时，只有当它能把每个文件写到已检查过的路径才调用；否则停下并告诉用户 —— 然后**停下**，这算本次调用写下的那**一个**产物。若无法判断某文件是被有意省略，问用户
 
    ---
 
-   **If artifacts are ready to create** (status shows artifacts with `status: "ready"`):
-   - Pick the FIRST artifact with `status: "ready"` from the status output
-   - Get its instructions:
+   **若所有规划产物都已完成（`isPlanningComplete: true`，或旧字段 `isComplete: true`）**：
+   - 向用户道贺
+   - 显示最终状态，含所用 schema
+   - 建议：「规划已完成！计划已可供评审。等你准备好，就让我来实施它。」
+   - 停下
+
+   ---
+
+   **若有产物可以创建**（状态里出现 `status: "ready"` 的产物）：
+   - 从状态输出里取第一个 `status: "ready"` 的产物
+   - 取它的说明：
      ```bash
      openspec instructions <artifact-id> --change "<name>" --json
      ```
-   - Parse the JSON. The key fields are:
-     - `context`: Project background (constraints for you - do NOT include in output)
-     - `rules`: Artifact-specific rules (constraints for you - do NOT include in output)
-     - `template`: The structure to use for your output file
-     - `instruction`: Schema-specific guidance
-     - `resolvedOutputPath`: Resolved path or pattern to write the artifact
-     - `dependencies`: Completed artifacts to read for context (entries with `skipped: true` have no files - do not look for them)
-     - `skipped`/`warning`: present when the change declares skip_specs and this artifact must NOT be created - pick another artifact
-   - **Create the artifact file**:
-     - Read any completed dependency files for context - always re-read them from disk, even if you saw them earlier in the conversation (the user may have edited them)
-     - Choose the output path before creating anything. If the `resolvedOutputPath` specified in instructions is a glob pattern, choose a concrete path inside `changeRoot` using the schema instruction and the change's context, and verify it remains inside `changeRoot` after resolving symlinks, both in its parent directories and in the file itself if it already exists; if it does not, stop and tell the user. Otherwise the output path is `resolvedOutputPath`
-     - If the `instruction` field delegates creation to a specific skill or command, invoke it only if it can write the artifact to that output path; otherwise stop and tell the user
-     - Otherwise, write it yourself:
-       - Use `template` as the structure - fill in its sections
-       - Apply `context` and `rules` as constraints when writing - but do NOT copy them into the file
-       - Write the file to that output path
-     - Either way, verify the artifact file exists at that output path
-   - Show what was created and what's now unlocked
-   - STOP after creating ONE artifact
+   - 解析 JSON。关键字段：
+     - `context`：项目背景（对你的约束 —— 绝不写进产物）
+     - `rules`：产物专属规则（对你的约束 —— 绝不写进产物）
+     - `template`：写产物文件所用的结构
+     - `instruction`：schema 专属指引
+     - `resolvedOutputPath`：写产物所用的已解析路径或模式
+     - `dependencies`：需阅读作为上下文的已完成产物（带 `skipped: true` 的条目没有文件 —— 不要去找）
+     - `skipped`/`warning`：当 change 声明了 skip_specs 且该产物不该被创建时出现 —— 换一个产物
+   - **创建产物文件**：
+     - 读所有已完成的依赖文件作为上下文 —— 始终从磁盘重读，哪怕之前在对话里见过（用户可能改过）
+     - 创建任何东西之前先定好输出路径。若说明里的 `resolvedOutputPath` 是 glob 模式，用 schema 说明与该 change 的上下文在 `changeRoot` 内选一个具体路径，并确认解析符号链接之后它仍位于 `changeRoot` 之内 —— 各级父目录、以及文件本身（若已存在）都要检查；若不成立就停下并告诉用户。否则输出路径就是 `resolvedOutputPath`
+     - 若 `instruction` 字段把创建交给某个技能或命令，只有当它能把产物写到该输出路径才调用；否则停下并告诉用户
+     - 否则自己写：
+       - 用 `template` 作结构 —— 填好各节
+       - 写的时候把 `context` 与 `rules` 作为约束应用 —— 但绝不抄进文件
+       - 把文件写到该输出路径
+     - 无论哪种方式，都确认产物文件确实存在于该输出路径
+   - 展示创建了什么、现在解锁了什么
+   - 创建完**一个**产物后停下
 
    ---
 
-   **If no artifacts are ready (all blocked)**:
-   - This shouldn't happen with a valid schema
-   - Show status and suggest checking for issues
+   **若没有产物可创建（全部受阻）**：
+   - 在合法 schema 下不应出现
+   - 显示状态并建议排查问题
 
-4. **After creating an artifact, show progress**
+4. **创建产物后展示进度**
    ```bash
    openspec status --change "<name>"
    ```
 
-**Output**
+**输出**
 
-After each invocation, show:
-- Which artifact was created
-- Schema workflow being used
-- Current progress (N/M complete)
-- What artifacts are now unlocked
-- Prompt: "Want to continue? Just ask me to continue or tell me what to do next."
+每次调用后展示：
+- 创建了哪个产物
+- 所用的 schema 工作流
+- 当前进度（N/M 已完成）
+- 现在解锁了哪些产物
+- 提示语：「要继续吗？让我继续，或告诉我下一步做什么。」
 
-**Artifact Creation Guidelines**
+**产物创建准则**
 
-The artifact types and their purpose depend on the schema. The `instruction` field from the instructions output is the authoritative guidance for each artifact - follow it even when the artifact has a familiar name (proposal.md, tasks.md, etc.), since custom schemas may define different content or a different process for the same file names.
+产物类型及其用途取决于 schema。说明输出里的 `instruction` 字段是每个产物的权威指引 —— 即使产物名字很眼熟（proposal.md、tasks.md 等）也照它执行，因为自定义 schema 可能为同名文件定义不同内容或不同流程。
 
-If the `instruction` field directs you to use a specific skill or command to create the artifact, invoke it instead of writing the artifact directly - but only once you have chosen and checked the output path, and only if it can write there.
+若 `instruction` 字段要求用某个技能或命令来创建产物，就调用它而不是直接写 —— 但必须是在你已选好并检查过输出路径之后，且它确实能写在那儿。
 
-**Guardrails**
-- Create ONE artifact per invocation
-- Always read dependency artifacts before creating a new one - re-read from disk, not from conversation memory (files may have changed since you last saw them)
-- Never skip artifacts or create out of order
-- If context is unclear, ask the user before creating
-- Verify the artifact file exists after writing before marking progress
-- Use the schema's artifact sequence, don't assume specific artifact names
-- **IMPORTANT**: `context` and `rules` are constraints for YOU, not content for the file
-  - Do NOT copy `<context>`, `<rules>`, `<project_context>` blocks into the artifact
-  - These guide what you write, but should never appear in the output
+**守则**
+- 每次调用只创建一个产物
+- 创建新产物前始终读依赖产物 —— 从磁盘重读，而不是从对话记忆（文件可能已变）
+- 绝不跳过产物，也不乱序创建
+- 上下文不清就先问用户再创建
+- 写完后确认产物文件存在，再标记进度
+- 用 schema 的产物顺序，不要假设具体产物名
+- **重要**：`context` 与 `rules` 是对**你**的约束，不是文件内容
+  - 不要把 `<context>`、`<rules>`、`<project_context>` 块抄进产物
+  - 它们指导你写什么，但绝不应当出现在输出里

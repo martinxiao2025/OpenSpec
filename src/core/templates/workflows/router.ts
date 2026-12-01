@@ -9,144 +9,144 @@ import type { SkillTemplate } from '../types.js';
 
 export const ROUTER_SKILL_NAME = 'openspec';
 
-const WITHOUT_SKILLS = `# Doing a step without its skill
+const WITHOUT_SKILLS = `# 没有对应技能时怎么走这一步
 
-Use this when the skill for a step is not installed. Each section is the CLI path for one skill. Run the commands from the project root and read their \`--json\` output. The user can install the skill instead with \`openspec config profile\`, then \`openspec update\`.
+当某一步对应的技能没有安装时用这份参考。每节是一个技能对应的 CLI 路径。在项目根运行命令并读它们的 \`--json\` 输出。用户也可以先用 \`openspec config profile\`，再 \`openspec update\` 装上该技能。
 
 ## /opsx:explore
 
-Exploring is a conversation, not a command. Read \`openspec list --json\`, the specs that matter, and the code, then think the problem through with the user. Write no code and no change files until they decide what to build.
+探索是一场对话，不是一条命令。读 \`openspec list --json\`、相关的 specs 与代码，然后和用户把问题想透。在他们决定要建什么之前，不写代码也不写 change 文件。
 
-## /opsx:propose, /opsx:new, /opsx:continue, /opsx:ff
+## /opsx:propose、/opsx:new、/opsx:continue、/opsx:ff
 
-1. Start the change: \`openspec new change "<name>"\`, using a short kebab-case name.
-2. Run \`openspec status --change "<name>" --json\` to see which artifacts are ready.
-3. For each artifact you write, run \`openspec instructions <artifact-id> --change "<name>" --json\` and follow its \`instruction\` and \`template\`. Write the file at its \`outputPath\`.
-4. Repeat steps 2 and 3. Stop after one artifact for a step-by-step change; keep going until planning is complete when the user wants the whole plan.
+1. 起 change：\`openspec new change "<name>"\`，用简短的 kebab-case 名称。
+2. 运行 \`openspec status --change "<name>" --json\` 看哪些产物已就绪。
+3. 每写一个产物，先运行 \`openspec instructions <artifact-id> --change "<name>" --json\` 并遵循其中的 \`instruction\` 与 \`template\`，把文件写到它的 \`outputPath\`。
+4. 重复第 2、3 步。想要一步步来就每写完一个产物停下；用户要整份计划就一路写到规划完成。
 
 ## /opsx:update
 
-Read the change's files, revise the ones the user asked about, then run \`openspec validate "<name>"\` and fix what it reports. Change planning files only, never code.
+读该 change 的文件，按用户所指修订相应文件，然后运行 \`openspec validate "<name>"\` 并修掉它报告的问题。只改规划文件，绝不改代码。
 
 ## /opsx:apply
 
-Run \`openspec instructions apply --change "<name>" --json\`, read the files it lists under \`contextFiles\`, then do the unchecked tasks in order. Tick each task in \`tasks.md\` (\`- [ ]\` to \`- [x]\`) as soon as it is done.
+运行 \`openspec instructions apply --change "<name>" --json\`，读它在 \`contextFiles\` 下列出的文件，然后按顺序做未勾选的任务。每完成一项，立刻在 \`tasks.md\` 里勾上（\`- [ ]\` 改成 \`- [x]\`）。
 
 ## /opsx:verify
 
-Read the change's tasks and specs, then check the code against each: every task done, every requirement and scenario implemented. Report what is missing. Change no files.
+读该 change 的任务与 specs，再拿代码逐项核对：任务是否都完成、每条需求与场景是否都实现。报告缺什么。不改任何文件。
 
 ## /opsx:sync
 
-No command updates the main specs and keeps the change open. Either merge each file under \`openspec/changes/<name>/specs/\` into the matching \`openspec/specs/<capability>/spec.md\` by hand and run \`openspec validate --specs\`, or archive the change, which merges them for you.
+没有命令能在更新主 specs 的同时让 change 保持打开。要么手工把 \`openspec/changes/<name>/specs/\` 下的每个文件合并进对应的 \`openspec/specs/<capability>/spec.md\`，再运行 \`openspec validate --specs\`；要么归档该 change，由它替你合并。
 
-## /opsx:archive, /opsx:bulk-archive
+## /opsx:archive、/opsx:bulk-archive
 
-First check the change is finished: \`openspec status --change "<name>" --json\` shows its artifacts, and \`openspec list --json\` shows \`completedTasks\` of \`totalTasks\`. If anything is unfinished, tell the user and ask before you go on. Then run \`openspec archive "<name>" --yes\`, which merges the change's spec updates into the main specs and moves the change to the archive. For several changes, do one at a time.
+先确认该 change 已完工：\`openspec status --change "<name>" --json\` 显示其产物，\`openspec list --json\` 显示 \`completedTasks\` 与 \`totalTasks\`。若还有未完成项，告诉用户并在继续之前征求同意。然后运行 \`openspec archive "<name>" --yes\`，它会把该 change 的 spec 更新合并进主 specs，并把 change 移入归档。多个 change 就一个个来。
 
 ## /opsx:onboard
 
-Walk the user through one small change in their own project: explore it, propose it, apply it, archive it, using the sections above.
+带用户在他们自己的项目里走一个小 change：按上面的各节探索它、提案它、实施它、归档它。
 `;
 
-const WHERE_THINGS_STAND = `# Where things stand
+const WHERE_THINGS_STAND = `# 现在进展到哪
 
-Use this when the user asks where things stand or what to do next. Look before you answer:
+当用户问现在进展如何或下一步做什么时用这份参考。先查再答：
 
-- \`openspec list --json\` lists the changes in progress.
-- \`openspec status --change "<name>" --json\` shows which parts of a change's plan exist and what comes next. \`openspec status --all --json\` does this for every change.
-- \`openspec show "<name>"\` prints a change or a spec.
-- If the user names a store, add \`--store <id>\` to each of these. \`openspec store list --json\` lists the stores.
+- \`openspec list --json\` 列出进行中的 change。
+- \`openspec status --change "<name>" --json\` 显示一个 change 的计划里哪些部分已存在、接下来是什么。\`openspec status --all --json\` 对每个 change 都做一遍。
+- \`openspec show "<name>"\` 打印一个 change 或一份 spec。
+- 若用户点名了 store，给上面每条命令加上 \`--store <id>\`。\`openspec store list --json\` 列出 store。
 
-Say where things stand in a sentence or two, name the next step and the skill that does it, and offer to do it. Do not start it until they say so.
+用一两句话说清现状，点名下一步与负责它的技能，并提议替用户去做。用户点头之前不要动手。
 `;
 
-const ANSWERS = `# Answers to common questions
+const ANSWERS = `# 常见问题的答案
 
-Use this when the user asks how OpenSpec works or how to set it up. Check an answer against the CLI's own help (\`openspec <command> --help\`) before you rely on a flag.
+当用户问 OpenSpec 怎么运作、怎么配置时用这份参考。依赖某个参数之前，先用 CLI 自己的帮助核对（\`openspec <command> --help\`）。
 
-## Where things live
+## 东西都在哪
 
-- \`openspec/specs/<capability>/spec.md\`: how the system behaves today, as requirements with scenarios.
-- \`openspec/changes/<name>/\`: one planned change. Usually \`proposal.md\`, \`specs/\` (the spec updates), \`design.md\` (optional), and \`tasks.md\`.
-- \`openspec/changes/archive/\`: finished changes.
-- \`openspec/config.yaml\`: the project's schema, \`context\` lines every agent reads, and per-artifact \`rules\`.
+- \`openspec/specs/<capability>/spec.md\`：系统当前如何行为，以需求加场景描述。
+- \`openspec/changes/<name>/\`：一个规划中的 change。通常含 \`proposal.md\`、\`specs/\`（spec 更新）、\`design.md\`（可选）与 \`tasks.md\`。
+- \`openspec/changes/archive/\`：已完成的 change。
+- \`openspec/config.yaml\`：项目所用 schema、每个 agent 都会读的 \`context\` 行，以及按产物的 \`rules\`。
 
-## Checking things
+## 怎么查
 
-- What is in progress: \`openspec list\`. The specs: \`openspec list --specs\`.
-- Where one change stands: \`openspec status --change "<name>"\`.
-- Read a change or a spec: \`openspec show "<name>"\`.
-- Check the files are well formed: \`openspec validate "<name>"\`, or \`openspec validate --all\`.
-- A dashboard of everything: \`openspec view\`.
+- 在做什么：\`openspec list\`。specs：\`openspec list --specs\`。
+- 某个 change 的进展：\`openspec status --change "<name>"\`。
+- 读一个 change 或一份 spec：\`openspec show "<name>"\`。
+- 检查文件是否规范：\`openspec validate "<name>"\`，或 \`openspec validate --all\`。
+- 全局仪表盘：\`openspec view\`。
 
-## Setting things up
+## 怎么配置
 
-- Set up a project, or add an agent to it: \`openspec init\`.
-- Choose which skills are installed: \`openspec config profile\`, then \`openspec update\` in each project.
-- Refresh the skills after upgrading OpenSpec: \`openspec update\`.
-- Teach agents something about this project: add a short line under \`context\` in \`openspec/config.yaml\`. Edit the file only after the user approves the wording.
-- See or change the artifact workflow: \`openspec schemas\` lists the schemas, \`openspec templates\` shows where each artifact's template comes from.
+- 配置项目，或为它接入某个 agent：\`openspec init\`。
+- 选择安装哪些技能：\`openspec config profile\`，然后在各项目里 \`openspec update\`。
+- 升级 OpenSpec 后刷新技能：\`openspec update\`。
+- 教 agent 一些项目知识：在 \`openspec/config.yaml\` 的 \`context\` 下加一行简短说明。只有用户认可措辞后才动文件。
+- 查看或更改产物工作流：\`openspec schemas\` 列出 schema，\`openspec templates\` 显示每个产物的模板来自哪里。
 
 ## Stores
 
-A store is a separate OpenSpec repository registered on this machine, for specs that live outside the code. \`openspec store --help\` lists its commands. Most commands accept \`--store <id>\` to work in a store instead of this project.
+store 是注册在本机的一个独立 OpenSpec 仓库，用于存放住在代码之外的 specs。\`openspec store --help\` 列出相关命令。多数命令接受 \`--store <id>\`，改为在某个 store 里工作而不是本项目。
 
-## Something is wrong
+## 出问题了
 
-- Run \`openspec doctor\` and read what it reports.
-- To tell the maintainers, use \`openspec feedback "<message>"\`, after the user approves the message.
+- 运行 \`openspec doctor\` 并读它的报告。
+- 要告诉维护者，在用户认可内容后使用 \`openspec feedback "<message>"\`。
 `;
 
 export function getRouterSkillTemplate(): SkillTemplate {
   return {
     name: ROUTER_SKILL_NAME,
-    description: 'The starting point for anything OpenSpec. Use when the user asks for OpenSpec work without naming a skill, is unsure how to do something in OpenSpec, asks where a change stands or what to do next, or asks for several OpenSpec steps at once. Also use when the user says "openspec" and no more specific OpenSpec skill fits.',
-    instructions: `OpenSpec helps people and coding agents agree on what software should do, and keeps that agreement true as the code changes. Each change is planned as an update to the specs, reviewed before code is written, and merged into them once it is built.
+    description: '任何 OpenSpec 工作的起点。当用户要做 OpenSpec 的事却没有点名技能、不确定 OpenSpec 里该怎么做、问某个 change 进展到哪或下一步做什么、或一次要好几步 OpenSpec 时使用。用户只说「openspec」而没有更具体的 OpenSpec 技能匹配时也使用。',
+    instructions: `OpenSpec 帮人和编码 agent 就「软件该做什么」达成一致，并在代码变化时让这份一致保持为真。每个 change 都作为对 specs 的更新来规划，在写代码之前评审，建成之后合并进 specs。
 
-You are the starting point for anything OpenSpec in this project. Work out what the user needs, then do one of three things: answer their question, hand the request to the skill that does it, or run several skills in order.
+在本项目的任何 OpenSpec 事情上，你是起点。先弄清用户需要什么，然后做三件事之一：回答问题、把请求交给负责它的技能、或按顺序跑几个技能。
 
-**How OpenSpec fits together**
+**OpenSpec 怎么拼起来**
 
-- \`openspec/specs/\` says how the system behaves today.
-- \`openspec/changes/<name>/\` holds one planned change: its proposal, spec updates, design and tasks.
-- A change usually goes: explore (optional), propose, apply, verify (optional), archive. Archiving updates the specs and moves the change to \`openspec/changes/archive/\`.
+- \`openspec/specs/\` 说明系统当前如何行为。
+- \`openspec/changes/<name>/\` 存放一个规划中的 change：它的 proposal、spec 更新、design 与 tasks。
+- 一个 change 通常走：探索（可选）、提案、实施、校验（可选）、归档。归档会更新 specs，并把 change 移到 \`openspec/changes/archive/\`。
 
-**When the user is unsure**
+**用户不确定时**
 
-If they ask where things stand or what to do next, read \`references/where-things-stand.md\` and follow it.
+若他们问现在进展如何、下一步做什么，读 \`references/where-things-stand.md\` 并照做。
 
-If they ask how OpenSpec works or how to set something up, read \`references/answers.md\` and answer from it.
+若他们问 OpenSpec 怎么运作、某处怎么配置，读 \`references/answers.md\` 并据此回答。
 
-**Pick the skill**
+**挑技能**
 
-When the user asks for work, find the row that matches, then use that skill and follow its steps.
+用户提出工作时，找到匹配的那一行，用该技能并遵循其步骤。
 
-| The user wants to | Use |
+| 用户想要 | 使用 |
 |---|---|
-| think an idea or problem through before deciding what to build | \`/opsx:explore\` |
-| describe what to build and get the whole plan: proposal, specs, design, tasks | \`/opsx:propose\` |
-| start a change and write its plan one artifact at a time | \`/opsx:new\` |
-| write the next artifact of a change | \`/opsx:continue\` |
-| write every remaining artifact of a change at once | \`/opsx:ff\` |
-| revise the plan of an existing change | \`/opsx:update\` |
-| implement the tasks of a change | \`/opsx:apply\` |
-| check the code against a change before archiving it | \`/opsx:verify\` |
-| update the main specs from a change and keep the change open | \`/opsx:sync\` |
-| finish a change and archive it | \`/opsx:archive\` |
-| archive several finished changes at once | \`/opsx:bulk-archive\` |
-| take a guided first run through OpenSpec | \`/opsx:onboard\` |
+| 在决定建什么之前，把某个想法或问题想透 | \`/opsx:explore\` |
+| 描述要建什么，并拿到整份计划：proposal、specs、design、tasks | \`/opsx:propose\` |
+| 起一个 change，并一次一个产物地写它的计划 | \`/opsx:new\` |
+| 写该 change 的下一个产物 | \`/opsx:continue\` |
+| 一次写完该 change 余下的全部产物 | \`/opsx:ff\` |
+| 修订既有 change 的计划 | \`/opsx:update\` |
+| 实施某 change 的任务 | \`/opsx:apply\` |
+| 归档前拿代码对照该 change 检查 | \`/opsx:verify\` |
+| 用某 change 更新主 specs，并让该 change 保持打开 | \`/opsx:sync\` |
+| 收尾并归档某 change | \`/opsx:archive\` |
+| 一次归档多个已完成的 change | \`/opsx:bulk-archive\` |
+| 带用户走一遍 OpenSpec 的首次体验 | \`/opsx:onboard\` |
 
-- If the request could mean more than one row, ask which, naming the choices.
-- If the skill for the row is not installed, say so, then read \`references/without-skills.md\` and follow the section for that skill. Tell the user they can install it with \`openspec config profile\`, then \`openspec update\`.
+- 若请求可能对应多行，问用户是哪一个，并把选项列出来。
+- 若该行对应技能没有安装，如实说明，再读 \`references/without-skills.md\` 并按其中该技能那一节执行。告诉用户可以用 \`openspec config profile\`，再 \`openspec update\` 安装它。
 
-**Several steps at once**
+**一次好几步**
 
-If the request asks for more than one row, such as "verify this change, then archive it", do them in order, one skill at a time. Finish each before you start the next. Each skill's own rules still apply: when one tells you to stop and wait for the user, stop there and say what comes next.
+若请求对应多行，例如「先校验这个 change，再归档」，就按顺序一个个来，一个技能做完再开始下一个。每个技能自身的规则仍然生效：当其中一个要求停下等用户，就停在那里并说明接下来是什么。
 
-**If this project does not use OpenSpec**
+**如果本项目不用 OpenSpec**
 
-If you picked this skill yourself and \`openspec list --json\` reports \`"root": null\`, set OpenSpec aside and answer the request normally. If the user asked for OpenSpec, offer to set it up with \`openspec init\`.`,
+若是你自己选中了这个技能，且 \`openspec list --json\` 报告 \`"root": null\`，就搁下 OpenSpec，按常规方式回答请求。若是用户主动要求 OpenSpec，提议用 \`openspec init\` 配置。`,
     references: {
       'without-skills.md': WITHOUT_SKILLS,
       'answers.md': ANSWERS,

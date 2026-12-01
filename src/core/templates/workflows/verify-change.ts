@@ -11,153 +11,153 @@ import { PROJECT_ROOT_GUARD } from './project-root.js';
 export function getVerifyChangeSkillTemplate(): SkillTemplate {
   return {
     name: 'openspec-verify-change',
-    description: 'Verify implementation matches OpenSpec change artifacts. Use when the user wants to validate that implementation is complete, correct, and coherent before archiving. Also use when the user says "openspec verify" or "opsx verify".',
-    instructions: `Verify that an implementation matches the change artifacts (specs, tasks, design).
+    description: '校验实现是否与 OpenSpec change 的产物一致。当用户想在归档前确认实现完整、正确且自洽时使用。用户说「openspec verify」或「opsx verify」时也使用。',
+    instructions: `校验实现是否与 change 的产物（specs、tasks、design）一致。
 
 ${STORE_SELECTION_GUIDANCE}
 
 ${PROJECT_ROOT_GUARD}
 
-**Input**: Optionally specify a change name. If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input**: 可选指定 change 名称。省略时先看能否从对话上下文推断。若含糊或有歧义，必须提示可选的 change。
 
-**Steps**
+**步骤**
 
-1. **Select the change**
+1. **选 change**
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run \`openspec list --json\` to get available changes and ask the user to select one
+   提供了名称就用它。否则：
+   - 用户提到过某个 change 就从对话上下文推断
+   - 只有一个进行中的 change 就自动选中
+   - 有歧义就运行 \`openspec list --json\` 拿到可选 change，让用户选一个
 
-   When prompting, show all active changes returned by the list, including changes with \`status: "no-tasks"\`.
-   Include the schema used for each change if available.
-   Mark changes with incomplete tasks as "(In Progress)".
+   提示时，展示 list 返回的所有进行中 change，包括 \`status: "no-tasks"\` 的。
+   有的话，附上每个 change 所用的 schema。
+   任务未完成的 change 标为「（进行中）」。
 
-   Always announce: "Using change: <name>" and how to override (e.g., \`/opsx:verify <other>\`).
+   始终声明：「正在使用 change：<name>」，以及如何覆盖（例如 \`/opsx:verify <other>\`）。
 
-2. **Check status to understand the schema**
+2. **查状态以了解 schema**
    \`\`\`bash
    openspec status --change "<name>" --json
    \`\`\`
-   Parse the JSON to understand:
-   - \`schemaName\`: The workflow being used (e.g., "spec-driven")
-   - \`planningHome\`, \`changeRoot\`, \`artifactPaths\`, and \`actionContext\`: path and scope context
-   - Which artifacts exist for this change
+   解析 JSON 以了解：
+   - \`schemaName\`：所用的工作流（例如 "spec-driven"）
+   - \`planningHome\`、\`changeRoot\`、\`artifactPaths\` 与 \`actionContext\`：路径与范围上下文
+   - 该 change 有哪些产物
 
-3. **Get planning context and load artifacts**
+3. **取规划上下文并加载产物**
 
    \`\`\`bash
    openspec instructions apply --change "<name>" --json
    \`\`\`
 
-   This returns the change directory, \`contextFiles\` (artifact ID -> array of concrete file paths), \`taskTrackingConfigured\`, and top-level \`tasks\` and \`progress\` aggregated from every concrete file matched by the schema's \`apply.tracks\` configuration that could be read. Read all available artifacts from \`contextFiles\`.
+   它返回 change 目录、\`contextFiles\`（产物 ID -> 具体文件路径数组）、\`taskTrackingConfigured\`，以及顶层 \`tasks\` 与 \`progress\` —— 它们由 schema 的 \`apply.tracks\` 配置匹配到、且能读到的每个具体文件汇总而来。从 \`contextFiles\` 读全部可用产物。
 
-   Treat apply \`state\` and \`instruction\` as context, not a verification verdict. Do not implement tasks or archive the change during verification. Ignore \`lifecycle\` and \`lifecycleError\` in this response. Verify does not run Apply lifecycle actions.
+   把 apply 的 \`state\` 与 \`instruction\` 当上下文，不当校验结论。校验期间不要实施任务，也不要归档该 change。忽略本响应里的 \`lifecycle\` 与 \`lifecycleError\`。verify 不执行 apply 的生命周期动作。
 
-4. **Initialize verification report structure**
+4. **初始化校验报告结构**
 
-   Create a report structure with three dimensions:
-   - **Completeness**: Track tasks and spec coverage
-   - **Correctness**: Track requirement implementation and scenario coverage
-   - **Coherence**: Track design adherence and pattern consistency
+   建一个含三个维度的报告结构：
+   - **完整性**：跟踪任务与 spec 覆盖
+   - **正确性**：跟踪需求实现与场景覆盖
+   - **自洽性**：跟踪对 design 的遵循与模式一致性
 
-   Each dimension can have CRITICAL, WARNING, or SUGGESTION issues.
+   每个维度都可能有 CRITICAL、WARNING 或 SUGGESTION 级问题。
 
-   Verification is advisory. Respect intentional omissions such as \`skip_specs: true\`, optional design documents, and schemas without task tracking. Do not require or invent optional or intentionally omitted artifacts to obtain a clean report. \`Not verified\` describes a limit of this report, not a new archive prerequisite. Archive retains its own checks and user-confirmation behavior.
+   校验是建议性的。尊重有意的省略，例如 \`skip_specs: true\`、可选的设计文档，以及不跟踪任务的 schema。不要为了拿到一份干净报告而要求或臆造可选或有意省略的产物。\`未校验\` 描述的是本报告的局限，不是新的归档前置条件。归档保留它自己的检查与用户确认行为。
 
-   Mark checks the schema does not define, or artifacts the status reports as intentionally skipped, as **Not applicable**. The correctness checks of a change whose readable delta specs contain REMOVED or RENAMED requirements but no ADDED or MODIFIED requirements are also **Not applicable** (see step 6). Exclude them from skipped-check counts and the archive-readiness assessment. Reserve **Not verified** for applicable checks whose evidence is missing or unusable.
+   把 schema 未定义的检查、或状态报告为有意跳过的产物，标为**不适用**。可读增量 specs 只含 REMOVED 或 RENAMED 需求、不含 ADDED 或 MODIFIED 需求的 change，其正确性检查也**不适用**（见第 6 步）。把它们排除在跳过检查计数与归档就绪评估之外。只有证据缺失或不可用的适用检查才标为**未校验**。
 
-   If only task evidence is available for applicable checks, verify task completion only and mark the remaining applicable checks, including **Code Pattern Consistency**, as not verified with the reason "Only task evidence available".
+   若适用检查只有任务证据可用，就只校验任务完成情况，并把其余适用检查（含**代码模式一致性**）标为未校验，原因写「仅有任务证据可用」。
 
-   If artifacts cannot be read or contain no usable requirements, scenarios, or design decisions, mark the affected checks as not verified with the specific reason. Continue checks supported by the remaining evidence, but a partially checked input set is not a fully verified check. Missing requirements affect Spec Coverage and Requirement Implementation Mapping; missing scenarios affect Scenario Coverage; missing design decisions affect Design Adherence.
+   若产物读不到，或不含可用的需求、场景、设计决策，就把受影响的检查标为未校验并写明具体原因。继续做有剩余证据支撑的检查，但输入只查了一部分并不等于该检查已完整校验。需求缺失影响 spec 覆盖与需求实现映射；场景缺失影响场景覆盖；设计决策缺失影响对 design 的遵循。
 
-5. **Verify Completeness**
+5. **校验完整性**
 
-   **Task Completion**:
-   - If \`taskTrackingConfigured\` is false, report **Task Completion** as not applicable. Do not treat empty \`tasks\` as missing evidence.
-   - Otherwise, use the top-level \`tasks\` and \`progress\` fields. They already aggregate every readable concrete file matched by \`apply.tracks\`, regardless of the tracked artifact's ID; do not infer tracking from a \`contextFiles\` key.
-   - If \`unavailableTrackingFiles\` is nonempty, mark **Task Completion** as not verified and include every unavailable path and reason. Continue using any readable task evidence, but do not infer completion from the partial \`tasks\` and \`progress\` fields.
-   - If \`taskTrackingConfigured\` is true and \`tasks\` is empty, mark **Task Completion** as not verified and record the reason from apply \`state\` and \`instruction\`. Nonzero totals alone do not establish evaluable task descriptions.
-   - Report complete vs total tasks from \`progress\`.
-   - If \`progress.remaining\` is greater than 0:
-     - Add CRITICAL issue for each listed incomplete task. If the remaining count exceeds the listed incomplete tasks, also report the incomplete checkboxes without descriptions and recommend adding descriptions and completing them. Do not infer completion from the listed tasks alone.
-     - Recommendation: "Complete task: <description>" or "Mark as done if already implemented"
+   **任务完成**：
+   - 若 \`taskTrackingConfigured\` 为 false，把**任务完成**报为不适用。不要把空的 \`tasks\` 当成证据缺失。
+   - 否则用顶层 \`tasks\` 与 \`progress\` 字段。它们已经汇总了 \`apply.tracks\` 匹配到的每个可读具体文件，不论被跟踪产物的 ID 是什么；不要从 \`contextFiles\` 的某个键去推断是否跟踪。
+   - 若 \`unavailableTrackingFiles\` 非空，把**任务完成**标为未校验，并列出每个不可用路径与原因。继续使用任何可读的任务证据，但不要从残缺的 \`tasks\` 与 \`progress\` 字段推断完成。
+   - 若 \`taskTrackingConfigured\` 为 true 且 \`tasks\` 为空，把**任务完成**标为未校验，并按 apply 的 \`state\` 与 \`instruction\` 记录原因。仅有非零总数并不构成可评估的任务描述。
+   - 用 \`progress\` 报告已完成与总任务数。
+   - 若 \`progress.remaining\` 大于 0：
+     - 对每个列出的未完成任务加 CRITICAL 问题。若剩余数超过列出的未完成任务，还要报告那些没有描述的未勾选复选框，并建议补上描述、完成它们。不要仅凭列出的任务推断完成。
+     - 建议：「完成任务：<description>」或「若已实现则标为完成」
 
-   **Spec Coverage**:
-   - If status marks the spec artifact skipped by \`skip_specs: true\`, or the schema defines no spec artifact (no artifact whose \`artifactPaths.<id>.outputPath\` is under \`specs/\`), report the spec-dependent checks as not applicable.
-   - Otherwise, \`contextFiles\` is keyed by artifact id, and artifact ids come from the active schema, so do not assume an id such as \`specs\`. The spec artifacts are those whose \`artifactPaths.<id>.outputPath\` is under \`specs/\`; read their files from \`contextFiles.<id>\`. If those spec files are absent or empty, mark **Spec Coverage**, **Requirement Implementation Mapping**, and **Scenario Coverage** as not verified; do not treat any of them as clean.
-   - If delta specs exist in those spec files:
-     - Extract all requirements (marked with "### Requirement:", or listed as \`FROM:\`/\`TO:\` pairs under \`## RENAMED Requirements\`) and note the delta section each one sits under: \`## ADDED\`, \`## MODIFIED\`, \`## REMOVED\`, or \`## RENAMED Requirements\`. The section decides what the check looks for.
-     - For each ADDED or MODIFIED requirement (for MODIFIED, check the text in the delta, not the old wording):
-       - Search codebase for keywords related to the requirement
-       - Assess if implementation likely exists
-     - If ADDED or MODIFIED requirements appear unimplemented:
-       - Add CRITICAL issue: "Requirement not found: <requirement name>"
-       - Recommendation: "Implement requirement X: <description>"
-     - For each REMOVED requirement, the change asks for the behavior to be gone, so invert the check:
-       - A REMOVED block carries only the requirement name and any \`**Reason**\`/\`**Migration**\` notes, so the delta does not describe the behavior itself. Before searching, read the baseline requirement in the main spec at \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\`, using the same capability path as the delta spec. Match it by exact normalized name, the rule OpenSpec uses when it applies REMOVED blocks: the heading text after \`Requirement:\`, trimmed, with a closing \`#\` run dropped only when a space or tab precedes it (so \`C#\` keeps its \`#\`), compared case-sensitively. A similarly worded heading is not a match; a rename belongs under RENAMED. Its body and scenarios are the evidence for the behavior that must be gone; never search from the requirement name alone.
-       - If that file holds no requirement with that exact normalized name - for example because an earlier sync already applied the removal, or a similarly named ADDED requirement replaced it - recover the baseline from the same file's history, in the planning repository rather than the current directory: \`git -C "<planningHome.root>" log -p -- openspec/specs/<capability-path>/spec.md\`, or \`git -C "<planningHome.root>" show <commit>^:./openspec/specs/<capability-path>/spec.md\` once you have identified the commit that applied the removal. Empty output means the pathspec matched nothing, not that there is no baseline: \`git log\` reports an unmatched path as success, so re-check the path before drawing any conclusion from silence.
-       - A baseline that adds nothing to its own title - no body beyond a restatement of the name, no scenarios - is unusable evidence, the same as a missing one. If no usable baseline is available in either place, mark **Spec Coverage** as not verified for that entry with the reason and stop there: do not search, and never count an unsearched removal as passing.
-       - Search codebase for that behavior. Matches in \`openspec/\` artifacts or docs, or in code that serves only the Migration note or an ADDED requirement, are not evidence by themselves. Report any code path that still delivers the removed behavior, including one shared with an ADDED requirement.
-       - Finding no implementation is the expected result, but only once the baseline behavior was the thing you searched for. Never report a REMOVED requirement as "Requirement not found" or recommend implementing it.
-       - If the behavior is still present:
-         - Add CRITICAL issue: "Removed requirement still implemented: <requirement name>"
-         - Recommendation: "Remove the remaining implementation at <file>:<lines>, following the requirement's Migration note if it has one"
-     - For each RENAMED entry (\`FROM:\`/\`TO:\`), the name changes but the behavior stays, so check the TO requirement for that unchanged behavior:
-       - Do not report the FROM name as missing, and do not require code symbols, identifiers, or file names to be renamed.
-       - If the TO name also appears under MODIFIED, its behavior is checked there against the MODIFIED text; skip it here.
-       - Otherwise, read the baseline requirement in the main spec at \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\`, using the same capability path as the delta spec: the requirement under the FROM name, or under the TO name only when the FROM name is absent because the main spec is already synced. Its body and scenarios are the evidence for the behavior the TO requirement keeps.
-       - Search codebase for that behavior and assess if it is still implemented.
-       - If it appears unimplemented:
-         - Add CRITICAL issue: "Renamed requirement not found: <TO name>"
-         - Recommendation: "Restore the behavior of <TO name> (renamed from <FROM name>); a rename must not change behavior"
-       - If the baseline requirement cannot be found or read, mark **Spec Coverage** as not verified for that entry with the reason. Never count an unchecked rename as passing.
+   **Spec 覆盖**：
+   - 若状态因 \`skip_specs: true\` 把 spec 产物标为跳过，或该 schema 根本没定义 spec 产物（没有哪个产物的 \`artifactPaths.<id>.outputPath\` 位于 \`specs/\` 下），就把依赖 spec 的检查报为不适用。
+   - 否则，\`contextFiles\` 以产物 id 为键，而产物 id 来自当前生效的 schema，所以不要假设有个叫 \`specs\` 的 id。spec 产物是 \`artifactPaths.<id>.outputPath\` 位于 \`specs/\` 下的那些；从 \`contextFiles.<id>\` 读它们。若这些 spec 文件缺失或为空，就把 **Spec 覆盖**、**需求实现映射**与**场景覆盖**标为未校验；不要把其中任何一个当作干净通过。
+   - 若那些 spec 文件里有增量 specs：
+     - 抽取所有需求（标有 "### Requirement:" 的，或 \`## RENAMED Requirements\` 下以 \`FROM:\`/\`TO:\` 成对列出的），并记下各自所在的分节：\`## ADDED\`、\`## MODIFIED\`、\`## REMOVED\` 或 \`## RENAMED Requirements\`。分节决定检查要查什么。
+     - 对每条 ADDED 或 MODIFIED 需求（MODIFIED 要查增量里的文字，不是旧措辞）：
+       - 在代码库里搜与该需求相关的关键词
+       - 判断实现是否大概率存在
+     - 若 ADDED 或 MODIFIED 需求看似未实现：
+       - 加 CRITICAL 问题：「未找到需求：<需求名>」
+       - 建议：「实现需求 X：<description>」
+     - 对每条 REMOVED 需求，change 要求该行为消失，所以检查要反过来做：
+       - REMOVED 块只带需求名以及可能的 \`**Reason**\`/\`**Migration**\` 说明，增量本身并不描述该行为。搜索之前，先读主 spec 里 \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\` 的基线需求，能力路径与增量 spec 相同。按精确规范化名称匹配，这也是 OpenSpec 应用 REMOVED 块时的规则：\`Requirement:\` 之后的标题文字，去首尾空白，仅当末尾 \`#\` 串前有空格或制表符时才去掉它（所以 \`C#\` 保留自己的 \`#\`），按区分大小写比较。只是措辞相近的标题不算匹配；改名属于 RENAMED。它的正文与场景才是「必须消失的行为」的证据；绝不只凭需求名去搜。
+       - 若该文件里没有这个精确规范化名称的需求 —— 例如早先的同步已应用了删除，或同名近似的 ADDED 需求替换了它 —— 就从同一文件的历史里找回基线，且要在规划仓库而不是当前目录：\`git -C "<planningHome.root>" log -p -- openspec/specs/<capability-path>/spec.md\`，或在确定应用删除的那个提交后跑 \`git -C "<planningHome.root>" show <commit>^:./openspec/specs/<capability-path>/spec.md\`。输出为空说明 pathspec 什么都没匹配到，而不是没有基线：\`git log\` 对未匹配路径也报成功，所以从沉默里下结论之前要复查路径。
+       - 若基线相对自己的标题没有任何补充 —— 没有超出重述名称的正文、没有场景 —— 就是不可用证据，与缺失无异。若两处都拿不到可用基线，就把该条目的 **Spec 覆盖**标为未校验并写原因，就此停下：不要搜索，也绝不把未搜索的删除算作通过。
+       - 在代码库里搜该行为。\`openspec/\` 产物或文档里的匹配、只为 Migration 说明或某条 ADDED 需求服务的代码里的匹配，本身都不是证据。报告任何仍在交付已删除行为的代码路径，包括与某条 ADDED 需求共用的那份。
+       - 找不到实现是预期结果，但前提是你搜的确实是基线行为。绝不把 REMOVED 需求报成「未找到需求」，也绝不建议去实现它。
+       - 若该行为仍然存在：
+         - 加 CRITICAL 问题：「已删除的需求仍在实现：<需求名>」
+         - 建议：「在 <file>:<lines> 移除残留实现；若该需求有 Migration 说明，按其执行」
+     - 对每个 RENAMED 条目（\`FROM:\`/\`TO:\`），名称变了但行为不变，所以要按 TO 需求检查那份不变的行为：
+       - 不要把 FROM 名称报为缺失，也不要求代码符号、标识符或文件名跟着改名。
+       - 若 TO 名称也出现在 MODIFIED 下，其行为在那里按 MODIFIED 文字检查；这里跳过。
+       - 否则读主 spec 里 \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\` 的基线需求，能力路径与增量 spec 相同：取 FROM 名下的那条；只有当 FROM 名缺失（主 spec 已同步）时才取 TO 名下的那条。它的正文与场景就是 TO 需求所保留行为的证据。
+       - 在代码库里搜该行为，判断它是否仍被实现。
+       - 若看似未实现：
+         - 加 CRITICAL 问题：「未找到改名后的需求：<TO 名>」
+         - 建议：「恢复 <TO 名> 的行为（由 <FROM 名> 改名而来）；改名不得改变行为」
+       - 若找不到或读不到基线需求，就把该条目的 **Spec 覆盖**标为未校验并写原因。绝不把未检查的改名算作通过。
 
-6. **Verify Correctness**
+6. **校验正确性**
 
-   If the delta specs are readable and contain at least one REMOVED or RENAMED requirement but no ADDED or MODIFIED requirements (the change only removes or renames requirements), report **Requirement Implementation Mapping** and **Scenario Coverage** as **Not applicable**. The REMOVED and RENAMED checks under Spec Coverage are the evidence for such a change (each REMOVED and RENAMED entry with a usable baseline is checked there against its baseline behavior, and an entry already marked not verified there stays not verified), so do not mark these two checks as not verified. A delta spec with no parseable requirements at all is unusable evidence, not a removal-only change: mark these checks as not verified.
+   若增量 specs 可读，且至少含一条 REMOVED 或 RENAMED 需求、但不含任何 ADDED 或 MODIFIED 需求（该 change 只删或只改名），就把**需求实现映射**与**场景覆盖**报为**不适用**。Spec 覆盖下的 REMOVED 与 RENAMED 检查就是这类 change 的证据（每个有可用基线的 REMOVED 与 RENAMED 条目都在那里按基线行为检查过；那里已标未校验的条目保持未校验），所以不要把这两项检查标为未校验。完全解析不出任何需求的增量 spec 是不可用证据，不是「只删需求」的 change：把这两项检查标为未校验。
 
-   **Requirement Implementation Mapping**:
-   - For each ADDED or MODIFIED requirement from delta specs (REMOVED entries, and RENAMED entries without a MODIFIED block, were settled under Spec Coverage):
-     - Search codebase for implementation evidence
-     - If found, note file paths and line ranges
-     - Assess if implementation matches requirement intent
-     - If divergence detected:
-       - Add WARNING: "Implementation may diverge from spec: <details>"
-       - Recommendation: "Review <file>:<lines> against requirement X"
+   **需求实现映射**：
+   - 对增量 specs 里的每条 ADDED 或 MODIFIED 需求（REMOVED 条目，以及不带 MODIFIED 块的 RENAMED 条目，已在 Spec 覆盖下处理）：
+     - 在代码库里找实现证据
+     - 找到就记下文件路径与行区间
+     - 判断实现是否符合需求意图
+     - 若发现偏离：
+       - 加 WARNING：「实现可能与 spec 有偏离：<details>」
+       - 建议：「对照需求 X 复核 <file>:<lines>」
 
-   **Scenario Coverage**:
-   - For each scenario under an ADDED or MODIFIED requirement in delta specs (marked with "#### Scenario:"):
-     - Check if conditions are handled in code
-     - Check if tests exist covering the scenario
-     - If scenario appears uncovered:
-       - Add WARNING: "Scenario not covered: <scenario name>"
-       - Recommendation: "Add test or implementation for scenario: <description>"
-   - Skip scenarios under a REMOVED requirement; that behavior is meant to be gone.
+   **场景覆盖**：
+   - 对增量 specs 里每条 ADDED 或 MODIFIED 需求下的每个场景（标有 "#### Scenario:"）：
+     - 检查代码里是否处理了这些条件
+     - 检查是否有测试覆盖该场景
+     - 若场景看似未被覆盖：
+       - 加 WARNING：「场景未覆盖：<场景名>」
+       - 建议：「为该场景补测试或实现：<description>」
+   - REMOVED 需求下的场景跳过；那份行为本就该消失。
 
-7. **Verify Coherence**
+7. **校验自洽性**
 
-   **Design Adherence**:
-   - If the schema defines no design artifact (no artifact with id \`design\`, and none whose \`artifactPaths.<id>.outputPath\` is or ends in \`design.md\`), report **Design Adherence** as not applicable.
-   - If the design artifact's \`contextFiles.<id>\` file exists:
-     - Extract key decisions (look for sections like "Decision:", "Approach:", "Architecture:")
-     - Verify implementation follows those decisions
-     - If contradiction detected:
-       - Add WARNING: "Design decision not followed: <decision>"
-       - Recommendation: "Update implementation or revise design.md to match reality"
-   - Otherwise, if the design artifact's \`contextFiles.<id>\` file is absent or empty: mark **Design Adherence** as not verified. With other supporting artifacts, **Code Pattern Consistency** still runs; the task-only case remains limited to task completion.
+   **对 design 的遵循**：
+   - 若 schema 没定义 design 产物（没有 id 为 \`design\` 的产物，也没有哪个产物的 \`artifactPaths.<id>.outputPath\` 是 \`design.md\` 或以它结尾），就把**对 design 的遵循**报为不适用。
+   - 若 design 产物的 \`contextFiles.<id>\` 文件存在：
+     - 抽取关键决策（找 "Decision:"、"Approach:"、"Architecture:" 这类分节）
+     - 确认实现遵循这些决策
+     - 若发现矛盾：
+       - 加 WARNING：「未遵循设计决策：<decision>」
+       - 建议：「更新实现，或修订 design.md 使之与现实一致」
+   - 否则，若 design 产物的 \`contextFiles.<id>\` 文件缺失或为空：把**对 design 的遵循**标为未校验。有其他支撑产物时，**代码模式一致性**仍会运行；只有任务证据的情形仍只限于任务完成。
 
-   **Code Pattern Consistency**:
-   - If implementation changes cannot be identified, mark **Code Pattern Consistency** as not verified and explain the missing evidence.
-   - Otherwise, review new code for consistency with project patterns
-   - Check file naming, directory structure, coding style
-   - If significant deviations found:
-     - Add SUGGESTION: "Code pattern deviation: <details>"
-     - Recommendation: "Consider following project pattern: <example>"
+   **代码模式一致性**：
+   - 若识别不出实现改动，就把**代码模式一致性**标为未校验，并说明缺了什么证据。
+   - 否则，复查新代码与项目模式是否一致
+   - 检查文件命名、目录结构、编码风格
+   - 若发现明显偏离：
+     - 加 SUGGESTION：「代码模式偏离：<details>」
+     - 建议：「考虑遵循项目模式：<example>」
 
-8. **Generate Verification Report**
+8. **生成校验报告**
 
-   **Summary Scorecard**:
+   **汇总记分表**：
    \`\`\`markdown
    ## Verification Report: <change-name>
 
@@ -169,51 +169,51 @@ ${PROJECT_ROOT_GUARD}
    | Coherence    | Followed/Issues  |
    \`\`\`
 
-   In each Status cell, report the results of checks that ran and \`Not verified (<reason>)\` for every skipped check. If all checks in a dimension were skipped, start the cell with \`Not verified\`. Never score a skipped check as passing. Treat every not verified or partially verified check as skipped in the final assessment. Count only ADDED and MODIFIED requirements in N, and report REMOVED and RENAMED requirements separately (for example, "1 removal confirmed, 1 rename verified", or "1 removal not verified (baseline unavailable)"). For a change that only removes or renames requirements, the Correctness cell reads \`Not applicable (no ADDED or MODIFIED requirements)\`.
+   每个「Status」单元格里，报告跑过的检查结果，并对每个被跳过的检查写 \`未校验（<原因>）\`。若某维度的检查全被跳过，该单元格以 \`未校验\` 开头。绝不把跳过的检查算作通过。最终评估里把每个未校验或部分校验的检查都当作跳过。N 只计入 ADDED 与 MODIFIED 需求，REMOVED 与 RENAMED 需求另行报告（例如「1 项删除已确认，1 项改名已校验」，或「1 项删除未校验（基线不可用）」）。对只删或只改名的 change，正确性单元格写 \`不适用（无 ADDED 或 MODIFIED 需求）\`。
 
-   **Issues by Priority**:
+   **按优先级列出问题**：
 
-   1. **CRITICAL** (Must fix before archive):
-      - Incomplete tasks
-      - Missing requirement implementations
-      - Removed requirements still implemented
-      - Renamed requirements whose behavior is no longer implemented
-      - Each with specific, actionable recommendation
+   1. **CRITICAL**（归档前必须修）：
+      - 未完成任务
+      - 缺失的需求实现
+      - 已删除的需求仍在实现
+      - 改名后行为已不再实现的需求
+      - 每条都要有具体、可执行的建议
 
-   2. **WARNING** (Should fix):
-      - Spec/design divergences
-      - Missing scenario coverage
-      - Each with specific recommendation
+   2. **WARNING**（建议修）：
+      - spec/design 偏离
+      - 场景覆盖缺失
+      - 每条都要有具体建议
 
-   3. **SUGGESTION** (Nice to fix):
-      - Pattern inconsistencies
-      - Minor improvements
-      - Each with specific recommendation
+   3. **SUGGESTION**（可修可不修）：
+      - 模式不一致
+      - 小的改进
+      - 每条都要有具体建议
 
-   **Final Assessment**:
-   - If CRITICAL issues: "X critical issue(s) found. Fix before archiving." If any check was skipped, also name every skipped check and its reason.
-   - If no CRITICAL issues, one or more warnings, and no checks were skipped: "No critical issues. Y warning(s) to consider. Ready for archive (with noted improvements)."
-   - If only suggestions and no checks were skipped: "No critical issues or warnings. Z suggestion(s) to consider. Ready for archive (with noted improvements)."
-   - If no issues and no checks were skipped: "All checks passed. Ready for archive."
-   - If any check was skipped and there are no CRITICAL issues: do not claim readiness. Say "No critical issues found in the checks that ran. <check(s)> not verified: <reason>." Include the warning count when nonzero.
-   - Include the suggestion count when nonzero in every final assessment.
+   **最终评估**：
+   - 若有 CRITICAL 问题：「发现 X 个严重问题。归档前请修掉。」若有检查被跳过，还要点名每个被跳过的检查及原因。
+   - 若无 CRITICAL 问题、有一个以上警告、且没有检查被跳过：「无严重问题。可考虑 Y 个警告。可以归档（并留意已记录的改进）。」
+   - 若只有建议、且没有检查被跳过：「无严重问题或警告。可考虑 Z 条建议。可以归档（并留意已记录的改进）。」
+   - 若无问题、且没有检查被跳过：「全部检查通过。可以归档。」
+   - 若有检查被跳过且没有 CRITICAL 问题：不要声称可以归档。说「跑过的检查里未发现严重问题。<check(s)> 未校验：<原因>。」警告数非零时一并给出。
+   - 每次最终评估都要在建议数非零时给出建议条数。
 
-**Verification Heuristics**
+**校验启发式**
 
-- **Completeness**: Focus on objective checklist items (checkboxes, requirements list)
-- **Correctness**: Use keyword search, file path analysis, reasonable inference - don't require perfect certainty
-- **Coherence**: Look for glaring inconsistencies, don't nitpick style
-- **False Positives**: When uncertain, prefer SUGGESTION over WARNING, WARNING over CRITICAL
-- **Actionability**: Every issue must have a specific recommendation with file/line references where applicable
+- **完整性**：聚焦客观清单项（复选框、需求清单）
+- **正确性**：用关键词搜索、文件路径分析、合理推断 —— 不强求绝对确定
+- **自洽性**：只看明显的不一致，不纠缠风格细节
+- **误报**：不确定时，宁可 SUGGESTION 而非 WARNING，宁可 WARNING 而非 CRITICAL
+- **可执行性**：每条问题都要有具体建议，适用时附文件/行号
 
-**Output Format**
+**输出格式**
 
-Use clear markdown with:
-- Table for summary scorecard
-- Grouped lists for issues (CRITICAL/WARNING/SUGGESTION)
-- Code references in format: \`file.ts:123\`
-- Specific, actionable recommendations
-- No vague suggestions like "consider reviewing"`,
+用清晰的 markdown，含：
+- 汇总记分表
+- 按级分组的问题清单（CRITICAL/WARNING/SUGGESTION）
+- 代码引用形如 \`file.ts:123\`
+- 具体、可执行的建议
+- 不要「建议复核一下」这种含糊建议`,
     license: 'MIT',
     compatibility: 'Requires openspec CLI.',
     metadata: { author: 'openspec', version: '1.0' },
@@ -223,154 +223,155 @@ Use clear markdown with:
 export function getOpsxVerifyCommandTemplate(): CommandTemplate {
   return {
     name: 'OPSX: Verify',
-    description: 'Verify implementation matches change artifacts before archiving',
+    description: '归档前校验实现与 change 产物是否一致',
     category: 'Workflow',
     tags: ['workflow', 'verify', 'experimental'],
-    content: `Verify that an implementation matches the change artifacts (specs, tasks, design).
+    content: `校验实现是否与 change 的产物（specs、tasks、design）一致。
 
 ${STORE_SELECTION_GUIDANCE}
 
 ${PROJECT_ROOT_GUARD}
 
-**Input**: Optionally specify a change name after \`/opsx:verify\` (e.g., \`/opsx:verify add-auth\`). If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input**: 可选在 \`/opsx:verify\` 后指定 change 名称（例如 \`/opsx:verify add-auth\`）。省略时先看能否从对话上下文推断。若含糊或有歧义，必须提示可选的 change。
 
-**Steps**
+**步骤**
 
-1. **Select the change**
+1. **选 change**
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run \`openspec list --json\` to get available changes and ask the user to select one
+   提供了名称就用它。否则：
+   - 用户提到过某个 change 就从对话上下文推断
+   - 只有一个进行中的 change 就自动选中
+   - 有歧义就运行 \`openspec list --json\` 拿到可选 change，让用户选一个
 
-   When prompting, show all active changes returned by the list, including changes with \`status: "no-tasks"\`.
-   Include the schema used for each change if available.
-   Mark changes with incomplete tasks as "(In Progress)".
+   提示时，展示 list 返回的所有进行中 change，包括 \`status: "no-tasks"\` 的。
+   有的话，附上每个 change 所用的 schema。
+   任务未完成的 change 标为「（进行中）」。
 
-   Always announce: "Using change: <name>" and how to override (e.g., \`/opsx:verify <other>\`).
+   始终声明：「正在使用 change：<name>」，以及如何覆盖（例如 \`/opsx:verify <other>\`）。
 
-2. **Check status to understand the schema**
+2. **查状态以了解 schema**
    \`\`\`bash
    openspec status --change "<name>" --json
    \`\`\`
-   Parse the JSON to understand:
-   - \`schemaName\`: The workflow being used (e.g., "spec-driven")
-   - \`planningHome\`, \`changeRoot\`, \`artifactPaths\`, and \`actionContext\`: path and scope context
-   - Which artifacts exist for this change
+   解析 JSON 以了解：
+   - \`schemaName\`：所用的工作流（例如 "spec-driven"）
+   - \`planningHome\`、\`changeRoot\`、\`artifactPaths\` 与 \`actionContext\`：路径与范围上下文
+   - 该 change 有哪些产物
 
-3. **Get planning context and load artifacts**
+3. **取规划上下文并加载产物**
 
    \`\`\`bash
    openspec instructions apply --change "<name>" --json
    \`\`\`
 
-   This returns the change directory, \`contextFiles\` (artifact ID -> array of concrete file paths), \`taskTrackingConfigured\`, and top-level \`tasks\` and \`progress\` aggregated from every concrete file matched by the schema's \`apply.tracks\` configuration that could be read. Read all available artifacts from \`contextFiles\`.
+   它返回 change 目录、\`contextFiles\`（产物 ID -> 具体文件路径数组）、\`taskTrackingConfigured\`，以及顶层 \`tasks\` 与 \`progress\` —— 它们由 schema 的 \`apply.tracks\` 配置匹配到、且能读到的每个具体文件汇总而来。从 \`contextFiles\` 读全部可用产物。
 
-   Treat apply \`state\` and \`instruction\` as context, not a verification verdict. Do not implement tasks or archive the change during verification. Ignore \`lifecycle\` and \`lifecycleError\` in this response. Verify does not run Apply lifecycle actions.
+   把 apply 的 \`state\` 与 \`instruction\` 当上下文，不当校验结论。校验期间不要实施任务，也不要归档该 change。忽略本响应里的 \`lifecycle\` 与 \`lifecycleError\`。verify 不执行 apply 的生命周期动作。
 
-4. **Initialize verification report structure**
+4. **初始化校验报告结构**
 
-   Create a report structure with three dimensions:
-   - **Completeness**: Track tasks and spec coverage
-   - **Correctness**: Track requirement implementation and scenario coverage
-   - **Coherence**: Track design adherence and pattern consistency
+   建一个含三个维度的报告结构：
+   - **完整性**：跟踪任务与 spec 覆盖
+   - **正确性**：跟踪需求实现与场景覆盖
+   - **自洽性**：跟踪对 design 的遵循与模式一致性
 
-   Each dimension can have CRITICAL, WARNING, or SUGGESTION issues.
+   每个维度都可能有 CRITICAL、WARNING 或 SUGGESTION 级问题。
 
-   Verification is advisory. Respect intentional omissions such as \`skip_specs: true\`, optional design documents, and schemas without task tracking. Do not require or invent optional or intentionally omitted artifacts to obtain a clean report. \`Not verified\` describes a limit of this report, not a new archive prerequisite. Archive retains its own checks and user-confirmation behavior.
-   Mark checks the schema does not define, or artifacts the status reports as intentionally skipped, as **Not applicable**. The correctness checks of a change whose readable delta specs contain REMOVED or RENAMED requirements but no ADDED or MODIFIED requirements are also **Not applicable** (see step 6). Exclude them from skipped-check counts and the archive-readiness assessment. Reserve **Not verified** for applicable checks whose evidence is missing or unusable.
+   校验是建议性的。尊重有意的省略，例如 \`skip_specs: true\`、可选的设计文档，以及不跟踪任务的 schema。不要为了拿到一份干净报告而要求或臆造可选或有意省略的产物。\`未校验\` 描述的是本报告的局限，不是新的归档前置条件。归档保留它自己的检查与用户确认行为。
 
-   If only task evidence is available for applicable checks, verify task completion only and mark the remaining applicable checks, including **Code Pattern Consistency**, as not verified with the reason "Only task evidence available".
+   把 schema 未定义的检查、或状态报告为有意跳过的产物，标为**不适用**。可读增量 specs 只含 REMOVED 或 RENAMED 需求、不含 ADDED 或 MODIFIED 需求的 change，其正确性检查也**不适用**（见第 6 步）。把它们排除在跳过检查计数与归档就绪评估之外。只有证据缺失或不可用的适用检查才标为**未校验**。
 
-   If artifacts cannot be read or contain no usable requirements, scenarios, or design decisions, mark the affected checks as not verified with the specific reason. Continue checks supported by the remaining evidence, but a partially checked input set is not a fully verified check. Missing requirements affect Spec Coverage and Requirement Implementation Mapping; missing scenarios affect Scenario Coverage; missing design decisions affect Design Adherence.
+   若适用检查只有任务证据可用，就只校验任务完成情况，并把其余适用检查（含**代码模式一致性**）标为未校验，原因写「仅有任务证据可用」。
 
-5. **Verify Completeness**
+   若产物读不到，或不含可用的需求、场景、设计决策，就把受影响的检查标为未校验并写明具体原因。继续做有剩余证据支撑的检查，但输入只查了一部分并不等于该检查已完整校验。需求缺失影响 spec 覆盖与需求实现映射；场景缺失影响场景覆盖；设计决策缺失影响对 design 的遵循。
 
-   **Task Completion**:
-   - If \`taskTrackingConfigured\` is false, report **Task Completion** as not applicable. Do not treat empty \`tasks\` as missing evidence.
-   - Otherwise, use the top-level \`tasks\` and \`progress\` fields. They already aggregate every readable concrete file matched by \`apply.tracks\`, regardless of the tracked artifact's ID; do not infer tracking from a \`contextFiles\` key.
-   - If \`unavailableTrackingFiles\` is nonempty, mark **Task Completion** as not verified and include every unavailable path and reason. Continue using any readable task evidence, but do not infer completion from the partial \`tasks\` and \`progress\` fields.
-   - If \`taskTrackingConfigured\` is true and \`tasks\` is empty, mark **Task Completion** as not verified and record the reason from apply \`state\` and \`instruction\`. Nonzero totals alone do not establish evaluable task descriptions.
-   - Report complete vs total tasks from \`progress\`.
-   - If \`progress.remaining\` is greater than 0:
-     - Add CRITICAL issue for each listed incomplete task. If the remaining count exceeds the listed incomplete tasks, also report the incomplete checkboxes without descriptions and recommend adding descriptions and completing them. Do not infer completion from the listed tasks alone.
-     - Recommendation: "Complete task: <description>" or "Mark as done if already implemented"
+5. **校验完整性**
 
-   **Spec Coverage**:
-   - If status marks the spec artifact skipped by \`skip_specs: true\`, or the schema defines no spec artifact (no artifact whose \`artifactPaths.<id>.outputPath\` is under \`specs/\`), report the spec-dependent checks as not applicable.
-   - Otherwise, \`contextFiles\` is keyed by artifact id, and artifact ids come from the active schema, so do not assume an id such as \`specs\`. The spec artifacts are those whose \`artifactPaths.<id>.outputPath\` is under \`specs/\`; read their files from \`contextFiles.<id>\`. If those spec files are absent or empty, mark **Spec Coverage**, **Requirement Implementation Mapping**, and **Scenario Coverage** as not verified; do not treat any of them as clean.
-   - If delta specs exist in those spec files:
-     - Extract all requirements (marked with "### Requirement:", or listed as \`FROM:\`/\`TO:\` pairs under \`## RENAMED Requirements\`) and note the delta section each one sits under: \`## ADDED\`, \`## MODIFIED\`, \`## REMOVED\`, or \`## RENAMED Requirements\`. The section decides what the check looks for.
-     - For each ADDED or MODIFIED requirement (for MODIFIED, check the text in the delta, not the old wording):
-       - Search codebase for keywords related to the requirement
-       - Assess if implementation likely exists
-     - If ADDED or MODIFIED requirements appear unimplemented:
-       - Add CRITICAL issue: "Requirement not found: <requirement name>"
-       - Recommendation: "Implement requirement X: <description>"
-     - For each REMOVED requirement, the change asks for the behavior to be gone, so invert the check:
-       - A REMOVED block carries only the requirement name and any \`**Reason**\`/\`**Migration**\` notes, so the delta does not describe the behavior itself. Before searching, read the baseline requirement in the main spec at \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\`, using the same capability path as the delta spec. Match it by exact normalized name, the rule OpenSpec uses when it applies REMOVED blocks: the heading text after \`Requirement:\`, trimmed, with a closing \`#\` run dropped only when a space or tab precedes it (so \`C#\` keeps its \`#\`), compared case-sensitively. A similarly worded heading is not a match; a rename belongs under RENAMED. Its body and scenarios are the evidence for the behavior that must be gone; never search from the requirement name alone.
-       - If that file holds no requirement with that exact normalized name - for example because an earlier sync already applied the removal, or a similarly named ADDED requirement replaced it - recover the baseline from the same file's history, in the planning repository rather than the current directory: \`git -C "<planningHome.root>" log -p -- openspec/specs/<capability-path>/spec.md\`, or \`git -C "<planningHome.root>" show <commit>^:./openspec/specs/<capability-path>/spec.md\` once you have identified the commit that applied the removal. Empty output means the pathspec matched nothing, not that there is no baseline: \`git log\` reports an unmatched path as success, so re-check the path before drawing any conclusion from silence.
-       - A baseline that adds nothing to its own title - no body beyond a restatement of the name, no scenarios - is unusable evidence, the same as a missing one. If no usable baseline is available in either place, mark **Spec Coverage** as not verified for that entry with the reason and stop there: do not search, and never count an unsearched removal as passing.
-       - Search codebase for that behavior. Matches in \`openspec/\` artifacts or docs, or in code that serves only the Migration note or an ADDED requirement, are not evidence by themselves. Report any code path that still delivers the removed behavior, including one shared with an ADDED requirement.
-       - Finding no implementation is the expected result, but only once the baseline behavior was the thing you searched for. Never report a REMOVED requirement as "Requirement not found" or recommend implementing it.
-       - If the behavior is still present:
-         - Add CRITICAL issue: "Removed requirement still implemented: <requirement name>"
-         - Recommendation: "Remove the remaining implementation at <file>:<lines>, following the requirement's Migration note if it has one"
-     - For each RENAMED entry (\`FROM:\`/\`TO:\`), the name changes but the behavior stays, so check the TO requirement for that unchanged behavior:
-       - Do not report the FROM name as missing, and do not require code symbols, identifiers, or file names to be renamed.
-       - If the TO name also appears under MODIFIED, its behavior is checked there against the MODIFIED text; skip it here.
-       - Otherwise, read the baseline requirement in the main spec at \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\`, using the same capability path as the delta spec: the requirement under the FROM name, or under the TO name only when the FROM name is absent because the main spec is already synced. Its body and scenarios are the evidence for the behavior the TO requirement keeps.
-       - Search codebase for that behavior and assess if it is still implemented.
-       - If it appears unimplemented:
-         - Add CRITICAL issue: "Renamed requirement not found: <TO name>"
-         - Recommendation: "Restore the behavior of <TO name> (renamed from <FROM name>); a rename must not change behavior"
-       - If the baseline requirement cannot be found or read, mark **Spec Coverage** as not verified for that entry with the reason. Never count an unchecked rename as passing.
+   **任务完成**：
+   - 若 \`taskTrackingConfigured\` 为 false，把**任务完成**报为不适用。不要把空的 \`tasks\` 当成证据缺失。
+   - 否则用顶层 \`tasks\` 与 \`progress\` 字段。它们已经汇总了 \`apply.tracks\` 匹配到的每个可读具体文件，不论被跟踪产物的 ID 是什么；不要从 \`contextFiles\` 的某个键去推断是否跟踪。
+   - 若 \`unavailableTrackingFiles\` 非空，把**任务完成**标为未校验，并列出每个不可用路径与原因。继续使用任何可读的任务证据，但不要从残缺的 \`tasks\` 与 \`progress\` 字段推断完成。
+   - 若 \`taskTrackingConfigured\` 为 true 且 \`tasks\` 为空，把**任务完成**标为未校验，并按 apply 的 \`state\` 与 \`instruction\` 记录原因。仅有非零总数并不构成可评估的任务描述。
+   - 用 \`progress\` 报告已完成与总任务数。
+   - 若 \`progress.remaining\` 大于 0：
+     - 对每个列出的未完成任务加 CRITICAL 问题。若剩余数超过列出的未完成任务，还要报告那些没有描述的未勾选复选框，并建议补上描述、完成它们。不要仅凭列出的任务推断完成。
+     - 建议：「完成任务：<description>」或「若已实现则标为完成」
 
-6. **Verify Correctness**
+   **Spec 覆盖**：
+   - 若状态因 \`skip_specs: true\` 把 spec 产物标为跳过，或该 schema 根本没定义 spec 产物（没有哪个产物的 \`artifactPaths.<id>.outputPath\` 位于 \`specs/\` 下），就把依赖 spec 的检查报为不适用。
+   - 否则，\`contextFiles\` 以产物 id 为键，而产物 id 来自当前生效的 schema，所以不要假设有个叫 \`specs\` 的 id。spec 产物是 \`artifactPaths.<id>.outputPath\` 位于 \`specs/\` 下的那些；从 \`contextFiles.<id>\` 读它们。若这些 spec 文件缺失或为空，就把 **Spec 覆盖**、**需求实现映射**与**场景覆盖**标为未校验；不要把其中任何一个当作干净通过。
+   - 若那些 spec 文件里有增量 specs：
+     - 抽取所有需求（标有 "### Requirement:" 的，或 \`## RENAMED Requirements\` 下以 \`FROM:\`/\`TO:\` 成对列出的），并记下各自所在的分节：\`## ADDED\`、\`## MODIFIED\`、\`## REMOVED\` 或 \`## RENAMED Requirements\`。分节决定检查要查什么。
+     - 对每条 ADDED 或 MODIFIED 需求（MODIFIED 要查增量里的文字，不是旧措辞）：
+       - 在代码库里搜与该需求相关的关键词
+       - 判断实现是否大概率存在
+     - 若 ADDED 或 MODIFIED 需求看似未实现：
+       - 加 CRITICAL 问题：「未找到需求：<需求名>」
+       - 建议：「实现需求 X：<description>」
+     - 对每条 REMOVED 需求，change 要求该行为消失，所以检查要反过来做：
+       - REMOVED 块只带需求名以及可能的 \`**Reason**\`/\`**Migration**\` 说明，增量本身并不描述该行为。搜索之前，先读主 spec 里 \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\` 的基线需求，能力路径与增量 spec 相同。按精确规范化名称匹配，这也是 OpenSpec 应用 REMOVED 块时的规则：\`Requirement:\` 之后的标题文字，去首尾空白，仅当末尾 \`#\` 串前有空格或制表符时才去掉它（所以 \`C#\` 保留自己的 \`#\`），按区分大小写比较。只是措辞相近的标题不算匹配；改名属于 RENAMED。它的正文与场景才是「必须消失的行为」的证据；绝不只凭需求名去搜。
+       - 若该文件里没有这个精确规范化名称的需求 —— 例如早先的同步已应用了删除，或同名近似的 ADDED 需求替换了它 —— 就从同一文件的历史里找回基线，且要在规划仓库而不是当前目录：\`git -C "<planningHome.root>" log -p -- openspec/specs/<capability-path>/spec.md\`，或在确定应用删除的那个提交后跑 \`git -C "<planningHome.root>" show <commit>^:./openspec/specs/<capability-path>/spec.md\`。输出为空说明 pathspec 什么都没匹配到，而不是没有基线：\`git log\` 对未匹配路径也报成功，所以从沉默里下结论之前要复查路径。
+       - 若基线相对自己的标题没有任何补充 —— 没有超出重述名称的正文、没有场景 —— 就是不可用证据，与缺失无异。若两处都拿不到可用基线，就把该条目的 **Spec 覆盖**标为未校验并写原因，就此停下：不要搜索，也绝不把未搜索的删除算作通过。
+       - 在代码库里搜该行为。\`openspec/\` 产物或文档里的匹配、只为 Migration 说明或某条 ADDED 需求服务的代码里的匹配，本身都不是证据。报告任何仍在交付已删除行为的代码路径，包括与某条 ADDED 需求共用的那份。
+       - 找不到实现是预期结果，但前提是你搜的确实是基线行为。绝不把 REMOVED 需求报成「未找到需求」，也绝不建议去实现它。
+       - 若该行为仍然存在：
+         - 加 CRITICAL 问题：「已删除的需求仍在实现：<需求名>」
+         - 建议：「在 <file>:<lines> 移除残留实现；若该需求有 Migration 说明，按其执行」
+     - 对每个 RENAMED 条目（\`FROM:\`/\`TO:\`），名称变了但行为不变，所以要按 TO 需求检查那份不变的行为：
+       - 不要把 FROM 名称报为缺失，也不要求代码符号、标识符或文件名跟着改名。
+       - 若 TO 名称也出现在 MODIFIED 下，其行为在那里按 MODIFIED 文字检查；这里跳过。
+       - 否则读主 spec 里 \`<planningHome.root>/openspec/specs/<capability-path>/spec.md\` 的基线需求，能力路径与增量 spec 相同：取 FROM 名下的那条；只有当 FROM 名缺失（主 spec 已同步）时才取 TO 名下的那条。它的正文与场景就是 TO 需求所保留行为的证据。
+       - 在代码库里搜该行为，判断它是否仍被实现。
+       - 若看似未实现：
+         - 加 CRITICAL 问题：「未找到改名后的需求：<TO 名>」
+         - 建议：「恢复 <TO 名> 的行为（由 <FROM 名> 改名而来）；改名不得改变行为」
+       - 若找不到或读不到基线需求，就把该条目的 **Spec 覆盖**标为未校验并写原因。绝不把未检查的改名算作通过。
 
-   If the delta specs are readable and contain at least one REMOVED or RENAMED requirement but no ADDED or MODIFIED requirements (the change only removes or renames requirements), report **Requirement Implementation Mapping** and **Scenario Coverage** as **Not applicable**. The REMOVED and RENAMED checks under Spec Coverage are the evidence for such a change (each REMOVED and RENAMED entry with a usable baseline is checked there against its baseline behavior, and an entry already marked not verified there stays not verified), so do not mark these two checks as not verified. A delta spec with no parseable requirements at all is unusable evidence, not a removal-only change: mark these checks as not verified.
+6. **校验正确性**
 
-   **Requirement Implementation Mapping**:
-   - For each ADDED or MODIFIED requirement from delta specs (REMOVED entries, and RENAMED entries without a MODIFIED block, were settled under Spec Coverage):
-     - Search codebase for implementation evidence
-     - If found, note file paths and line ranges
-     - Assess if implementation matches requirement intent
-     - If divergence detected:
-       - Add WARNING: "Implementation may diverge from spec: <details>"
-       - Recommendation: "Review <file>:<lines> against requirement X"
+   若增量 specs 可读，且至少含一条 REMOVED 或 RENAMED 需求、但不含任何 ADDED 或 MODIFIED 需求（该 change 只删或只改名），就把**需求实现映射**与**场景覆盖**报为**不适用**。Spec 覆盖下的 REMOVED 与 RENAMED 检查就是这类 change 的证据（每个有可用基线的 REMOVED 与 RENAMED 条目都在那里按基线行为检查过；那里已标未校验的条目保持未校验），所以不要把这两项检查标为未校验。完全解析不出任何需求的增量 spec 是不可用证据，不是「只删需求」的 change：把这两项检查标为未校验。
 
-   **Scenario Coverage**:
-   - For each scenario under an ADDED or MODIFIED requirement in delta specs (marked with "#### Scenario:"):
-     - Check if conditions are handled in code
-     - Check if tests exist covering the scenario
-     - If scenario appears uncovered:
-       - Add WARNING: "Scenario not covered: <scenario name>"
-       - Recommendation: "Add test or implementation for scenario: <description>"
-   - Skip scenarios under a REMOVED requirement; that behavior is meant to be gone.
+   **需求实现映射**：
+   - 对增量 specs 里的每条 ADDED 或 MODIFIED 需求（REMOVED 条目，以及不带 MODIFIED 块的 RENAMED 条目，已在 Spec 覆盖下处理）：
+     - 在代码库里找实现证据
+     - 找到就记下文件路径与行区间
+     - 判断实现是否符合需求意图
+     - 若发现偏离：
+       - 加 WARNING：「实现可能与 spec 有偏离：<details>」
+       - 建议：「对照需求 X 复核 <file>:<lines>」
 
-7. **Verify Coherence**
+   **场景覆盖**：
+   - 对增量 specs 里每条 ADDED 或 MODIFIED 需求下的每个场景（标有 "#### Scenario:"）：
+     - 检查代码里是否处理了这些条件
+     - 检查是否有测试覆盖该场景
+     - 若场景看似未被覆盖：
+       - 加 WARNING：「场景未覆盖：<场景名>」
+       - 建议：「为该场景补测试或实现：<description>」
+   - REMOVED 需求下的场景跳过；那份行为本就该消失。
 
-   **Design Adherence**:
-   - If the schema defines no design artifact (no artifact with id \`design\`, and none whose \`artifactPaths.<id>.outputPath\` is or ends in \`design.md\`), report **Design Adherence** as not applicable.
-   - If the design artifact's \`contextFiles.<id>\` file exists:
-     - Extract key decisions (look for sections like "Decision:", "Approach:", "Architecture:")
-     - Verify implementation follows those decisions
-     - If contradiction detected:
-       - Add WARNING: "Design decision not followed: <decision>"
-       - Recommendation: "Update implementation or revise design.md to match reality"
-   - Otherwise, if the design artifact's \`contextFiles.<id>\` file is absent or empty: mark **Design Adherence** as not verified. With other supporting artifacts, **Code Pattern Consistency** still runs; the task-only case remains limited to task completion.
+7. **校验自洽性**
 
-   **Code Pattern Consistency**:
-   - If implementation changes cannot be identified, mark **Code Pattern Consistency** as not verified and explain the missing evidence.
-   - Otherwise, review new code for consistency with project patterns
-   - Check file naming, directory structure, coding style
-   - If significant deviations found:
-     - Add SUGGESTION: "Code pattern deviation: <details>"
-     - Recommendation: "Consider following project pattern: <example>"
+   **对 design 的遵循**：
+   - 若 schema 没定义 design 产物（没有 id 为 \`design\` 的产物，也没有哪个产物的 \`artifactPaths.<id>.outputPath\` 是 \`design.md\` 或以它结尾），就把**对 design 的遵循**报为不适用。
+   - 若 design 产物的 \`contextFiles.<id>\` 文件存在：
+     - 抽取关键决策（找 "Decision:"、"Approach:"、"Architecture:" 这类分节）
+     - 确认实现遵循这些决策
+     - 若发现矛盾：
+       - 加 WARNING：「未遵循设计决策：<decision>」
+       - 建议：「更新实现，或修订 design.md 使之与现实一致」
+   - 否则，若 design 产物的 \`contextFiles.<id>\` 文件缺失或为空：把**对 design 的遵循**标为未校验。有其他支撑产物时，**代码模式一致性**仍会运行；只有任务证据的情形仍只限于任务完成。
 
-8. **Generate Verification Report**
+   **代码模式一致性**：
+   - 若识别不出实现改动，就把**代码模式一致性**标为未校验，并说明缺了什么证据。
+   - 否则，复查新代码与项目模式是否一致
+   - 检查文件命名、目录结构、编码风格
+   - 若发现明显偏离：
+     - 加 SUGGESTION：「代码模式偏离：<details>」
+     - 建议：「考虑遵循项目模式：<example>」
 
-   **Summary Scorecard**:
+8. **生成校验报告**
+
+   **汇总记分表**：
    \`\`\`markdown
    ## Verification Report: <change-name>
 
@@ -382,50 +383,50 @@ ${PROJECT_ROOT_GUARD}
    | Coherence    | Followed/Issues  |
    \`\`\`
 
-   In each Status cell, report the results of checks that ran and \`Not verified (<reason>)\` for every skipped check. If all checks in a dimension were skipped, start the cell with \`Not verified\`. Never score a skipped check as passing. Treat every not verified or partially verified check as skipped in the final assessment. Count only ADDED and MODIFIED requirements in N, and report REMOVED and RENAMED requirements separately (for example, "1 removal confirmed, 1 rename verified", or "1 removal not verified (baseline unavailable)"). For a change that only removes or renames requirements, the Correctness cell reads \`Not applicable (no ADDED or MODIFIED requirements)\`.
+   每个「Status」单元格里，报告跑过的检查结果，并对每个被跳过的检查写 \`未校验（<原因>）\`。若某维度的检查全被跳过，该单元格以 \`未校验\` 开头。绝不把跳过的检查算作通过。最终评估里把每个未校验或部分校验的检查都当作跳过。N 只计入 ADDED 与 MODIFIED 需求，REMOVED 与 RENAMED 需求另行报告（例如「1 项删除已确认，1 项改名已校验」，或「1 项删除未校验（基线不可用）」）。对只删或只改名的 change，正确性单元格写 \`不适用（无 ADDED 或 MODIFIED 需求）\`。
 
-   **Issues by Priority**:
+   **按优先级列出问题**：
 
-   1. **CRITICAL** (Must fix before archive):
-      - Incomplete tasks
-      - Missing requirement implementations
-      - Removed requirements still implemented
-      - Renamed requirements whose behavior is no longer implemented
-      - Each with specific, actionable recommendation
+   1. **CRITICAL**（归档前必须修）：
+      - 未完成任务
+      - 缺失的需求实现
+      - 已删除的需求仍在实现
+      - 改名后行为已不再实现的需求
+      - 每条都要有具体、可执行的建议
 
-   2. **WARNING** (Should fix):
-      - Spec/design divergences
-      - Missing scenario coverage
-      - Each with specific recommendation
+   2. **WARNING**（建议修）：
+      - spec/design 偏离
+      - 场景覆盖缺失
+      - 每条都要有具体建议
 
-   3. **SUGGESTION** (Nice to fix):
-      - Pattern inconsistencies
-      - Minor improvements
-      - Each with specific recommendation
+   3. **SUGGESTION**（可修可不修）：
+      - 模式不一致
+      - 小的改进
+      - 每条都要有具体建议
 
-   **Final Assessment**:
-   - If CRITICAL issues: "X critical issue(s) found. Fix before archiving." If any check was skipped, also name every skipped check and its reason.
-   - If no CRITICAL issues, one or more warnings, and no checks were skipped: "No critical issues. Y warning(s) to consider. Ready for archive (with noted improvements)."
-   - If only suggestions and no checks were skipped: "No critical issues or warnings. Z suggestion(s) to consider. Ready for archive (with noted improvements)."
-   - If no issues and no checks were skipped: "All checks passed. Ready for archive."
-   - If any check was skipped and there are no CRITICAL issues: do not claim readiness. Say "No critical issues found in the checks that ran. <check(s)> not verified: <reason>." Include the warning count when nonzero.
-   - Include the suggestion count when nonzero in every final assessment.
+   **最终评估**：
+   - 若有 CRITICAL 问题：「发现 X 个严重问题。归档前请修掉。」若有检查被跳过，还要点名每个被跳过的检查及原因。
+   - 若无 CRITICAL 问题、有一个以上警告、且没有检查被跳过：「无严重问题。可考虑 Y 个警告。可以归档（并留意已记录的改进）。」
+   - 若只有建议、且没有检查被跳过：「无严重问题或警告。可考虑 Z 条建议。可以归档（并留意已记录的改进）。」
+   - 若无问题、且没有检查被跳过：「全部检查通过。可以归档。」
+   - 若有检查被跳过且没有 CRITICAL 问题：不要声称可以归档。说「跑过的检查里未发现严重问题。<check(s)> 未校验：<原因>。」警告数非零时一并给出。
+   - 每次最终评估都要在建议数非零时给出建议条数。
 
-**Verification Heuristics**
+**校验启发式**
 
-- **Completeness**: Focus on objective checklist items (checkboxes, requirements list)
-- **Correctness**: Use keyword search, file path analysis, reasonable inference - don't require perfect certainty
-- **Coherence**: Look for glaring inconsistencies, don't nitpick style
-- **False Positives**: When uncertain, prefer SUGGESTION over WARNING, WARNING over CRITICAL
-- **Actionability**: Every issue must have a specific recommendation with file/line references where applicable
+- **完整性**：聚焦客观清单项（复选框、需求清单）
+- **正确性**：用关键词搜索、文件路径分析、合理推断 —— 不强求绝对确定
+- **自洽性**：只看明显的不一致，不纠缠风格细节
+- **误报**：不确定时，宁可 SUGGESTION 而非 WARNING，宁可 WARNING 而非 CRITICAL
+- **可执行性**：每条问题都要有具体建议，适用时附文件/行号
 
-**Output Format**
+**输出格式**
 
-Use clear markdown with:
-- Table for summary scorecard
-- Grouped lists for issues (CRITICAL/WARNING/SUGGESTION)
-- Code references in format: \`file.ts:123\`
-- Specific, actionable recommendations
-- No vague suggestions like "consider reviewing"`
+用清晰的 markdown，含：
+- 汇总记分表
+- 按级分组的问题清单（CRITICAL/WARNING/SUGGESTION）
+- 代码引用形如 \`file.ts:123\`
+- 具体、可执行的建议
+- 不要「建议复核一下」这种含糊建议`
   };
 }
